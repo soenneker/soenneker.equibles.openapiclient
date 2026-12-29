@@ -5971,6 +5971,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "includeUnconfirmedUnits",
+            "in": "query",
+            "description": "Set \u0060true\u0060 to get \u0060200\u0060 instead of \u0060404\u0060 when we have no figures of this line for any company but have amounts in \u0060unconfirmedUnits\u0060: \u0060data\u0060 is then empty. Default: \u0060false\u0060.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ],
         "responses": {
@@ -6119,6 +6128,15 @@
               "type": "string",
               "format": "date"
             }
+          },
+          {
+            "name": "includeUnconfirmedUnits",
+            "in": "query",
+            "description": "Set \u0060true\u0060 to get \u0060200\u0060 instead of \u0060404\u0060 when we have no other figures for this request but have amounts in \u0060unconfirmedUnits\u0060: \u0060data\u0060 is then empty. Default: \u0060false\u0060.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ],
         "responses": {
@@ -6185,6 +6203,15 @@
             "name": "includeHalfYears",
             "in": "query",
             "description": "Set \u0060true\u0060 to also get \u0060halfYearly\u0060: the half-years of a company whose filings state them in place of quarters. Default: \u0060false\u0060.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "includeUnconfirmedUnits",
+            "in": "query",
+            "description": "Set \u0060true\u0060 to get \u0060200\u0060 instead of \u0060404\u0060 when we have no other figures for this request but have amounts in \u0060unconfirmedUnits\u0060: \u0060data\u0060 is then empty. Default: \u0060false\u0060.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -6256,6 +6283,15 @@
             "name": "includeHalfYears",
             "in": "query",
             "description": "Set \u0060true\u0060 to also get \u0060halfYearly\u0060: the half-years of a company whose filings state them in place of quarters. Default: \u0060false\u0060.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "includeUnconfirmedUnits",
+            "in": "query",
+            "description": "Set \u0060true\u0060 to get \u0060200\u0060 instead of \u0060404\u0060 when we have no other figures for this request but have amounts in \u0060unconfirmedUnits\u0060: every other list is then empty. Default: \u0060false\u0060.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -10405,7 +10441,7 @@
           {
             "name": "metric",
             "in": "query",
-            "description": "Only this figure, by its \u0060name\u0060. Default: every figure.",
+            "description": "Only this figure, by its \u0060name\u0060. A name that fits several figures, or one that combined different measures, answers 400 with the exact names to use. Default: every figure.",
             "schema": {
               "type": "string"
             }
@@ -29269,6 +29305,14 @@
             "type": "string",
             "description": "Set when a value tagged as gross profit equals the company\u0027s operating income while revenue less cost of\nrevenue states another figure; names those tickers. Not sent otherwise.",
             "nullable": true
+          },
+          "unconfirmedUnits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnconfirmedUnitFigureDto"
+            },
+            "description": "Amounts of companies \u0060missing\u0060 lists with \u0060noData\u0060, for the period asked for, whose filing gives conflicting units.\nThey are not comparable with \u0060data\u0060. Not sent when there are none.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -29573,12 +29617,12 @@
           },
           "unit": {
             "type": "string",
-            "description": "Unit of the values, such as \u0060USD\u0060, \u0060USD/shares\u0060 or \u0060%\u0060.",
+            "description": "Unit of the values, such as \u0060USD\u0060, \u0060USD/shares\u0060 or \u0060%\u0060. \u0060null\u0060 when there are none.",
             "nullable": true
           },
           "coverageEndDate": {
             "type": "string",
-            "description": "Last day of the newest value.",
+            "description": "Last day of the newest value. \u0060null\u0060 when there are none.",
             "format": "date",
             "nullable": true
           },
@@ -29638,6 +29682,14 @@
           "preliminaryNote": {
             "type": "string",
             "description": "What the figures in \u0060preliminary\u0060 are. Only with them.",
+            "nullable": true
+          },
+          "unconfirmedUnits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnconfirmedUnitFigureDto"
+            },
+            "description": "Amounts for periods missing from the lists above, whose filing gives conflicting units, oldest first. Half-years only with\n\u0060includeHalfYears\u0060. Not sent when there are none.",
             "nullable": true
           }
         },
@@ -29755,6 +29807,14 @@
               "type": "string"
             },
             "description": "Requested lines with no values for this company. Without \u0060concepts\u0060, this lists all supported lines with no values.\nIf the company has statements but none of the requested lines have values, this endpoint returns \u0060200\u0060 with an empty \u0060data\u0060 array.\nRequesting the same missing line at \u0060/v1/stocks/{ticker}/financial-facts/{concept}\u0060 returns \u0060404\u0060.",
+            "nullable": true
+          },
+          "unconfirmedUnits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnconfirmedUnitFigureDto"
+            },
+            "description": "Amounts for periods missing from \u0060data\u0060, whose filing gives conflicting units, line by line and oldest first. A line in\n\u0060conceptsWithoutData\u0060 can have some. Half-years only with \u0060includeHalfYears\u0060. Not sent when there are none.",
             "nullable": true
           }
         },
@@ -29969,7 +30029,7 @@
             "items": {
               "$ref": "#/components/schemas/FinancialStatementLineDto"
             },
-            "description": "One entry per line. Lines the company does not report are left out.",
+            "description": "One entry per line. Lines the company does not report are left out. Empty only with \u0060includeUnconfirmedUnits\u0060.",
             "nullable": true
           },
           "preliminary": {
@@ -29983,6 +30043,14 @@
           "preliminaryNote": {
             "type": "string",
             "description": "What the figures in \u0060preliminary\u0060 are. Only with them.",
+            "nullable": true
+          },
+          "unconfirmedUnits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnconfirmedUnitFigureDto"
+            },
+            "description": "Amounts for lines missing from \u0060data\u0060 in the same period, whose filing gives conflicting units. Not sent when there are none.",
             "nullable": true
           }
         },
@@ -49518,6 +49586,84 @@
         },
         "additionalProperties": false,
         "description": "One ultimate parent."
+      },
+      "UnconfirmedUnitFigureDto": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "The company\u0027s ticker as you sent it. Only when you compare companies.",
+            "nullable": true
+          },
+          "concept": {
+            "type": "string",
+            "description": "The line, such as \u0060revenue\u0060.",
+            "nullable": true
+          },
+          "fiscalYear": {
+            "type": "integer",
+            "description": "The company\u0027s fiscal year.",
+            "format": "int32"
+          },
+          "fiscalPeriod": {
+            "type": "string",
+            "description": "\u0060FY\u0060, \u0060Q1\u0060 to \u0060Q4\u0060, \u0060H1\u0060 or \u0060H2\u0060.",
+            "nullable": true
+          },
+          "periodStart": {
+            "type": "string",
+            "description": "First day of the period.",
+            "format": "date"
+          },
+          "periodEnd": {
+            "type": "string",
+            "description": "Last day of the period.",
+            "format": "date"
+          },
+          "value": {
+            "type": "number",
+            "description": "The amount as filed, in \u0060currency\u0060.",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency of the amount, such as \u0060CAD\u0060.",
+            "nullable": true
+          },
+          "unitNotConfirmed": {
+            "type": "boolean",
+            "description": "Always \u0060true\u0060.",
+            "readOnly": true
+          },
+          "note": {
+            "type": "string",
+            "description": "What to say beside the amount.",
+            "nullable": true
+          },
+          "form": {
+            "type": "string",
+            "description": "Type of the report that states the amount.",
+            "nullable": true
+          },
+          "filedDate": {
+            "type": "string",
+            "description": "Day the report was filed.",
+            "format": "date"
+          },
+          "accessionNumber": {
+            "type": "string",
+            "description": "Accession number of the report.",
+            "nullable": true
+          },
+          "documentId": {
+            "type": "string",
+            "description": "Document id of the report, or \u0060null\u0060. Send it to [Read filing\nlines](https://equibles.com/docs/api/endpoints/filings#read-filing-lines).",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "An amount whose filing gives conflicting units, so it may be 1,000 times too high or too low. Show it only with \u0060note\u0060, and\nleave it out of every calculation and comparison."
       },
       "UpdatePortfolioLotRequest": {
         "type": "object",

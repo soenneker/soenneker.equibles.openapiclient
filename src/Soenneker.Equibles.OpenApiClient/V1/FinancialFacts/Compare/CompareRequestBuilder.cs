@@ -22,7 +22,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.FinancialFacts.Compare
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CompareRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/financial-facts/compare{?basis*,concept*,period*,tickers*,year*}", pathParameters)
+        public CompareRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/financial-facts/compare{?basis*,concept*,includeUnconfirmedUnits*,period*,tickers*,year*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.FinancialFacts.Compare
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CompareRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/financial-facts/compare{?basis*,concept*,period*,tickers*,year*}", rawUrl)
+        public CompareRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/financial-facts/compare{?basis*,concept*,includeUnconfirmedUnits*,period*,tickers*,year*}", rawUrl)
         {
         }
         /// <summary>
@@ -112,6 +112,9 @@ namespace Soenneker.Equibles.OpenApiClient.V1.FinancialFacts.Compare
             [QueryParameter("concept")]
             public string Concept { get; set; }
 #endif
+            /// <summary>Set `true` to get `200` instead of `404` when we have no figures of this line for any company but have amounts in `unconfirmedUnits`: `data` is then empty. Default: `false`.</summary>
+            [QueryParameter("includeUnconfirmedUnits")]
+            public bool? IncludeUnconfirmedUnits { get; set; }
             /// <summary>The period. One of `FY`, `Q1`, `Q2`, `Q3`, `Q4`. Default: `FY`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -35,7 +35,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialFacts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FinancialFactsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeHalfYears*}", pathParameters)
+        public FinancialFactsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeHalfYears*,includeUnconfirmedUnits*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialFacts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FinancialFactsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeHalfYears*}", rawUrl)
+        public FinancialFactsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeHalfYears*,includeUnconfirmedUnits*}", rawUrl)
         {
         }
         /// <summary>
@@ -118,6 +118,9 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialFacts
             /// <summary>Set `true` to also get `halfYearly`: the half-years of a company whose filings state them in place of quarters. Default: `false`.</summary>
             [QueryParameter("includeHalfYears")]
             public bool? IncludeHalfYears { get; set; }
+            /// <summary>Set `true` to get `200` instead of `404` when we have no other figures for this request but have amounts in `unconfirmedUnits`: `data` is then empty. Default: `false`.</summary>
+            [QueryParameter("includeUnconfirmedUnits")]
+            public bool? IncludeUnconfirmedUnits { get; set; }
         }
     }
 }

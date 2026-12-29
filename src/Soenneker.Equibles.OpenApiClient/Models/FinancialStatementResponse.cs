@@ -24,7 +24,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string CompanyName { get; set; }
 #endif
-        /// <summary>One entry per line. Lines the company does not report are left out.</summary>
+        /// <summary>One entry per line. Lines the company does not report are left out. Empty only with `includeUnconfirmedUnits`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Equibles.OpenApiClient.Models.FinancialStatementLineDto>? Data { get; set; }
@@ -82,6 +82,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Ticker { get; set; }
 #endif
+        /// <summary>Amounts for lines missing from `data` in the same period, whose filing gives conflicting units. Not sent when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>? UnconfirmedUnits { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto> UnconfirmedUnits { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -110,6 +118,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "preliminaryNote", n => { PreliminaryNote = n.GetStringValue(); } },
                 { "statement", n => { Statement = n.GetStringValue(); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
+                { "unconfirmedUnits", n => { UnconfirmedUnits = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>(global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -129,6 +138,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("preliminaryNote", PreliminaryNote);
             writer.WriteStringValue("statement", Statement);
             writer.WriteStringValue("ticker", Ticker);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>("unconfirmedUnits", UnconfirmedUnits);
         }
     }
 }

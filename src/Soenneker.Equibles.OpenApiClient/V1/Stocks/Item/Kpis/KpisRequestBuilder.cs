@@ -92,7 +92,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Kpis
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class KpisRequestBuilderGetQueryParameters 
         {
-            /// <summary>Only this figure, by its `name`. Default: every figure.</summary>
+            /// <summary>Only this figure, by its `name`. A name that fits several figures, or one that combined different measures, answers 400 with the exact names to use. Default: every figure.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("metric")]

@@ -40,7 +40,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Concept { get; set; }
 #endif
-        /// <summary>Last day of the newest value.</summary>
+        /// <summary>Last day of the newest value. `null` when there are none.</summary>
         public Date? CoverageEndDate { get; set; }
         /// <summary>Set when this line ends long before the others, because the company may tag it differently now. Otherwise`null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -114,7 +114,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Ticker { get; set; }
 #endif
-        /// <summary>Unit of the values, such as `USD`, `USD/shares` or `%`.</summary>
+        /// <summary>Amounts for periods missing from the lists above, whose filing gives conflicting units, oldest first. Half-years only with`includeHalfYears`. Not sent when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>? UnconfirmedUnits { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto> UnconfirmedUnits { get; set; }
+#endif
+        /// <summary>Unit of the values, such as `USD`, `USD/shares` or `%`. `null` when there are none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Unit { get; set; }
@@ -154,6 +162,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "quarterly", n => { Quarterly = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactPointDto>(global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactPointDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tagWarning", n => { TagWarning = n.GetStringValue(); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
+                { "unconfirmedUnits", n => { UnconfirmedUnits = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>(global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "unit", n => { Unit = n.GetStringValue(); } },
             };
         }
@@ -178,6 +187,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactPointDto>("quarterly", Quarterly);
             writer.WriteStringValue("tagWarning", TagWarning);
             writer.WriteStringValue("ticker", Ticker);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>("unconfirmedUnits", UnconfirmedUnits);
             writer.WriteStringValue("unit", Unit);
         }
     }

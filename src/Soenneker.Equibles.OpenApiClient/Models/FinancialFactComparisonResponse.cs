@@ -61,6 +61,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string TagWarning { get; set; }
 #endif
+        /// <summary>Amounts of companies `missing` lists with `noData`, for the period asked for, whose filing gives conflicting units.They are not comparable with `data`. Not sent when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>? UnconfirmedUnits { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto> UnconfirmedUnits { get; set; }
+#endif
         /// <summary>The year asked for.</summary>
         public int? Year { get; set; }
         /// <summary>
@@ -87,6 +95,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "missing", n => { Missing = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactComparisonMissingDto>(global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactComparisonMissingDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "period", n => { Period = n.GetStringValue(); } },
                 { "tagWarning", n => { TagWarning = n.GetStringValue(); } },
+                { "unconfirmedUnits", n => { UnconfirmedUnits = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>(global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "year", n => { Year = n.GetIntValue(); } },
             };
         }
@@ -103,6 +112,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactComparisonMissingDto>("missing", Missing);
             writer.WriteStringValue("period", Period);
             writer.WriteStringValue("tagWarning", TagWarning);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>("unconfirmedUnits", UnconfirmedUnits);
             writer.WriteIntValue("year", Year);
         }
     }

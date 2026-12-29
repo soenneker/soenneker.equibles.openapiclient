@@ -22,7 +22,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialStatements.It
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithStatementItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-statements/{statement}{?asOf*,period*,year*}", pathParameters)
+        public WithStatementItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-statements/{statement}{?asOf*,includeUnconfirmedUnits*,period*,year*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialStatements.It
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithStatementItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-statements/{statement}{?asOf*,period*,year*}", rawUrl)
+        public WithStatementItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-statements/{statement}{?asOf*,includeUnconfirmedUnits*,period*,year*}", rawUrl)
         {
         }
         /// <summary>
@@ -95,6 +95,9 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialStatements.It
             /// <summary>The statement as it stood on this day, such as `2025-06-30`: only figures filed by then, with per-share values and share counts as filed. Default: none, the latest figures.</summary>
             [QueryParameter("asOf")]
             public Date? AsOf { get; set; }
+            /// <summary>Set `true` to get `200` instead of `404` when we have no other figures for this request but have amounts in `unconfirmedUnits`: `data` is then empty. Default: `false`.</summary>
+            [QueryParameter("includeUnconfirmedUnits")]
+            public bool? IncludeUnconfirmedUnits { get; set; }
             /// <summary>Which period; `H1` and `H2` are the half-years of a company that reports them. One of `FY`, `Q1`, `Q2`, `Q3`, `Q4`, `H1`, `H2`. Default: the latest fiscal year or quarter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

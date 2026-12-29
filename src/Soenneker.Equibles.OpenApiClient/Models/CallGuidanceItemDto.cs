@@ -63,6 +63,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public int? FiscalYear { get; set; }
         /// <summary>`true` when the figure comes from a table in the release, `false` when it comes from its text.</summary>
         public bool? FromTable { get; set; }
+        /// <summary>`possibly_superseded` when this is the latest guide with a date, but a call we cannot date gave another figure for the same thing: neither is known to be the current one. Left out otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GuideStatus { get; set; }
+#nullable restore
+#else
+        public string GuideStatus { get; set; }
+#endif
         /// <summary>High end of the range. Equal to `low` when one figure was given.</summary>
         public double? High { get; set; }
         /// <summary>Low end of the range.</summary>
@@ -137,6 +145,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "fiscalQuarter", n => { FiscalQuarter = n.GetIntValue(); } },
                 { "fiscalYear", n => { FiscalYear = n.GetIntValue(); } },
                 { "fromTable", n => { FromTable = n.GetBoolValue(); } },
+                { "guideStatus", n => { GuideStatus = n.GetStringValue(); } },
                 { "high", n => { High = n.GetDoubleValue(); } },
                 { "low", n => { Low = n.GetDoubleValue(); } },
                 { "metric", n => { Metric = n.GetStringValue(); } },
@@ -164,6 +173,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteIntValue("fiscalQuarter", FiscalQuarter);
             writer.WriteIntValue("fiscalYear", FiscalYear);
             writer.WriteBoolValue("fromTable", FromTable);
+            writer.WriteStringValue("guideStatus", GuideStatus);
             writer.WriteDoubleValue("high", High);
             writer.WriteDoubleValue("low", Low);
             writer.WriteStringValue("metric", Metric);

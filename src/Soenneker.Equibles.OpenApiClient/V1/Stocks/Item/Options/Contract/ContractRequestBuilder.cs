@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Equibles.OpenApiClient.Models;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.Bars;
+using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.OpenInterest;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.Trades;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract
         public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.Bars.BarsRequestBuilder Bars
         {
             get => new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.Bars.BarsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The openInterest property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.OpenInterest.OpenInterestRequestBuilder OpenInterest
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.OpenInterest.OpenInterestRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The trades property</summary>
         public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Options.Contract.Trades.TradesRequestBuilder Trades

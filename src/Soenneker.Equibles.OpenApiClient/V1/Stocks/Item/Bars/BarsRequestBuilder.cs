@@ -161,7 +161,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Bars
             /// <summary>How many bars to return, newest first. 1 to 500, or up to 50,000 with `format=csv`. Default: 250, or 50,000 with `format=csv`.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>`regular` is 09:30 to 16:00 New York, with the closing auction. `extended` adds 04:00 to 09:30 and 16:00 to 20:00. US listings only. Default: `regular`.</summary>
+            /// <summary>`regular` runs from 09:30 through the 16:00 New York minute (13:00 on an early-close day). `extended` adds 04:00 to 09:30 and after-hours to 20:00 (17:00 on an early-close day). US listings only. Default: `regular`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("session")]

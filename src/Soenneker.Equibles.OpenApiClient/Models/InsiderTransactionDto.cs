@@ -40,6 +40,22 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Day it was filed. For a corrected SEC row, the day of the correction. `null` for a CVM monthly report, which has`cvmMonthlyReport.filedOn`, and for the Swedish register, which has `swedishRegister.publishedAtSource`.</summary>
         public Date? FilingDate { get; set; }
+        /// <summary>What a manager&apos;s transaction declared to the AMF (MAR Article 19) states beyond the common fields, as filed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.FrenchPdmrFields? FrenchPdmr { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.FrenchPdmrFields FrenchPdmr { get; set; }
+#endif
+        /// <summary>What a German managers&apos; transaction (MAR Article 19) states beyond the common fields, as notified.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.GermanPdmrFields? GermanPdmr { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.GermanPdmrFields GermanPdmr { get; set; }
+#endif
         /// <summary>Name of the insider. `null` for a CVM monthly report, which names no one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,7 +126,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public global::Soenneker.Equibles.OpenApiClient.Models.SediTransactionFields Sedi { get; set; }
 #endif
-        /// <summary>Units of the security, as filed. SEC rows are unsigned (the type gives the side); SEDI and CVM rows are signed,negative when units leave the holding; Swedish rows count in `swedishRegister.unit`.</summary>
+        /// <summary>Units of the security, as filed. SEC rows are unsigned (the type gives the side); SEDI and CVM rows are signed,negative when units leave the holding; Swedish rows count in `swedishRegister.unit`. `null` for a German row, whichstates only money amounts.</summary>
         public double? Shares { get; set; }
         /// <summary>Units the insider holds after it: SEC on the current share count, SEDI as filed. `null` where the regime states none.</summary>
         public double? SharesOwnedAfter { get; set; }
@@ -140,7 +156,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string TransactionType { get; set; }
 #endif
-        /// <summary>SEC: `shares` times `pricePerShare`. CVM: the value the report states. `null` where the regime states none.</summary>
+        /// <summary>SEC: `shares` times `pricePerShare`. CVM and Germany: the value as stated. `null` where the regime states none.</summary>
         public double? Value { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -164,6 +180,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "cvmMonthlyReport", n => { CvmMonthlyReport = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.CvmMonthlyReportFields>(global::Soenneker.Equibles.OpenApiClient.Models.CvmMonthlyReportFields.CreateFromDiscriminatorValue); } },
                 { "filingDate", n => { FilingDate = n.GetDateValue(); } },
+                { "frenchPdmr", n => { FrenchPdmr = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.FrenchPdmrFields>(global::Soenneker.Equibles.OpenApiClient.Models.FrenchPdmrFields.CreateFromDiscriminatorValue); } },
+                { "germanPdmr", n => { GermanPdmr = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.GermanPdmrFields>(global::Soenneker.Equibles.OpenApiClient.Models.GermanPdmrFields.CreateFromDiscriminatorValue); } },
                 { "insiderName", n => { InsiderName = n.GetStringValue(); } },
                 { "isOpenMarketTrade", n => { IsOpenMarketTrade = n.GetBoolValue(); } },
                 { "isRule10b5One", n => { IsRule10b5One = n.GetBoolValue(); } },
@@ -195,6 +213,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.CvmMonthlyReportFields>("cvmMonthlyReport", CvmMonthlyReport);
             writer.WriteDateValue("filingDate", FilingDate);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.FrenchPdmrFields>("frenchPdmr", FrenchPdmr);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.GermanPdmrFields>("germanPdmr", GermanPdmr);
             writer.WriteStringValue("insiderName", InsiderName);
             writer.WriteBoolValue("isOpenMarketTrade", IsOpenMarketTrade);
             writer.WriteBoolValue("isRule10b5One", IsRule10b5One);

@@ -21,6 +21,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefGuidanceReadingDto> IssuedAtCall { get; set; }
 #endif
+        /// <summary>Guidance said on this call when we cannot date it, kept out of `issuedAtCall`. Sent only when there is any.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefUndatedGuidanceReadingDto>? IssuedAtCallDateUnconfirmed { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefUndatedGuidanceReadingDto> IssuedAtCallDateUnconfirmed { get; set; }
+#endif
         /// <summary>Reported figures against the last guidance given before the call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,6 +56,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "issuedAtCall", n => { IssuedAtCall = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefGuidanceReadingDto>(global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefGuidanceReadingDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "issuedAtCallDateUnconfirmed", n => { IssuedAtCallDateUnconfirmed = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefUndatedGuidanceReadingDto>(global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefUndatedGuidanceReadingDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reportedVsCompanyGuidance", n => { ReportedVsCompanyGuidance = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefReportedGuidanceDto>(global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefReportedGuidanceDto.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -59,6 +68,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefGuidanceReadingDto>("issuedAtCall", IssuedAtCall);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefUndatedGuidanceReadingDto>("issuedAtCallDateUnconfirmed", IssuedAtCallDateUnconfirmed);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsBriefReportedGuidanceDto>("reportedVsCompanyGuidance", ReportedVsCompanyGuidance);
         }
     }

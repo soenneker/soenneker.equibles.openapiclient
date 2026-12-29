@@ -16,7 +16,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     {
         /// <summary>Last price.</summary>
         public double? Close { get; set; }
-        /// <summary>`false` when the bar was still forming, so its figures can change.</summary>
+        /// <summary>`true` when the bar&apos;s time period had ended when read; `false` while still forming, so its figures can change.</summary>
         public bool? Final { get; set; }
         /// <summary>Highest price. `null` on BSE bars.</summary>
         public double? High { get; set; }

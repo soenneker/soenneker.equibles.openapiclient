@@ -14,9 +14,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GuidanceCoverageDto : IParsable
     {
-        /// <summary>Day of the newest one. `null` when we have read none.</summary>
+        /// <summary>Day of the newest one. `null` when we have read none, or can confirm the day of none.</summary>
         public Date? CoverageEndDate { get; set; }
-        /// <summary>Day of the oldest one. `null` when we have read none.</summary>
+        /// <summary>Day of the oldest one. `null` when we have read none, or can confirm the day of none.</summary>
         public Date? CoverageStartDate { get; set; }
         /// <summary>Releases and transcripts we have read. `0` means we have not read any yet.</summary>
         public int? DocumentsExamined { get; set; }

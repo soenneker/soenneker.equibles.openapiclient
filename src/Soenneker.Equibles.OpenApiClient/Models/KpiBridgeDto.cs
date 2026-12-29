@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Equibles.OpenApiClient.Models
 {
     /// <summary>
-    /// How the company gets to the figure from a GAAP one. `null` when the release does not say.
+    /// The filing’s reconciliation for the newest value, including its starting line and signed adjustments.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class KpiBridgeDto : IParsable

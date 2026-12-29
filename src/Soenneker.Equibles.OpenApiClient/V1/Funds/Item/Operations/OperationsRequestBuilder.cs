@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Funds.Item.Operations
         {
         }
         /// <summary>
-        /// Yearly operations reports (N-CEN) of one US fund, newest first.
+        /// Annual US fund operations reports (N-CEN) and amendments, newest first.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.FundOperationsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Funds.Item.Operations
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.FundOperationsResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.FundOperationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Yearly operations reports (N-CEN) of one US fund, newest first.
+        /// Annual US fund operations reports (N-CEN) and amendments, newest first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Funds.Item.Operations
             return new global::Soenneker.Equibles.OpenApiClient.V1.Funds.Item.Operations.OperationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Yearly operations reports (N-CEN) of one US fund, newest first.
+        /// Annual US fund operations reports (N-CEN) and amendments, newest first.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OperationsRequestBuilderGetQueryParameters 

@@ -14,6 +14,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CallGuidancePriorRangeDto : IParsable
     {
+        /// <summary>Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `filedDate` is then the day of the release, and the call can have been held later.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DateNote { get; set; }
+#nullable restore
+#else
+        public string DateNote { get; set; }
+#endif
         /// <summary>Day that range was filed.</summary>
         public Date? FiledDate { get; set; }
         /// <summary>High end of that range.</summary>
@@ -38,6 +46,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "dateNote", n => { DateNote = n.GetStringValue(); } },
                 { "filedDate", n => { FiledDate = n.GetDateValue(); } },
                 { "high", n => { High = n.GetDoubleValue(); } },
                 { "low", n => { Low = n.GetDoubleValue(); } },
@@ -50,6 +59,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("dateNote", DateNote);
             writer.WriteDateValue("filedDate", FiledDate);
             writer.WriteDoubleValue("high", High);
             writer.WriteDoubleValue("low", Low);

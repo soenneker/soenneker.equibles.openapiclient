@@ -58,9 +58,17 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string CountNoun { get; set; }
 #endif
+        /// <summary>Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `filedDate` is then the day of the release, and the call can have been held later.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DateNote { get; set; }
+#nullable restore
+#else
+        public string DateNote { get; set; }
+#endif
         /// <summary>Source ID for `GET /v1/filings/{id}/lines`. `null` when the source is unavailable.</summary>
         public Guid? DocumentId { get; set; }
-        /// <summary>Day it was filed.</summary>
+        /// <summary>Day it was filed, or day of the call. See `dateNote`.</summary>
         public Date? FiledDate { get; set; }
         /// <summary>Page of the filing on equibles.com, where it opens. `null` when we do not hold it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -84,6 +92,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>`true` when it comes from a table, `false` when it comes from the text.</summary>
         public bool? FromTable { get; set; }
+        /// <summary>`possibly_superseded` when this is the latest guide with a date, but a call we cannot date gave another figure for the same thing: neither is known to be the current one. Left out otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GuideStatus { get; set; }
+#nullable restore
+#else
+        public string GuideStatus { get; set; }
+#endif
         /// <summary>High end of the range. Equal to `low` when one figure was given.</summary>
         public double? High { get; set; }
         /// <summary>Low end of the range.</summary>
@@ -163,6 +179,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "basis", n => { Basis = n.GetStringValue(); } },
                 { "changeVsPrior", n => { ChangeVsPrior = n.GetStringValue(); } },
                 { "countNoun", n => { CountNoun = n.GetStringValue(); } },
+                { "dateNote", n => { DateNote = n.GetStringValue(); } },
                 { "documentId", n => { DocumentId = n.GetGuidValue(); } },
                 { "filedDate", n => { FiledDate = n.GetDateValue(); } },
                 { "filingUrl", n => { FilingUrl = n.GetStringValue(); } },
@@ -170,6 +187,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "fiscalYear", n => { FiscalYear = n.GetIntValue(); } },
                 { "form", n => { Form = n.GetStringValue(); } },
                 { "fromTable", n => { FromTable = n.GetBoolValue(); } },
+                { "guideStatus", n => { GuideStatus = n.GetStringValue(); } },
                 { "high", n => { High = n.GetDoubleValue(); } },
                 { "low", n => { Low = n.GetDoubleValue(); } },
                 { "metric", n => { Metric = n.GetStringValue(); } },
@@ -198,6 +216,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("basis", Basis);
             writer.WriteStringValue("changeVsPrior", ChangeVsPrior);
             writer.WriteStringValue("countNoun", CountNoun);
+            writer.WriteStringValue("dateNote", DateNote);
             writer.WriteGuidValue("documentId", DocumentId);
             writer.WriteDateValue("filedDate", FiledDate);
             writer.WriteStringValue("filingUrl", FilingUrl);
@@ -205,6 +224,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteIntValue("fiscalYear", FiscalYear);
             writer.WriteStringValue("form", Form);
             writer.WriteBoolValue("fromTable", FromTable);
+            writer.WriteStringValue("guideStatus", GuideStatus);
             writer.WriteDoubleValue("high", High);
             writer.WriteDoubleValue("low", Low);
             writer.WriteStringValue("metric", Metric);

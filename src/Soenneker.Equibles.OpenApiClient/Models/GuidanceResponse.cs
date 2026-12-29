@@ -37,6 +37,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceItemDto> Data { get; set; }
 #endif
+        /// <summary>Figures guided on calls we cannot date, kept out of `data`. One entry per figure, by the last period acall guides. Never current guidance. `fiscalYear`, `maxReleases` and `limit` apply to this list on its own. Sent only when there are any.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceUndatedItemDto>? DateUnconfirmed { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceUndatedItemDto> DateUnconfirmed { get; set; }
+#endif
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +82,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "coverage", n => { Coverage = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceCoverageDto>(global::Soenneker.Equibles.OpenApiClient.Models.GuidanceCoverageDto.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceItemDto>(global::Soenneker.Equibles.OpenApiClient.Models.GuidanceItemDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "dateUnconfirmed", n => { DateUnconfirmed = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceUndatedItemDto>(global::Soenneker.Equibles.OpenApiClient.Models.GuidanceUndatedItemDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
             };
@@ -88,6 +97,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceCoverageDto>("coverage", Coverage);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceItemDto>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.GuidanceUndatedItemDto>("dateUnconfirmed", DateUnconfirmed);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteStringValue("ticker", Ticker);
         }

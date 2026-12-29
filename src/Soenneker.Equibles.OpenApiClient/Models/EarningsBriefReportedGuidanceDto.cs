@@ -14,6 +14,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EarningsBriefReportedGuidanceDto : IParsable
     {
+        /// <summary>Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `guidanceFiledDate` is then the day of the release, and the call can have been held later.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GuidanceDateNote { get; set; }
+#nullable restore
+#else
+        public string GuidanceDateNote { get; set; }
+#endif
         /// <summary>Day the guidance was filed.</summary>
         public Date? GuidanceFiledDate { get; set; }
         /// <summary>Page of the filing on equibles.com, where it opens. `null` when we do not hold it.</summary>
@@ -58,6 +66,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "guidanceDateNote", n => { GuidanceDateNote = n.GetStringValue(); } },
                 { "guidanceFiledDate", n => { GuidanceFiledDate = n.GetDateValue(); } },
                 { "guidanceFilingUrl", n => { GuidanceFilingUrl = n.GetStringValue(); } },
                 { "guidanceForm", n => { GuidanceForm = n.GetStringValue(); } },
@@ -71,6 +80,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("guidanceDateNote", GuidanceDateNote);
             writer.WriteDateValue("guidanceFiledDate", GuidanceFiledDate);
             writer.WriteStringValue("guidanceFilingUrl", GuidanceFilingUrl);
             writer.WriteStringValue("guidanceForm", GuidanceForm);

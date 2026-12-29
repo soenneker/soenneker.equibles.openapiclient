@@ -31,6 +31,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>For a historical company edition, when it became available in the archive, in UTC. Omitted for regular readings.</summary>
         public DateTimeOffset? ArchivePublishedAt { get; set; }
+        /// <summary>For an archived company edition, the statements its report prints above a table, whatever the filters or the page. Omitted when there are none and for regular readings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateStatementNote>? ArchiveStatementNotes { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateStatementNote> ArchiveStatementNotes { get; set; }
+#endif
         /// <summary>When we read them, in UTC. For a compiled consensus or `includesCompiled`, when we read the oldest estimate.</summary>
         public DateTimeOffset? CapturedAt { get; set; }
         /// <summary>Company name.</summary>
@@ -174,6 +182,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "archiveConflicts", n => { ArchiveConflicts = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.ArchivePrintedConflict>(global::Soenneker.Equibles.OpenApiClient.Models.ArchivePrintedConflict.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "archiveGeneralNotes", n => { ArchiveGeneralNotes = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateGeneralNote>(global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateGeneralNote.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "archivePublishedAt", n => { ArchivePublishedAt = n.GetDateTimeOffsetValue(); } },
+                { "archiveStatementNotes", n => { ArchiveStatementNotes = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateStatementNote>(global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateStatementNote.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "capturedAt", n => { CapturedAt = n.GetDateTimeOffsetValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "companyPageReadAt", n => { CompanyPageReadAt = n.GetDateTimeOffsetValue(); } },
@@ -208,6 +217,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.ArchivePrintedConflict>("archiveConflicts", ArchiveConflicts);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateGeneralNote>("archiveGeneralNotes", ArchiveGeneralNotes);
             writer.WriteDateTimeOffsetValue("archivePublishedAt", ArchivePublishedAt);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateStatementNote>("archiveStatementNotes", ArchiveStatementNotes);
             writer.WriteDateTimeOffsetValue("capturedAt", CapturedAt);
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteDateTimeOffsetValue("companyPageReadAt", CompanyPageReadAt);

@@ -7071,12 +7071,12 @@
         "tags": [
           "Funds"
         ],
-        "summary": "Yearly operations reports (N-CEN) of one US fund, newest first.",
+        "summary": "Annual US fund operations reports (N-CEN) and amendments, newest first.",
         "parameters": [
           {
             "name": "ticker",
             "in": "path",
-            "description": "The fund: its symbol, SEC series number or `profileId`, such as `QQQ`.",
+            "description": "The fund's symbol, SEC series number or `profileId`, such as `AOD`.",
             "required": true,
             "schema": {
               "type": "string"
@@ -7094,7 +7094,7 @@
         ],
         "responses": {
           "200": {
-            "description": "One entry per report, newest first.",
+            "description": "One entry per filing, newest first. An amendment can cover the same period as the original.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8720,7 +8720,7 @@
           "InsiderTrading"
         ],
         "summary": "Transactions the insiders of one company reported, newest first, under each regime that covers the listing.",
-        "description": "A US ticker reads SEC Forms 4 and 5. A listing outside the US, written `MIC:TICKER`, reads the regime of its country:\nSEDI for Canada, the CVM monthly insider reports for Brazil, Finansinspektionen's insider register for Sweden,\nand the FCA's PDMR notifications\n(MAR Article 19) for the United Kingdom, one row per filed price and volume line with pence converted to pounds.\nSweden's register and the FCA notifications identify the company by LEI and the security by ISIN, so they also\nanswer for the company's listings in other countries. A listing two regimes cover reads both: rows are grouped by regime in the order of `regimes`, each\nin its regime's own order, and never added together. Every row has the same fields and names its `regime`, which\n`regimes` describes; a field the regime does not state is `null`. A TSX or TSX Venture line the exchange lists but\nwe do not track answers through the company's tracked line, named in `recordedLine`. A listing no regime covers\nanswers 404, saying so.",
+        "description": "A US ticker reads SEC Forms 4 and 5. A listing outside the US, written `MIC:TICKER`, reads the regime of its country:\nSEDI for Canada, the CVM monthly insider reports for Brazil, Finansinspektionen's insider register for Sweden,\nthe UK's PDMR notifications with prices in pounds, German managers' transactions with values in money and no share counts,\nand French managers' transactions. UK and French declarations give one row per filed price and volume line.\nThe Swedish, UK, German and French regimes also answer for the company's listings in other countries when they\nidentify the company. A listing covered by multiple regimes reads all of them. Rows are grouped in the order of `regimes`, each\nin its regime's own order, and never added together. Every row has the same fields and names its `regime`, which\n`regimes` describes; a field the regime does not state is `null`. A TSX or TSX Venture line the exchange lists but\nwe do not track answers through the company's tracked line, named in `recordedLine`. A listing no regime covers\nanswers 404, saying so.",
         "parameters": [
           {
             "name": "ticker",
@@ -11778,6 +11778,111 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OptionBarsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stocks/{ticker}/options/contract/open-interest": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Daily open interest of one US option contract, live or expired, newest first.",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "The underlying, such as `AAPL`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "The exact contract, such as `O:AAPL270617C00350000`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "First day to include, `yyyy-MM-dd`. Default: 90 days before `endDate`, or before the expiration when that is earlier.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "Last day to include, `yyyy-MM-dd`. Default: today.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many stored days to return. 1 to 500. Default: 250.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 250
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionOpenInterestHistoryResponse"
                 }
               }
             }
@@ -16666,7 +16771,7 @@
           {
             "name": "session",
             "in": "query",
-            "description": "`regular` is 09:30 to 16:00 New York, with the closing auction. `extended` adds 04:00 to 09:30 and 16:00 to 20:00. US listings only. Default: `regular`.",
+            "description": "`regular` runs from 09:30 through the 16:00 New York minute (13:00 on an early-close day). `extended` adds 04:00 to 09:30 and after-hours to 20:00 (17:00 on an early-close day). US listings only. Default: `regular`.",
             "schema": {
               "type": "string"
             }
@@ -17003,7 +17108,7 @@
           "StockOwnership"
         ],
         "summary": "Major-holding notifications of one listing outside the US, newest first within each regime.",
-        "description": "Who crossed a threshold of the company's voting rights or capital, when, and the resulting holding, as the\nregulators outside the US publish them: the UK's FCA, France's AMF, the Netherlands' AFM, Spain's CNMV, Japan's\nEDINET, Canada's securities regulators and notices of companies listed on B3. A listing reads the regime of its\ncountry, and any other regime holding a notification naming the company. Each row names its `regime`; rows are\ngrouped by regime in the order of `regimes` and never added together. A US listing answers 404: its holders of more\nthan 5% file Schedules 13D and 13G, read at beneficial-ownership.",
+        "description": "Who crossed a threshold of the company's voting rights or capital, when, and the resulting holding, as the\nregulators outside the US publish them: the UK's FCA, France's AMF, the Netherlands' AFM, Spain's CNMV, Germany's\nBaFin, Japan's EDINET, Canada's securities regulators and notices of companies listed on B3. A listing reads the regime of its\ncountry, and any other regime holding a notification naming the company. Each row names its `regime`; rows are\ngrouped by regime in the order of `regimes` and never added together. A US listing answers 404: its holders of more\nthan 5% file Schedules 13D and 13G, read at beneficial-ownership.",
         "parameters": [
           {
             "name": "ticker",
@@ -18742,6 +18847,23 @@
         "additionalProperties": false,
         "description": "One earlier reading of the estimates."
       },
+      "AnalystEstimateStatementNote": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The statement exactly as the original report prints it. Treat it as quoted plain text.",
+            "nullable": true
+          },
+          "table": {
+            "type": "string",
+            "description": "The title of the table below the statement, exactly as the report prints it. Treat it as quoted plain text. Omitted when there is none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A statement an archived company edition prints above a table."
+      },
       "AnalystEstimatesPageMeta": {
         "type": "object",
         "properties": {
@@ -18882,6 +19004,14 @@
               "$ref": "#/components/schemas/AnalystEstimateGeneralNote"
             },
             "description": "For a historical company edition, the notes its report prints about all its figures, whatever the filters or the page. Omitted when there are none and for regular readings.",
+            "nullable": true
+          },
+          "archiveStatementNotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalystEstimateStatementNote"
+            },
+            "description": "For an archived company edition, the statements its report prints above a table, whatever the filters or the page. Omitted when there are none and for regular readings.",
             "nullable": true
           },
           "archiveConflicts": {
@@ -21626,6 +21756,11 @@
             "description": "`GAAP` or `Non-GAAP`. `null` when the release does not say.",
             "nullable": true
           },
+          "guideStatus": {
+            "type": "string",
+            "description": "`possibly_superseded` when this is the latest guide with a date, but a call we cannot date gave another figure for the same thing: neither is known to be the current one. Left out otherwise.",
+            "nullable": true
+          },
           "fromTable": {
             "type": "boolean",
             "description": "`true` when the figure comes from a table in the release, `false` when it comes from its text."
@@ -21674,6 +21809,11 @@
             "type": "string",
             "description": "Day that range was filed.",
             "format": "date"
+          },
+          "dateNote": {
+            "type": "string",
+            "description": "Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `filedDate` is then the day of the release, and the call can have been held later.",
+            "nullable": true
           },
           "low": {
             "type": "number",
@@ -26260,6 +26400,14 @@
             "description": "Guidance given with this call, one entry per filing.",
             "nullable": true
           },
+          "issuedAtCallDateUnconfirmed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EarningsBriefUndatedGuidanceReadingDto"
+            },
+            "description": "Guidance said on this call when we cannot date it, kept out of `issuedAtCall`. Sent only when there is any.",
+            "nullable": true
+          },
           "reportedVsCompanyGuidance": {
             "type": "array",
             "items": {
@@ -26277,8 +26425,13 @@
         "properties": {
           "filedDate": {
             "type": "string",
-            "description": "Day it was filed.",
+            "description": "Day it was filed, or day of the call. See `dateNote`.",
             "format": "date"
+          },
+          "dateNote": {
+            "type": "string",
+            "description": "Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `filedDate` is then the day of the release, and the call can have been held later.",
+            "nullable": true
           },
           "form": {
             "type": "string",
@@ -26355,6 +26508,11 @@
             "description": "Day the guidance was filed.",
             "format": "date"
           },
+          "guidanceDateNote": {
+            "type": "string",
+            "description": "Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `guidanceFiledDate` is then the day of the release, and the call can have been held later.",
+            "nullable": true
+          },
           "guidanceForm": {
             "type": "string",
             "description": "Type of filing, such as `8-K`.",
@@ -26371,6 +26529,36 @@
         },
         "additionalProperties": false,
         "description": "One reported figure against its guidance."
+      },
+      "EarningsBriefUndatedGuidanceReadingDto": {
+        "type": "object",
+        "properties": {
+          "dateStatus": {
+            "type": "string",
+            "description": "`unconfirmed`: we cannot date the call.",
+            "nullable": true
+          },
+          "form": {
+            "type": "string",
+            "description": "Type of source, such as `Earnings Call`.",
+            "nullable": true
+          },
+          "filingUrl": {
+            "type": "string",
+            "description": "Page of the source on equibles.com, where it opens. `null` when we do not hold it.",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallGuidanceItemDto"
+            },
+            "description": "One entry per figure guided. `actual`, `changeVsPrior` and `priorGuidanceRange` are `null`.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Guidance said on this call, when we cannot date the call."
       },
       "EarningsCallEventResponse": {
         "type": "object",
@@ -30603,6 +30791,71 @@
         "additionalProperties": false,
         "description": "The series."
       },
+      "FrenchPdmrFields": {
+        "type": "object",
+        "properties": {
+          "declarationNumber": {
+            "type": "string",
+            "description": "Number of the declaration, such as `2026DD1167966`. Its lines share it.",
+            "nullable": true
+          },
+          "issuerName": {
+            "type": "string",
+            "description": "Name of the issuer, as the declaration states it.",
+            "nullable": true
+          },
+          "issuerLei": {
+            "type": "string",
+            "description": "Legal Entity Identifier of the issuer. `null` when none is stated, or nothing else confirms the stated one.",
+            "nullable": true
+          },
+          "issuerIsin": {
+            "type": "string",
+            "description": "ISIN the issuer is declared under. `null` when none is stated.",
+            "nullable": true
+          },
+          "isin": {
+            "type": "string",
+            "description": "ISIN of the instrument dealt in. `null` when the declaration states none that is valid.",
+            "nullable": true
+          },
+          "transactionKind": {
+            "type": "string",
+            "description": "The transaction's nature in English, when it is one the form lists: `Acquisition`, `Disposal`, `Subscription` or\n`Exercise`. An `Acquisition` can be a free share award. `null` for any other wording, which `transactionType` holds.",
+            "nullable": true
+          },
+          "linkedToShareProgramme": {
+            "type": "boolean",
+            "description": "`true` when it comes from a stock option exercise or a free or performance share award, `false` when not. `null` when\nthe declaration does not say.",
+            "nullable": true
+          },
+          "closelyAssociated": {
+            "type": "boolean",
+            "description": "`true` when a person closely associated with a manager dealt; `role` then names the manager."
+          },
+          "amendment": {
+            "type": "boolean",
+            "description": "`true` when the declaration amends an earlier one."
+          },
+          "amendmentDetails": {
+            "type": "string",
+            "description": "What the amendment changes, as filed.",
+            "nullable": true
+          },
+          "tradingVenue": {
+            "type": "string",
+            "description": "Where it traded, as filed.",
+            "nullable": true
+          },
+          "comments": {
+            "type": "string",
+            "description": "The declarant's comments, as filed. `null` when there are none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a manager's transaction declared to the AMF (MAR Article 19) states beyond the common fields, as filed."
+      },
       "FundDto": {
         "type": "object",
         "properties": {
@@ -31014,7 +31267,7 @@
           },
           "reportPeriodEnd": {
             "type": "string",
-            "description": "Last day of the year it covers.",
+            "description": "End of the reporting period. An original filing and its amendments can share this date.",
             "format": "date"
           },
           "investmentCompanyType": {
@@ -31039,12 +31292,30 @@
             "type": "boolean",
             "description": "`true` for the last report."
           },
+          "navPerShare": {
+            "type": "number",
+            "description": "Fiscal year-end net asset value per common share in US dollars. `null` if unstated, pending publication or unavailable for the requested fund or security, including an ambiguous match.",
+            "format": "double",
+            "nullable": true
+          },
+          "marketPricePerShare": {
+            "type": "number",
+            "description": "Fiscal year-end market price per common share in US dollars. `null` for the same reasons as `navPerShare`.",
+            "format": "double",
+            "nullable": true
+          },
+          "premiumOrDiscountPercent": {
+            "type": "number",
+            "description": "Market price less NAV as a percentage of NAV in this filing. Negative means a discount. `0` means the price matched NAV to the precision shown. `null` when the two amounts cannot be compared.",
+            "format": "double",
+            "nullable": true
+          },
           "serviceProviders": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/FundServiceProviderDto"
             },
-            "description": "One entry per company that serves the fund.",
+            "description": "Service providers the registrant named in this filing. They can cover several series.",
             "nullable": true
           }
         },
@@ -31340,6 +31611,37 @@
         },
         "additionalProperties": false,
         "description": "One company."
+      },
+      "GermanPdmrFields": {
+        "type": "object",
+        "properties": {
+          "issuerName": {
+            "type": "string",
+            "description": "Name of the issuer, as stated.",
+            "nullable": true
+          },
+          "isin": {
+            "type": "string",
+            "description": "ISIN of the instrument, which can be a bond or a derivative. `null` when none is stated.",
+            "nullable": true
+          },
+          "closelyAssociated": {
+            "type": "boolean",
+            "description": "`true` when a person closely associated with the manager dealt."
+          },
+          "publishedAt": {
+            "type": "string",
+            "description": "When the transaction was made public, in UTC.",
+            "format": "date-time"
+          },
+          "tradingVenue": {
+            "type": "string",
+            "description": "Where it traded, as stated. `null` when it is not.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a German managers' transaction (MAR Article 19) states beyond the common fields, as notified."
       },
       "GoingConcernCurrentDto": {
         "type": "object",
@@ -31845,13 +32147,13 @@
           },
           "coverageStartDate": {
             "type": "string",
-            "description": "Day of the oldest one. `null` when we have read none.",
+            "description": "Day of the oldest one. `null` when we have read none, or can confirm the day of none.",
             "format": "date",
             "nullable": true
           },
           "coverageEndDate": {
             "type": "string",
-            "description": "Day of the newest one. `null` when we have read none.",
+            "description": "Day of the newest one. `null` when we have read none, or can confirm the day of none.",
             "format": "date",
             "nullable": true
           },
@@ -31869,8 +32171,13 @@
         "properties": {
           "filedDate": {
             "type": "string",
-            "description": "Day it was filed.",
+            "description": "Day it was filed, or day of the call. See `dateNote`.",
             "format": "date"
+          },
+          "dateNote": {
+            "type": "string",
+            "description": "Sent only for a call we date by its results release, in words to show as given: `results released on 2026-07-30`. `filedDate` is then the day of the release, and the call can have been held later.",
+            "nullable": true
           },
           "form": {
             "type": "string",
@@ -31946,6 +32253,11 @@
           "basis": {
             "type": "string",
             "description": "`Gaap` (IFRS included), `NonGaap` (non-IFRS included) or `Unspecified`.",
+            "nullable": true
+          },
+          "guideStatus": {
+            "type": "string",
+            "description": "`possibly_superseded` when this is the latest guide with a date, but a call we cannot date gave another figure for the same thing: neither is known to be the current one. Left out otherwise.",
             "nullable": true
           },
           "fromTable": {
@@ -32031,12 +32343,118 @@
             "description": "One entry per figure guided, newest release first.",
             "nullable": true
           },
+          "dateUnconfirmed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuidanceUndatedItemDto"
+            },
+            "description": "Figures guided on calls we cannot date, kept out of `data`. One entry per figure, by the last period a\ncall guides. Never current guidance. `fiscalYear`, `maxReleases` and `limit` apply to this list on its own. Sent only when there are any.",
+            "nullable": true
+          },
           "coverage": {
             "$ref": "#/components/schemas/GuidanceCoverageDto"
           }
         },
         "additionalProperties": false,
         "description": "Guidance of one company."
+      },
+      "GuidanceUndatedItemDto": {
+        "type": "object",
+        "properties": {
+          "dateStatus": {
+            "type": "string",
+            "description": "`unconfirmed`: we cannot date the call.",
+            "nullable": true
+          },
+          "form": {
+            "type": "string",
+            "description": "Type of source, such as `Earnings Call`.",
+            "nullable": true
+          },
+          "documentId": {
+            "type": "string",
+            "description": "Source ID for `GET /v1/filings/{id}/lines`. `null` when the source is unavailable.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "filingUrl": {
+            "type": "string",
+            "description": "Page of the source on equibles.com, where it opens. `null` when we do not hold it.",
+            "nullable": true
+          },
+          "metric": {
+            "type": "string",
+            "description": "What is guided, in the words of the call.",
+            "nullable": true
+          },
+          "metricKind": {
+            "type": "string",
+            "description": "`Revenue`, `EpsDiluted` or `Other`.",
+            "nullable": true
+          },
+          "period": {
+            "type": "string",
+            "description": "Period it is for, in the words of the call.",
+            "nullable": true
+          },
+          "fiscalYear": {
+            "type": "integer",
+            "description": "The company's fiscal year of that period. `null` when the period is not one fiscal period.",
+            "format": "int32",
+            "nullable": true
+          },
+          "fiscalQuarter": {
+            "type": "integer",
+            "description": "Fiscal quarter of that period, 1 to 4. `null` for any longer period: a full year, or a half when `period` says so.",
+            "format": "int32",
+            "nullable": true
+          },
+          "low": {
+            "type": "number",
+            "description": "Low end of the range.",
+            "format": "double",
+            "nullable": true
+          },
+          "high": {
+            "type": "number",
+            "description": "High end of the range. Equal to `low` when one figure was given.",
+            "format": "double",
+            "nullable": true
+          },
+          "midpoint": {
+            "type": "number",
+            "description": "Middle of the range.",
+            "format": "double",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit of the figures: `percent`, the currency they are stated in as an ISO code such as `USD` or `EUR`, that code per share such as `USD/share`, or `count` for a number of things such as homes or stores.",
+            "nullable": true
+          },
+          "countNoun": {
+            "type": "string",
+            "description": "What is counted, in the words of the call, such as `homes`. Sent only when `unit` is `count`.",
+            "nullable": true
+          },
+          "basis": {
+            "type": "string",
+            "description": "`Gaap` (IFRS included), `NonGaap` (non-IFRS included) or `Unspecified`.",
+            "nullable": true
+          },
+          "quote": {
+            "type": "string",
+            "description": "The sentence it comes from.",
+            "nullable": true
+          },
+          "periodEnded": {
+            "type": "boolean",
+            "description": "`true` when the calendar establishes that the period ended. `false` when closure is still unconfirmed. `null` when the guidance does not establish a dateable period.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One figure guided on a call whose day is not confirmed. It has no date, and is not compared with a result or an earlier range."
       },
       "HolderActivityDto": {
         "type": "object",
@@ -34287,7 +34705,7 @@
           },
           "shares": {
             "type": "number",
-            "description": "Units of the security, as filed. SEC rows are unsigned (the type gives the side); SEDI and CVM rows are signed,\nnegative when units leave the holding; Swedish rows count in `swedishRegister.unit`.",
+            "description": "Units of the security, as filed. SEC rows are unsigned (the type gives the side); SEDI and CVM rows are signed,\nnegative when units leave the holding; Swedish rows count in `swedishRegister.unit`. `null` for a German row, which\nstates only money amounts.",
             "format": "double",
             "nullable": true
           },
@@ -34299,7 +34717,7 @@
           },
           "value": {
             "type": "number",
-            "description": "SEC: `shares` times `pricePerShare`. CVM: the value the report states. `null` where the regime states none.",
+            "description": "SEC: `shares` times `pricePerShare`. CVM and Germany: the value as stated. `null` where the regime states none.",
             "format": "double",
             "nullable": true
           },
@@ -34348,6 +34766,12 @@
           },
           "britishPdmr": {
             "$ref": "#/components/schemas/BritishPdmrFields"
+          },
+          "germanPdmr": {
+            "$ref": "#/components/schemas/GermanPdmrFields"
+          },
+          "frenchPdmr": {
+            "$ref": "#/components/schemas/FrenchPdmrFields"
           }
         },
         "additionalProperties": false,
@@ -36735,7 +37159,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "How the company gets to the figure from a GAAP one. `null` when the release does not say."
+        "description": "The filing’s reconciliation for the newest value, including its starting line and signed adjustments."
       },
       "KpiPointDto": {
         "type": "object",
@@ -37745,7 +38169,7 @@
           },
           "sourceId": {
             "type": "string",
-            "description": "Id of the notification in the regime's register.",
+            "description": "Id of the notification in the regime's register, or ours where the register gives none, as the German one.",
             "nullable": true
           },
           "holderName": {
@@ -37765,8 +38189,9 @@
           },
           "eventDate": {
             "type": "string",
-            "description": "Day the threshold was crossed or reached.",
-            "format": "date"
+            "description": "Day the threshold was crossed or reached. `null` where it is not stated, as for every German row, which has only its publication date.",
+            "format": "date",
+            "nullable": true
           },
           "publicationDate": {
             "type": "string",
@@ -40416,6 +40841,146 @@
         },
         "additionalProperties": false,
         "description": "Last trade. Only when the source gives one."
+      },
+      "OptionOpenInterestContractDto": {
+        "type": "object",
+        "properties": {
+          "occTicker": {
+            "type": "string",
+            "description": "Symbol of the contract, such as `O:AAPL270617C00350000`.",
+            "nullable": true
+          },
+          "contractType": {
+            "type": "string",
+            "description": "`Call` or `Put`.",
+            "nullable": true
+          },
+          "strikePrice": {
+            "type": "number",
+            "description": "Strike price, in US dollars.",
+            "format": "double"
+          },
+          "expirationDate": {
+            "type": "string",
+            "description": "Expiration date.",
+            "format": "date"
+          },
+          "series": {
+            "type": "string",
+            "description": "`standard`, `adjusted` when it delivers something other than the usual shares, or `unknown` when that was not stated.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The contract an open interest history belongs to."
+      },
+      "OptionOpenInterestCoverageDto": {
+        "type": "object",
+        "properties": {
+          "storedFrom": {
+            "type": "string",
+            "description": "First day stored. Earlier days cannot be filled in.",
+            "format": "date"
+          },
+          "storedThrough": {
+            "type": "string",
+            "description": "Last day stored.",
+            "format": "date"
+          },
+          "uncapturedSessions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Trading days without a stored day, oldest first: the gaps between the days of this answer and any gap before the next page. Open interest on them is unknown.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The days stored for the contracts of one underlying."
+      },
+      "OptionOpenInterestDayDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Trading day the count belongs to.",
+            "format": "date"
+          },
+          "openInterest": {
+            "type": "integer",
+            "description": "Open contracts at the end of the day. `0` is a stated zero. `null` when the stored day states no count for the contract, which is unknown and not zero.",
+            "format": "int64",
+            "nullable": true
+          },
+          "series": {
+            "type": "string",
+            "description": "`standard`, `adjusted` or `unknown`, as stated that day. `null` without a count.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Open interest of one contract at the end of one stored day."
+      },
+      "OptionOpenInterestHistoryResponse": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Symbol of the underlying.",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day asked for.",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day asked for. No day after the expiration is returned.",
+            "format": "date"
+          },
+          "returned": {
+            "type": "integer",
+            "description": "Days in this answer.",
+            "format": "int32"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "`true` when older stored days exist between the dates asked for."
+          },
+          "nextEndDate": {
+            "type": "string",
+            "description": "Send this as `endDate`, with the same `startDate`, to get the older days. `null` when `truncated` is `false`.",
+            "format": "date",
+            "nullable": true
+          },
+          "contract": {
+            "$ref": "#/components/schemas/OptionOpenInterestContractDto"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/OptionOpenInterestCoverageDto"
+          },
+          "note": {
+            "type": "string",
+            "description": "What a missing count means, and a warning when the contract is not a standard one.",
+            "nullable": true
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionOpenInterestDayDto"
+            },
+            "description": "One entry per stored day, newest first.",
+            "nullable": true
+          },
+          "listingNotice": {
+            "$ref": "#/components/schemas/ListingNotice"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Daily open interest of one option contract."
       },
       "OptionPreviousSessionDto": {
         "type": "object",
@@ -46944,7 +47509,7 @@
           },
           "final": {
             "type": "boolean",
-            "description": "`false` when the bar was still forming, so its figures can change."
+            "description": "`true` when the bar's time period had ended when read; `false` while still forming, so its figures can change."
           }
         },
         "additionalProperties": false,

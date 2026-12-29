@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string DocumentUrl { get; set; }
 #endif
-        /// <summary>Day the threshold was crossed or reached.</summary>
+        /// <summary>Day the threshold was crossed or reached. `null` where it is not stated, as for every German row, which has only its publication date.</summary>
         public Date? EventDate { get; set; }
         /// <summary>Legal Entity Identifier of the holder. `null` when not stated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -84,7 +84,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string ShareClass { get; set; }
 #endif
-        /// <summary>Id of the notification in the regime&apos;s register.</summary>
+        /// <summary>Id of the notification in the regime&apos;s register, or ours where the register gives none, as the German one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceId { get; set; }

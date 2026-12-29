@@ -38,9 +38,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public bool? IsFirstFiling { get; set; }
         /// <summary>`true` for the last report.</summary>
         public bool? IsLastFiling { get; set; }
-        /// <summary>Last day of the year it covers.</summary>
+        /// <summary>Fiscal year-end market price per common share in US dollars. `null` for the same reasons as `navPerShare`.</summary>
+        public double? MarketPricePerShare { get; set; }
+        /// <summary>Fiscal year-end net asset value per common share in US dollars. `null` if unstated, pending publication or unavailable for the requested fund or security, including an ambiguous match.</summary>
+        public double? NavPerShare { get; set; }
+        /// <summary>Market price less NAV as a percentage of NAV in this filing. Negative means a discount. `0` means the price matched NAV to the precision shown. `null` when the two amounts cannot be compared.</summary>
+        public double? PremiumOrDiscountPercent { get; set; }
+        /// <summary>End of the reporting period. An original filing and its amendments can share this date.</summary>
         public Date? ReportPeriodEnd { get; set; }
-        /// <summary>One entry per company that serves the fund.</summary>
+        /// <summary>Service providers the registrant named in this filing. They can cover several series.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Equibles.OpenApiClient.Models.FundServiceProviderDto>? ServiceProviders { get; set; }
@@ -72,6 +78,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "isAmendment", n => { IsAmendment = n.GetBoolValue(); } },
                 { "isFirstFiling", n => { IsFirstFiling = n.GetBoolValue(); } },
                 { "isLastFiling", n => { IsLastFiling = n.GetBoolValue(); } },
+                { "marketPricePerShare", n => { MarketPricePerShare = n.GetDoubleValue(); } },
+                { "navPerShare", n => { NavPerShare = n.GetDoubleValue(); } },
+                { "premiumOrDiscountPercent", n => { PremiumOrDiscountPercent = n.GetDoubleValue(); } },
                 { "reportPeriodEnd", n => { ReportPeriodEnd = n.GetDateValue(); } },
                 { "serviceProviders", n => { ServiceProviders = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FundServiceProviderDto>(global::Soenneker.Equibles.OpenApiClient.Models.FundServiceProviderDto.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -89,6 +98,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteBoolValue("isAmendment", IsAmendment);
             writer.WriteBoolValue("isFirstFiling", IsFirstFiling);
             writer.WriteBoolValue("isLastFiling", IsLastFiling);
+            writer.WriteDoubleValue("marketPricePerShare", MarketPricePerShare);
+            writer.WriteDoubleValue("navPerShare", NavPerShare);
+            writer.WriteDoubleValue("premiumOrDiscountPercent", PremiumOrDiscountPercent);
             writer.WriteDateValue("reportPeriodEnd", ReportPeriodEnd);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FundServiceProviderDto>("serviceProviders", ServiceProviders);
         }

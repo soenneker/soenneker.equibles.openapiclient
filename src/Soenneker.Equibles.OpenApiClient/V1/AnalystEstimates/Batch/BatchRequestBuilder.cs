@@ -22,7 +22,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.AnalystEstimates.Batch
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BatchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/analyst-estimates/batch{?tickers*}", pathParameters)
+        public BatchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/analyst-estimates/batch{?includeHistory*,tickers*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.AnalystEstimates.Batch
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BatchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/analyst-estimates/batch{?tickers*}", rawUrl)
+        public BatchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/analyst-estimates/batch{?includeHistory*,tickers*}", rawUrl)
         {
         }
         /// <summary>
@@ -92,6 +92,9 @@ namespace Soenneker.Equibles.OpenApiClient.V1.AnalystEstimates.Batch
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BatchRequestBuilderGetQueryParameters 
         {
+            /// <summary>`true` adds `periods.history`: each average and its lowest-to-highest range now, 7, 30 and 90 days ago, with the changes. It costs nothing more. Default: `false`.</summary>
+            [QueryParameter("includeHistory")]
+            public bool? IncludeHistory { get; set; }
             /// <summary>Required. The symbols, up to 100, separated by commas, such as `AAPL,MSFT,XAMS:ASML`, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols). One that is not valid returns `400` for the whole request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -30,6 +30,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string CompanyName { get; set; }
 #endif
+        /// <summary>First and last days of the history stored for a listing. These are not its listing or delisting dates. A departed listing&apos;s days end with the listing, and leave out days when another company held its ticker.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto? Coverage { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto Coverage { get; set; }
+#endif
         /// <summary>Currency it trades in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,6 +96,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Lei { get; set; }
 #endif
+        /// <summary>Id of this exact listing. Send it in place of `{ticker}` to read its own prices, technical indicators, intraday barsand filings. Sent only with `delisted`, for a US listing.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>Height of the logo image in pixels. Sent with `logoUrl` when known.</summary>
         public int? LogoHeight { get; set; }
         /// <summary>Proportions of the logo image, to pick a tile or wordmark slot before loading it. Sent with `logoWidth` and`logoHeight`. One of `square`, `wide`, `tall`.</summary>
@@ -170,6 +180,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             {
                 { "cik", n => { Cik = n.GetStringValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
+                { "coverage", n => { Coverage = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto>(global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto.CreateFromDiscriminatorValue); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "cusip", n => { Cusip = n.GetStringValue(); } },
                 { "delisted", n => { Delisted = n.GetBoolValue(); } },
@@ -181,6 +192,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "isin", n => { Isin = n.GetStringValue(); } },
                 { "lastSession", n => { LastSession = n.GetDateValue(); } },
                 { "lei", n => { Lei = n.GetStringValue(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "logoHeight", n => { LogoHeight = n.GetIntValue(); } },
                 { "logoShape", n => { LogoShape = n.GetStringValue(); } },
                 { "logoTone", n => { LogoTone = n.GetStringValue(); } },
@@ -202,6 +214,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("cik", Cik);
             writer.WriteStringValue("companyName", CompanyName);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto>("coverage", Coverage);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("cusip", Cusip);
             writer.WriteBoolValue("delisted", Delisted);
@@ -213,6 +226,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("isin", Isin);
             writer.WriteDateValue("lastSession", LastSession);
             writer.WriteStringValue("lei", Lei);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteIntValue("logoHeight", LogoHeight);
             writer.WriteStringValue("logoShape", LogoShape);
             writer.WriteStringValue("logoTone", LogoTone);

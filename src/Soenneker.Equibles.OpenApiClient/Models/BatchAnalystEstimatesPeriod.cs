@@ -37,7 +37,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public int? EpsEstimatesRaisedLast30Days { get; set; }
         /// <summary>`epsEstimatesRaisedLast30Days` as a percentage of `epsEstimatesRaisedLast30Days` plus `epsEstimatesLoweredLast30Days`, such as `75` for three upward revisions and one downward revision. `null` when either count is `null`, or when both are `0`.</summary>
         public double? EpsEstimatesRaisedSharePercentLast30Days { get; set; }
-        /// <summary>The lowest and highest estimate stated beside the `now` average of one metric, all three from the same reading.</summary>
+        /// <summary>The lowest and highest estimate stated beside one average, all three from the same reading.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesRange? EpsRange { get; set; }
@@ -63,6 +63,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>`true` when `fiscalYearEnd` states only the month.</summary>
         public bool? FiscalYearEndIsMonthOnly { get; set; }
+        /// <summary>One fiscal year&apos;s averages and their ranges now, 7, 30 and 90 days ago.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesHistory? History { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesHistory History { get; set; }
+#endif
         /// <summary>What was known of one fiscal year at one date.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -111,7 +119,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesChange RevenueChange30Days { get; set; }
 #endif
-        /// <summary>What keeps `now.revenue` and `prior.revenue` from being compared, one entry per reason: only `Source` and `Currency` can apply to revenue. Empty when nothing does, `null` when either is missing.</summary>
+        /// <summary>What keeps `now.revenue` and `prior.revenue` from being compared, one entry per reason. `Split` never applies to revenue, and `Basis` only when a company words two of its own bases differently. Empty when nothing does, `null` when either is missing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesDifference>? RevenueDifferences { get; set; }
@@ -119,7 +127,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesDifference> RevenueDifferences { get; set; }
 #endif
-        /// <summary>The lowest and highest estimate stated beside the `now` average of one metric, all three from the same reading.</summary>
+        /// <summary>The lowest and highest estimate stated beside one average, all three from the same reading.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesRange? RevenueRange { get; set; }
@@ -163,6 +171,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "epsRevisionCountsWithheld", n => { EpsRevisionCountsWithheld = n.GetStringValue(); } },
                 { "fiscalYearEnd", n => { FiscalYearEnd = n.GetStringValue(); } },
                 { "fiscalYearEndIsMonthOnly", n => { FiscalYearEndIsMonthOnly = n.GetBoolValue(); } },
+                { "history", n => { History = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesHistory>(global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesHistory.CreateFromDiscriminatorValue); } },
                 { "now", n => { Now = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesReading>(global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesReading.CreateFromDiscriminatorValue); } },
                 { "prior", n => { Prior = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesReading>(global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesReading.CreateFromDiscriminatorValue); } },
                 { "reportedEps30DaysAgo", n => { ReportedEps30DaysAgo = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesEps>(global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesEps.CreateFromDiscriminatorValue); } },
@@ -191,6 +200,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("epsRevisionCountsWithheld", EpsRevisionCountsWithheld);
             writer.WriteStringValue("fiscalYearEnd", FiscalYearEnd);
             writer.WriteBoolValue("fiscalYearEndIsMonthOnly", FiscalYearEndIsMonthOnly);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesHistory>("history", History);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesReading>("now", Now);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesReading>("prior", Prior);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.BatchAnalystEstimatesEps>("reportedEps30DaysAgo", ReportedEps30DaysAgo);

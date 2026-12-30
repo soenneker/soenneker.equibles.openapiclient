@@ -115,6 +115,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string PublicationLabel { get; set; }
 #endif
+        /// <summary>Revenue a company has reported so far this year. Every amount is in units of its `currency`, and none is a forecast.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.RevenueProgressResponse? RevenueProgress { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.RevenueProgressResponse RevenueProgress { get; set; }
+#endif
         /// <summary>Reading these estimates come from. Send it as `snapshotId` while you page: it fixes every estimate of the answer. For a compiled consensus or `includesCompiled`, the newest reading the answer is read from.</summary>
         public Guid? SnapshotId { get; set; }
         /// <summary>Up to 10 readings. Regular readings come first, newest first, including each source of a compiled or mixed answer. Archived company editions follow, newest archive additions first, unless you set `asOf`.</summary>
@@ -197,6 +205,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "newestCapturedAt", n => { NewestCapturedAt = n.GetDateTimeOffsetValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "publicationLabel", n => { PublicationLabel = n.GetStringValue(); } },
+                { "revenueProgress", n => { RevenueProgress = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.RevenueProgressResponse>(global::Soenneker.Equibles.OpenApiClient.Models.RevenueProgressResponse.CreateFromDiscriminatorValue); } },
                 { "snapshotId", n => { SnapshotId = n.GetGuidValue(); } },
                 { "snapshots", n => { Snapshots = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateSnapshotViewModel>(global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateSnapshotViewModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "snapshotsMeta", n => { SnapshotsMeta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
@@ -232,6 +241,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("newestCapturedAt", NewestCapturedAt);
             writer.WriteStringValue("provider", Provider);
             writer.WriteStringValue("publicationLabel", PublicationLabel);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.RevenueProgressResponse>("revenueProgress", RevenueProgress);
             writer.WriteGuidValue("snapshotId", SnapshotId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateSnapshotViewModel>("snapshots", Snapshots);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("snapshotsMeta", SnapshotsMeta);

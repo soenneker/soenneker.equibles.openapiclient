@@ -163,7 +163,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Filings
             /// <summary>First filing day to include, `yyyy-MM-dd`.</summary>
             [QueryParameter("startDate")]
             public Date? StartDate { get; set; }
-            /// <summary>Only this company, such as `AAPL`, or `MIC:TICKER` outside the US, such as `XPAR:AIR` or `XCNQ:HBFG`.</summary>
+            /// <summary>Only this company, such as `AAPL`, or `MIC:TICKER` outside the US, such as `XPAR:AIR` or `XCNQ:HBFG`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ticker")]

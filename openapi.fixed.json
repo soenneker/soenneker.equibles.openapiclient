@@ -151,6 +151,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "includeHistory",
+            "in": "query",
+            "description": "\u0060true\u0060 adds \u0060periods.history\u0060: each average and its lowest-to-highest range now, 7, 30 and 90 days ago, with the changes. It costs nothing more. Default: \u0060false\u0060.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ],
         "responses": {
@@ -3909,7 +3918,7 @@
         "tags": [
           "EarningsSurprises"
         ],
-        "summary": "Reported EPS of one company beside the analyst consensus for each past quarter, with or without a stated EPS basis.",
+        "summary": "Reported EPS of one company beside the analyst consensus for each past quarter, and its first reported revenue and EPS beside our last forecast before the earliest release of each result we can confirm.",
         "operationId": "GetV1StocksByTickerEarningsSurprises",
         "parameters": [
           {
@@ -3924,7 +3933,7 @@
           {
             "name": "quarters",
             "in": "query",
-            "description": "How many quarters to return, keeping the newest. 1 to 20. Default: 8.",
+            "description": "How many quarters to return, keeping the newest. \u0060lastForecasts\u0060 adds the fiscal years of the same stretch. 1 to 20. Default: 8.",
             "schema": {
               "type": "integer",
               "format": "int32",
@@ -4903,7 +4912,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The company, such as \u0060PAG\u0060, or \u0060MIC:TICKER\u0060 outside the US, such as \u0060XCNQ:HBFG\u0060 or \u0060XPAR:TFF\u0060.",
+            "description": "The company, such as \u0060PAG\u0060, or \u0060MIC:TICKER\u0060 outside the US, such as \u0060XCNQ:HBFG\u0060 or \u0060XPAR:TFF\u0060, or the \u0060listingId\u0060 of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings), which reads the filings of that listing\u0027s company.",
             "required": true,
             "schema": {
               "type": "string"
@@ -5024,7 +5033,7 @@
           {
             "name": "ticker",
             "in": "query",
-            "description": "Only this company, such as \u0060AAPL\u0060, or \u0060MIC:TICKER\u0060 outside the US, such as \u0060XPAR:AIR\u0060 or \u0060XCNQ:HBFG\u0060.",
+            "description": "Only this company, such as \u0060AAPL\u0060, or \u0060MIC:TICKER\u0060 outside the US, such as \u0060XPAR:AIR\u0060 or \u0060XCNQ:HBFG\u0060, or the \u0060listingId\u0060 of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "schema": {
               "type": "string"
             }
@@ -7675,6 +7684,146 @@
           },
           "400": {
             "description": "Invalid request \u2014 a malformed parameter value or a query parameter this endpoint does not support.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/historical-listings": {
+      "get": {
+        "tags": [
+          "HistoricalListings"
+        ],
+        "summary": "US listings that trade or have left the market, including every earlier holder of a reused ticker, with what is stored for each.",
+        "description": "Each row has its own \u0060listingId\u0060. Send it in place of \u0060{ticker}\u0060 on the price, technical indicator, intraday bar and filing routes to read exactly that listing.",
+        "operationId": "GetV1HistoricalListings",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Every US listing we hold that has or had exactly this ticker, such as \u0060TWTR\u0060. Send \u0060ticker\u0060 or \u0060query\u0060.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Part of a ticker or of a current or former company name, such as \u0060lehman\u0060. Send \u0060ticker\u0060 or \u0060query\u0060.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Which listings to return. One of \u0060all\u0060, \u0060active\u0060, \u0060delisted\u0060. Default: \u0060all\u0060.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many listings to return. 1 to 100. Default: 20.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "How many rows to skip, to read the next page. Default: 0.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per listing, best match first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalListingDtoPagedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/historical-listings/universe": {
+      "get": {
+        "tags": [
+          "HistoricalListings"
+        ],
+        "summary": "US listings our records place on one past date, departed ones included, in ticker order.",
+        "description": "A listing is here when a daily price or intraday bars of that day are stored, or when the date is within its recorded listing dates. This is not a complete list of what traded that day: read \u0060limitations\u0060 and \u0060departedWithoutEvidence\u0060 before using it as a backtest universe.",
+        "operationId": "GetV1HistoricalListingsUniverse",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Required. The day, \u0060yyyy-MM-dd\u0060, not after today in New York.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many listings to return. 1 to 500. Default: 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "How many rows to skip, to read the next page. Default: 0.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per listing, in ticker order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalUniverseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
             "content": {
               "application/json": {
                 "schema": {
@@ -10678,7 +10827,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The listing, such as \u0060AAPL\u0060 or \u0060XETR:SIE\u0060.",
+            "description": "The listing, such as \u0060AAPL\u0060 or \u0060XETR:SIE\u0060, or the \u0060listingId\u0060 of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -11351,7 +11500,7 @@
           {
             "name": "source",
             "in": "query",
-            "description": "The publisher whose headlines to return, by key, such as \u0060federal-reserve\u0060. One of \u0060247-wall-st\u0060, \u0060ars-technica\u0060, \u0060banco-central-do-brasil\u0060, \u0060bank-of-japan\u0060, \u0060banking-dive\u0060, \u0060bbc\u0060, \u0060bea\u0060, \u0060benzinga\u0060, \u0060biopharma-dive\u0060, \u0060bisnow\u0060, \u0060bitcoin-org\u0060, \u0060bloomberg\u0060, \u0060bls\u0060, \u0060census\u0060, \u0060cftc\u0060, \u0060cision-canada\u0060, \u0060cma\u0060, \u0060cnbc\u0060, \u0060cointelegraph\u0060, \u0060commercial-observer\u0060, \u0060decrypt\u0060, \u0060eba\u0060, \u0060equibles-indexes\u0060, \u0060equibles-research\u0060, \u0060esma\u0060, \u0060european-commission\u0060, \u0060eurostat\u0060, \u0060fca\u0060, \u0060fda\u0060, \u0060federal-reserve\u0060, \u0060financial-times\u0060, \u0060finma\u0060, \u0060fxstreet\u0060, \u0060globenewswire\u0060, \u0060hkma\u0060, \u0060hm-treasury\u0060, \u0060insee\u0060, \u0060insider-monkey\u0060, \u0060investing-com\u0060, \u0060japan-fsa\u0060, \u0060jpx\u0060, \u0060marketbeat\u0060, \u0060marketwatch\u0060, \u0060mas\u0060, \u0060mfn\u0060, \u0060mining-com\u0060, \u0060motley-fool\u0060, \u0060nasdaq\u0060, \u0060norges-bank\u0060, \u0060nytimes\u0060, \u0060occ\u0060, \u0060oilprice\u0060, \u0060ons\u0060, \u0060pr-newswire\u0060, \u0060rba\u0060, \u0060rbi\u0060, \u0060rbnz\u0060, \u0060retail-dive\u0060, \u0060rigzone\u0060, \u0060riksbank\u0060, \u0060scmp\u0060, \u0060sebi\u0060, \u0060sec\u0060, \u0060seeking-alpha\u0060, \u0060sfc\u0060, \u0060snb\u0060, \u0060statistics-canada\u0060, \u0060supply-chain-dive\u0060, \u0060techcrunch\u0060, \u0060the-block\u0060, \u0060the-verge\u0060, \u0060utility-dive\u0060, \u0060wolf-street\u0060, \u0060yahoo-finance\u0060. Default: every publisher.",
+            "description": "The publisher whose headlines to return, by key, such as \u0060federal-reserve\u0060. One of \u0060247-wall-st\u0060, \u0060ars-technica\u0060, \u0060banco-central-do-brasil\u0060, \u0060bank-of-japan\u0060, \u0060banking-dive\u0060, \u0060bbc\u0060, \u0060bea\u0060, \u0060benzinga\u0060, \u0060biopharma-dive\u0060, \u0060bisnow\u0060, \u0060bitcoin-org\u0060, \u0060bloomberg\u0060, \u0060bls\u0060, \u0060census\u0060, \u0060cftc\u0060, \u0060cision-canada\u0060, \u0060cma\u0060, \u0060cnbc\u0060, \u0060cointelegraph\u0060, \u0060commercial-observer\u0060, \u0060decrypt\u0060, \u0060eba\u0060, \u0060equibles-indexes\u0060, \u0060equibles-research\u0060, \u0060esma\u0060, \u0060european-commission\u0060, \u0060eurostat\u0060, \u0060fca\u0060, \u0060fda\u0060, \u0060federal-reserve\u0060, \u0060financial-times\u0060, \u0060finma\u0060, \u0060fxstreet\u0060, \u0060globenewswire\u0060, \u0060hkma\u0060, \u0060hm-treasury\u0060, \u0060insee\u0060, \u0060insider-monkey\u0060, \u0060investing-com\u0060, \u0060japan-fsa\u0060, \u0060jpx\u0060, \u0060marketbeat\u0060, \u0060marketwatch\u0060, \u0060mas\u0060, \u0060mfn\u0060, \u0060mining-com\u0060, \u0060motley-fool\u0060, \u0060nasdaq\u0060, \u0060norges-bank\u0060, \u0060nytimes\u0060, \u0060occ\u0060, \u0060oilprice\u0060, \u0060ons\u0060, \u0060pr-newswire\u0060, \u0060rba\u0060, \u0060rbi\u0060, \u0060rbnz\u0060, \u0060retail-dive\u0060, \u0060rigzone\u0060, \u0060riksbank\u0060, \u0060scmp\u0060, \u0060sebi\u0060, \u0060sec\u0060, \u0060seeking-alpha\u0060, \u0060sfc\u0060, \u0060snb\u0060, \u0060statistics-canada\u0060, \u0060supply-chain-dive\u0060, \u0060techcrunch\u0060, \u0060the-block\u0060, \u0060the-verge\u0060, \u0060utility-dive\u0060, \u0060wolf-street\u0060, \u0060yahoo-finance\u0060. Default: every publisher except \u0060247-wall-st\u0060.",
             "schema": {
               "type": "string"
             }
@@ -16976,7 +17125,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "A US stock or ETF, a share on Euronext, an ETF, ETC or ETN on Euronext Paris, Amsterdam, Brussels, Milan or Oslo, a share, ETF, ETC or ETN on Xetra, or a listing in Canada, India or Brazil, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols).",
+            "description": "A US stock or ETF, a share on Euronext, an ETF, ETC or ETN on Euronext Paris, Amsterdam, Brussels, Milan or Oslo, a share, ETF, ETC or ETN on Xetra, or a listing in Canada, India or Brazil, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols), or the \u0060listingId\u0060 of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -17437,7 +17586,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols).",
+            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols), or the \u0060listingId\u0060 of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -17648,7 +17797,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols).",
+            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols), or the \u0060listingId\u0060 of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -18933,6 +19082,56 @@
         "additionalProperties": false,
         "description": "What a French DILA / AMF financial-report file states beyond the common filing fields."
       },
+      "AnalystEstimateComparable": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "Version of the rules that read the label. It rises when any label would be read differently.",
+            "format": "int32"
+          },
+          "metric": {
+            "type": "string",
+            "description": "Shared name of the measure, such as \u0060EBITDA\u0060, \u0060Free cash flow\u0060, \u0060Net interest income\u0060 or \u0060Combined ratio\u0060.",
+            "nullable": true
+          },
+          "measure": {
+            "type": "string",
+            "description": "\u0060Amount\u0060, \u0060PerShare\u0060, \u0060Margin\u0060, \u0060Ratio\u0060, \u0060Quantity\u0060 or \u0060UnitCost\u0060.",
+            "nullable": true
+          },
+          "basis": {
+            "type": "string",
+            "description": "\u0060Adjusted\u0060 or \u0060Reported\u0060 where the source says so. Each company defines its own adjustments. \u0060null\u0060 when it does not say.",
+            "nullable": true
+          },
+          "statistic": {
+            "type": "string",
+            "description": "\u0060Mean\u0060, \u0060Median\u0060, \u0060Low\u0060, \u0060High\u0060 or \u0060Count\u0060. \u0060Consensus\u0060 when the source does not say whether it is a mean or a median. \u0060null\u0060 for a qualified average, such as a weighted one, and when the statistic is another or not stated. Two \u0060null\u0060 values do not match.",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "description": "Segment, product or section the label is printed for, and part of what has to match. \u0060null\u0060 when it names none.",
+            "nullable": true
+          },
+          "definition": {
+            "type": "string",
+            "description": "Words of the label that narrow the measure, such as \u0060including associates\u0060. \u0060null\u0060 when there are none.",
+            "nullable": true
+          },
+          "alsoPrintedAs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Other labels of the same reading that say the same. We prefer none of them. \u0060null\u0060 when there are none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A company\u0027s own estimate label in shared words. Compare two figures only when \u0060version\u0060, \u0060metric\u0060, \u0060measure\u0060, \u0060basis\u0060, \u0060statistic\u0060,\n\u0060scope\u0060, \u0060definition\u0060, the period and the unit all match."
+      },
       "AnalystEstimateGeneralNote": {
         "type": "object",
         "properties": {
@@ -19077,6 +19276,9 @@
             },
             "description": "In an archived company edition, the statistics of this estimate\u0027s line and period for which the report prints different values, such as its \u0060Low\u0060. Show them with the estimate. Omitted for every other estimate.",
             "nullable": true
+          },
+          "comparable": {
+            "$ref": "#/components/schemas/AnalystEstimateComparable"
           }
         },
         "additionalProperties": false,
@@ -19182,6 +19384,9 @@
           },
           "usListingPriceTarget": {
             "$ref": "#/components/schemas/UsListingPriceTarget"
+          },
+          "revenueProgress": {
+            "$ref": "#/components/schemas/RevenueProgressResponse"
           },
           "ticker": {
             "type": "string",
@@ -19912,7 +20117,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "The reason, as a code. One of \u0060Source\u0060, \u0060Listing\u0060, \u0060Basis\u0060, \u0060Currency\u0060, \u0060Split\u0060, \u0060EpsBasisConflict\u0060.",
+            "description": "The reason, as a code. One of \u0060Source\u0060, \u0060Listing\u0060, \u0060Basis\u0060, \u0060Currency\u0060, \u0060Split\u0060, \u0060EpsBasisConflict\u0060, \u0060FiscalYear\u0060.",
             "nullable": true
           },
           "note": {
@@ -20010,6 +20215,148 @@
         "additionalProperties": false,
         "description": "An average EPS estimate."
       },
+      "BatchAnalystEstimatesHistory": {
+        "type": "object",
+        "properties": {
+          "eps": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesHistoryMetric"
+          },
+          "revenue": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesHistoryMetric"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One fiscal year\u0027s averages and their ranges now, 7, 30 and 90 days ago."
+      },
+      "BatchAnalystEstimatesHistoryMetric": {
+        "type": "object",
+        "properties": {
+          "now": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesHistoryReading"
+          },
+          "windows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchAnalystEstimatesHistoryWindow"
+            },
+            "description": "Always three entries, for 7, 30 and 90 days ago. The 30-day entry agrees with \u0060epsChange30Days\u0060 or \u0060revenueChange30Days\u0060.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One average of one fiscal year, now and at each earlier date."
+      },
+      "BatchAnalystEstimatesHistoryReading": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "Average as text, as the source gives it, with English separators, in \u0060unit\u0060. \u0060null\u0060 when there is none, with the reason in \u0060absence\u0060.",
+            "nullable": true
+          },
+          "absence": {
+            "type": "string",
+            "description": "Why there is no \u0060value\u0060, as a code. \u0060null\u0060 when there is one. One of \u0060NotReadYet\u0060, \u0060NothingFound\u0060, \u0060YearNotStated\u0060, \u0060NoSingleAverage\u0060.",
+            "nullable": true
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit and scale in the words of the source, such as \u0060USD\u0060 or \u0060EUR million\u0060. \u0060null\u0060 when the source does not say.",
+            "nullable": true
+          },
+          "statistic": {
+            "type": "string",
+            "description": "How the source words the average, such as \u0060Average\u0060 or \u0060Weighted average\u0060. \u0060null\u0060 without one.",
+            "nullable": true
+          },
+          "basis": {
+            "type": "string",
+            "description": "Accounting basis in the words of the source, such as \u0060Non-GAAP\u0060 or \u0060Adjusted\u0060. \u0060null\u0060 when none is stated, as with most revenue estimates, and when it could not be confirmed.",
+            "nullable": true
+          },
+          "estimateTicker": {
+            "type": "string",
+            "description": "Symbol of the listing an EPS value is per share of. \u0060null\u0060 for revenue and when it was not recorded.",
+            "nullable": true
+          },
+          "analystCount": {
+            "type": "integer",
+            "description": "How many analysts the average covers, as stated in the same table. \u0060null\u0060 when it does not say. The analysts can differ from one date to the next.",
+            "format": "int32",
+            "nullable": true
+          },
+          "provider": {
+            "type": "string",
+            "description": "\u0060IssuerPublished\u0060 when the company publishes it, \u0060Aggregated\u0060 when it is compiled from analysts\u0027 forecasts.",
+            "nullable": true
+          },
+          "capturedAt": {
+            "type": "string",
+            "description": "When we read this estimate, in UTC. Two dates with the same \u0060capturedAt\u0060 share one reading.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "range": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesRange"
+          },
+          "standardDeviation": {
+            "type": "number",
+            "description": "Standard deviation of the estimates, in \u0060unit\u0060, only when the source states one. Never worked out from the range. \u0060null\u0060 otherwise.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "An average at one date, with the range and analyst count stated beside it in the same reading."
+      },
+      "BatchAnalystEstimatesHistoryWindow": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "How many days before \u0060asOf\u0060 this date is. One of \u00607\u0060, \u006030\u0060, \u006090\u0060.",
+            "format": "int32"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The date and time itself, in UTC: \u0060reading\u0060 is what was known then.",
+            "format": "date-time"
+          },
+          "reading": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesHistoryReading"
+          },
+          "change": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesChange"
+          },
+          "analystCountChange": {
+            "type": "integer",
+            "description": "The \u0060now\u0060 analyst count minus the one on this date. \u0060null\u0060 when either is not stated, or when the two averages are of fiscal years that end on different days. \u00600\u0060 does not mean they are the same analysts.",
+            "format": "int32",
+            "nullable": true
+          },
+          "widthChange": {
+            "type": "number",
+            "description": "The width of the \u0060now\u0060 range minus the width of this one, in their shared unit. Negative when the range is narrower, which can come from analysts agreeing more or from different analysts being counted. \u0060null\u0060 when \u0060widthChangeWithheld\u0060 is set.",
+            "format": "double",
+            "nullable": true
+          },
+          "widthChangeWithheld": {
+            "type": "string",
+            "description": "Why there is no \u0060widthChange\u0060, as a code: a \u0060change.withheld\u0060 code when the averages cannot be compared, otherwise a \u0060range.withheld\u0060 code of either date. \u0060null\u0060 when there is one.",
+            "nullable": true
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchAnalystEstimatesDifference"
+            },
+            "description": "What keeps the two averages from being compared, one entry per reason. Empty when \u0060change.withheld\u0060 is not \u0060NotComparable\u0060 or \u0060EpsBasisConflict\u0060.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What was known on one earlier date, and how far the average and its range have moved since."
+      },
       "BatchAnalystEstimatesPeriod": {
         "type": "object",
         "properties": {
@@ -20100,8 +20447,11 @@
             "items": {
               "$ref": "#/components/schemas/BatchAnalystEstimatesDifference"
             },
-            "description": "What keeps \u0060now.revenue\u0060 and \u0060prior.revenue\u0060 from being compared, one entry per reason: only \u0060Source\u0060 and \u0060Currency\u0060 can apply to revenue. Empty when nothing does, \u0060null\u0060 when either is missing.",
+            "description": "What keeps \u0060now.revenue\u0060 and \u0060prior.revenue\u0060 from being compared, one entry per reason. \u0060Split\u0060 never applies to revenue, and \u0060Basis\u0060 only when a company words two of its own bases differently. Empty when nothing does, \u0060null\u0060 when either is missing.",
             "nullable": true
+          },
+          "history": {
+            "$ref": "#/components/schemas/BatchAnalystEstimatesHistory"
           }
         },
         "additionalProperties": false,
@@ -20112,13 +20462,13 @@
         "properties": {
           "low": {
             "type": "number",
-            "description": "The lowest estimate, in the unit of the \u0060now\u0060 figure. Remains available when only the width is withheld.",
+            "description": "The lowest estimate, in the unit of the average. Remains available when only the width is withheld.",
             "format": "double",
             "nullable": true
           },
           "high": {
             "type": "number",
-            "description": "The highest estimate, in the unit of the \u0060now\u0060 figure. Remains available when only the width is withheld.",
+            "description": "The highest estimate, in the unit of the average. Remains available when only the width is withheld.",
             "format": "double",
             "nullable": true
           },
@@ -20130,12 +20480,12 @@
           },
           "withheld": {
             "type": "string",
-            "description": "Why the width or the range is withheld, as a code. One of \u0060EpsBasisConflict\u0060 (only the width is withheld), \u0060YearNotProven\u0060 (no estimate states this fiscal year clearly), \u0060StaleReading\u0060 (the reading behind the figure is overdue), \u0060NoNewestFigure\u0060 (no \u0060now\u0060 figure), \u0060RangeNotStated\u0060 (no single low and high are stated beside the \u0060now\u0060 average), \u0060RangeInverted\u0060 (the stated low is above the stated high).",
+            "description": "Why the width or the range is withheld, as a code. One of \u0060EpsBasisConflict\u0060 (only the width is withheld), \u0060YearNotProven\u0060 (no estimate states this fiscal year clearly), \u0060StaleReading\u0060 (the reading behind the figure is overdue), \u0060NoNewestFigure\u0060 (no average), \u0060RangeNotStated\u0060 (no single low and high are stated beside the average), \u0060RangeInverted\u0060 (the stated low is above the stated high), \u0060TooFewAnalysts\u0060 (only in \u0060history\u0060: the reading counts fewer than two analysts).",
             "nullable": true
           }
         },
         "additionalProperties": false,
-        "description": "The lowest and highest estimate stated beside the \u0060now\u0060 average of one metric, all three from the same reading."
+        "description": "The lowest and highest estimate stated beside one average, all three from the same reading."
       },
       "BatchAnalystEstimatesReading": {
         "type": "object",
@@ -21203,7 +21553,7 @@
           },
           "speakerRole": {
             "type": "string",
-            "description": "Their role on the call.",
+            "description": "Their role on the call, or the title stated for them.",
             "nullable": true
           },
           "startSeconds": {
@@ -22004,6 +22354,18 @@
             "format": "double",
             "nullable": true
           },
+          "toleranceLow": {
+            "type": "number",
+            "description": "Low end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
+          "toleranceHigh": {
+            "type": "number",
+            "description": "High end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
           "midpoint": {
             "type": "number",
             "description": "Middle of the range.",
@@ -22028,6 +22390,11 @@
           "guideStatus": {
             "type": "string",
             "description": "\u0060possibly_superseded\u0060 when this is the latest guide with a date, but a call we cannot date gave another figure for the same thing: neither is known to be the current one. Left out otherwise.",
+            "nullable": true
+          },
+          "context": {
+            "type": "string",
+            "description": "\u0060period_not_stated\u0060 when the statement names no fiscal year or span, or \u0060measure_not_stated\u0060 when the label names no specific measure; \u0060period_not_stated\u0060 when both apply. Left out otherwise.",
             "nullable": true
           },
           "fromTable": {
@@ -22093,6 +22460,18 @@
             "type": "number",
             "description": "High end of that range.",
             "format": "double"
+          },
+          "toleranceLow": {
+            "type": "number",
+            "description": "Low end of the tolerance band when that range was one figure stated with a tolerance. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
+          "toleranceHigh": {
+            "type": "number",
+            "description": "High end of the tolerance band when that range was one figure stated with a tolerance. Left out otherwise.",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -22189,7 +22568,7 @@
           },
           "role": {
             "type": "string",
-            "description": "Their role on the call. \u0060null\u0060 when we do not know who speaks.",
+            "description": "Their role on the call, or the title stated for them. \u0060null\u0060 when we do not know who speaks.",
             "nullable": true
           }
         },
@@ -22952,6 +23331,9 @@
             "description": "The filing day our coverage starts from. A deal announced earlier appears only when a later filing covers it, so a missing one means not covered, not that there was no deal. \u0060null\u0060 when no filing has been read.",
             "format": "date",
             "nullable": true
+          },
+          "listingOutcome": {
+            "$ref": "#/components/schemas/ListingMergerOutcomeDto"
           }
         },
         "additionalProperties": false,
@@ -25864,7 +26246,7 @@
           },
           "status": {
             "type": "string",
-            "description": "What we hold for this listing when the regime can say so: \u0060available\u0060, \u0060no_matching_observations\u0060,\n\u0060no_matching_reports\u0060, \u0060not_captured\u0060, \u0060unresolved_identity\u0060 (the listing\u0027s ISIN or LEI is unknown) or\n\u0060permission_required\u0060 (the regulator\u0027s terms do not let us serve it yet). None of them proves there was nothing to\nreport. Left out otherwise.",
+            "description": "What we hold for this listing when the regime can say so: \u0060available\u0060, \u0060no_matching_observations\u0060,\n\u0060no_matching_reports\u0060, \u0060not_captured\u0060, \u0060unresolved_identity\u0060 (the listing\u0027s ISIN or LEI is unknown, or filings could\nnot be attributed to one company) or \u0060permission_required\u0060 (the regulator\u0027s terms do not let us serve it yet). None\nof them proves there was nothing to report. Left out otherwise.",
             "nullable": true
           },
           "capturedPublicationDays": {
@@ -27069,6 +27451,9 @@
             },
             "description": "One entry per reported quarter, newest first.",
             "nullable": true
+          },
+          "lastForecasts": {
+            "$ref": "#/components/schemas/ForecastRecordDto"
           }
         },
         "additionalProperties": false,
@@ -29429,6 +29814,12 @@
           },
           "recordedLine": {
             "$ref": "#/components/schemas/RecordedLineNotice"
+          },
+          "listingId": {
+            "type": "string",
+            "description": "The \u0060listingId\u0060 asked for. Sent only when the request names a listing by its id; the rows are the filings of its company.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -30354,6 +30745,229 @@
         "additionalProperties": false,
         "description": "Lines of one report whose source states no publication date."
       },
+      "FiscalYearProgressResponse": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Currency of every amount, such as \u0060USD\u0060.",
+            "nullable": true
+          },
+          "start": {
+            "type": "string",
+            "description": "First day of the fiscal year.",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "description": "Last day of the fiscal year. \u0060null\u0060 for a company with years of 52 or 53 weeks, whose year can still end on either of two days.",
+            "format": "date",
+            "nullable": true
+          },
+          "through": {
+            "type": "string",
+            "description": "Last day the reported amount covers.",
+            "format": "date"
+          },
+          "filedOn": {
+            "type": "string",
+            "description": "Date of the filing the reported amount comes from.",
+            "format": "date"
+          },
+          "reported": {
+            "type": "number",
+            "description": "Revenue reported from \u0060start\u0060 through \u0060through\u0060.",
+            "format": "double"
+          },
+          "yearEarlier": {
+            "type": "number",
+            "description": "The same part of the previous fiscal year, as the same filing states it. \u0060null\u0060 when it does not.",
+            "format": "double",
+            "nullable": true
+          },
+          "growthPercent": {
+            "type": "number",
+            "description": "Percentage change of \u0060reported\u0060 from \u0060yearEarlier\u0060. \u0060null\u0060 when either is not above zero.",
+            "format": "double",
+            "nullable": true
+          },
+          "average": {
+            "type": "number",
+            "description": "Average reported revenue analysts expect for the whole fiscal year, in the survey the company publishes.",
+            "format": "double"
+          },
+          "analysts": {
+            "type": "integer",
+            "description": "Analysts behind the average.",
+            "format": "int32"
+          },
+          "surveyDate": {
+            "type": "string",
+            "description": "Date the company gives the survey.",
+            "format": "date"
+          },
+          "remaining": {
+            "type": "number",
+            "description": "\u0060average\u0060 less \u0060reported\u0060: zero when they are equal, below zero when the company has already reported more.",
+            "format": "double"
+          },
+          "remainingYearEarlier": {
+            "type": "number",
+            "description": "Revenue reported in the same remaining part of the previous fiscal year. \u0060null\u0060 when it is not confirmed.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Reported revenue of a fiscal year so far beside the average in the company\u0027s own survey of analysts."
+      },
+      "ForecastRecordDto": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "description": "Day of our first verified forecast for the company. Earlier results are not listed. \u0060null\u0060 when we hold none.",
+            "format": "date",
+            "nullable": true
+          },
+          "eligibleCount": {
+            "type": "integer",
+            "description": "How many entries of \u0060data\u0060 compare a result with a forecast.",
+            "format": "int32"
+          },
+          "reportedCount": {
+            "type": "integer",
+            "description": "How many entries of \u0060data\u0060 hold a comparable reported figure, compared or not.",
+            "format": "int32"
+          },
+          "gapCount": {
+            "type": "integer",
+            "description": "How many entries of \u0060data\u0060 have no comparison. Each names its reason in \u0060gap\u0060.",
+            "format": "int32"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why there are no entries. \u0060null\u0060 when there are.",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForecastRecordRowDto"
+            },
+            "description": "One entry per reported period and metric, newest period first.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Reported results beside the last average forecast we had verified before the earliest release of each we can confirm."
+      },
+      "ForecastRecordRowDto": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "\u0060Revenue\u0060 or \u0060EPS\u0060.",
+            "nullable": true
+          },
+          "periodType": {
+            "type": "string",
+            "description": "\u0060Quarter\u0060 or \u0060FiscalYear\u0060.",
+            "nullable": true
+          },
+          "periodEnd": {
+            "type": "string",
+            "description": "Last day of the period as the company reported it.",
+            "format": "date"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency of the figures, such as \u0060USD\u0060. Revenue is in whole units of it.",
+            "nullable": true
+          },
+          "basis": {
+            "type": "string",
+            "description": "\u0060Reported\u0060 for diluted EPS as filed, or \u0060Adjusted\u0060 for the company\u0027s own adjusted EPS. \u0060null\u0060 for revenue.",
+            "nullable": true
+          },
+          "actual": {
+            "type": "number",
+            "description": "The first comparable figure the company reported. A later restatement does not replace it. \u0060null\u0060 when we hold none.",
+            "format": "double",
+            "nullable": true
+          },
+          "forecast": {
+            "type": "number",
+            "description": "The average forecast. \u0060null\u0060 when \u0060gap\u0060 is set.",
+            "format": "double",
+            "nullable": true
+          },
+          "difference": {
+            "type": "number",
+            "description": "\u0060actual\u0060 less \u0060forecast\u0060.",
+            "format": "double",
+            "nullable": true
+          },
+          "differencePercent": {
+            "type": "number",
+            "description": "\u0060difference\u0060 as a percentage of the size of \u0060forecast\u0060. \u0060null\u0060 when the forecast was zero.",
+            "format": "double",
+            "nullable": true
+          },
+          "analystCount": {
+            "type": "integer",
+            "description": "Analysts behind the forecast, when stated.",
+            "format": "int32",
+            "nullable": true
+          },
+          "provider": {
+            "type": "string",
+            "description": "\u0060IssuerPublished\u0060 for a survey the company publishes, \u0060Aggregated\u0060 for the compiled consensus.",
+            "nullable": true
+          },
+          "estimateTicker": {
+            "type": "string",
+            "description": "Symbol of the listing a compiled EPS forecast is per share of.",
+            "nullable": true
+          },
+          "forecastCapturedAt": {
+            "type": "string",
+            "description": "When we first read the document the forecast stands in, in UTC. A survey still on file keeps the time of its first reading.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "forecastVerifiedAt": {
+            "type": "string",
+            "description": "When we verified the forecast, in UTC. Always before the earliest release of the results we can confirm.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "resultsPublishedOn": {
+            "type": "string",
+            "description": "Day of the earliest release of the results we can confirm. \u0060null\u0060 when we can confirm none.",
+            "format": "date",
+            "nullable": true
+          },
+          "reportedOn": {
+            "type": "string",
+            "description": "Day of the document \u0060actual\u0060 comes from, which can be later than \u0060resultsPublishedOn\u0060.",
+            "format": "date",
+            "nullable": true
+          },
+          "gap": {
+            "type": "string",
+            "description": "Why there is no comparison: \u0060ResultsDateNotProven\u0060, \u0060NoForecast\u0060, \u0060NoComparableResult\u0060, \u0060AmbiguousResult\u0060, \u0060AmbiguousForecast\u0060, \u0060BasisNotComparable\u0060, \u0060ListingNotProven\u0060, \u0060CurrencyDiffers\u0060 or \u0060ShareCountChanged\u0060. \u0060null\u0060 when there is one.",
+            "nullable": true
+          },
+          "gapNote": {
+            "type": "string",
+            "description": "\u0060gap\u0060 in words.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One reported period and metric."
+      },
       "ForexCandleDto": {
         "type": "object",
         "properties": {
@@ -31150,7 +31764,7 @@
           },
           "fundType": {
             "type": "string",
-            "description": "SEC type of the fund, such as \u0060N-1A\u0060 for mutual funds and ETFs. \u0060null\u0060 for most funds that have no symbol.",
+            "description": "SEC registration type, such as \u0060N-1A\u0060 for mutual funds and ETFs. It can be available for funds without a symbol.\n\u0060null\u0060 when the type is unknown or the fund is outside the SEC regime.",
             "nullable": true
           },
           "netAssets": {
@@ -32503,6 +33117,18 @@
             "format": "double",
             "nullable": true
           },
+          "toleranceLow": {
+            "type": "number",
+            "description": "Low end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
+          "toleranceHigh": {
+            "type": "number",
+            "description": "High end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
           "midpoint": {
             "type": "number",
             "description": "Middle of the range.",
@@ -32527,6 +33153,11 @@
           "guideStatus": {
             "type": "string",
             "description": "\u0060possibly_superseded\u0060 when this is the latest guide with a date, but a call we cannot date gave another figure for the same thing: neither is known to be the current one. Left out otherwise.",
+            "nullable": true
+          },
+          "context": {
+            "type": "string",
+            "description": "\u0060period_not_stated\u0060 when the statement names no fiscal year or span, or \u0060measure_not_stated\u0060 when the label names no specific measure; \u0060period_not_stated\u0060 when both apply. Left out otherwise.",
             "nullable": true
           },
           "fromTable": {
@@ -32690,6 +33321,18 @@
             "format": "double",
             "nullable": true
           },
+          "toleranceLow": {
+            "type": "number",
+            "description": "Low end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
+          "toleranceHigh": {
+            "type": "number",
+            "description": "High end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.",
+            "format": "double",
+            "nullable": true
+          },
           "midpoint": {
             "type": "number",
             "description": "Middle of the range.",
@@ -32711,6 +33354,11 @@
             "description": "\u0060Gaap\u0060 (IFRS included), \u0060NonGaap\u0060 (non-IFRS included) or \u0060Unspecified\u0060.",
             "nullable": true
           },
+          "context": {
+            "type": "string",
+            "description": "\u0060period_not_stated\u0060 when the statement names no fiscal year or span, or \u0060measure_not_stated\u0060 when the label names no specific measure; \u0060period_not_stated\u0060 when both apply. Left out otherwise.",
+            "nullable": true
+          },
           "quote": {
             "type": "string",
             "description": "The sentence it comes from.",
@@ -32724,6 +33372,224 @@
         },
         "additionalProperties": false,
         "description": "One figure guided on a call whose day is not confirmed. It has no date, and is not compared with a result or an earlier range."
+      },
+      "HistoricalListingDto": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Id of this exact listing. It stays the same when the ticker changes or another company takes it. Send it in place of\n\u0060{ticker}\u0060 to read this listing\u0027s prices, technical indicators, intraday bars and filings.",
+            "format": "uuid"
+          },
+          "ticker": {
+            "type": "string",
+            "description": "Its ticker today, or the last one we hold for a departed listing.",
+            "nullable": true
+          },
+          "tickerReused": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 when another US listing we hold has the same ticker, so the ticker alone does not name this one."
+          },
+          "formerTickers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoricalListingTickerDto"
+            },
+            "description": "Tickers it carried before, latest first. Empty when none is recorded.",
+            "nullable": true
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Company name.",
+            "nullable": true
+          },
+          "formerName": {
+            "type": "string",
+            "description": "A name the company used before, sent when the search matched it and not the current name. Not sent otherwise.",
+            "nullable": true
+          },
+          "cik": {
+            "type": "string",
+            "description": "SEC number of the company. \u0060null\u0060 when unknown.",
+            "nullable": true
+          },
+          "securityType": {
+            "type": "string",
+            "description": "\u0060OrdinaryShare\u0060, \u0060PreferredShare\u0060, \u0060DepositaryReceipt\u0060, \u0060TrustUnit\u0060, \u0060ClosedEndFund\u0060, \u0060ExchangeTradedFund\u0060,\n\u0060ExchangeTradedNote\u0060, \u0060Other\u0060 or \u0060Unknown\u0060.",
+            "nullable": true
+          },
+          "exchangeTradedProduct": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 for an ETF, ETN or other exchange-traded product, also after it closed."
+          },
+          "primary": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 for the main listing of the company."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 while it still trades."
+          },
+          "listedOn": {
+            "type": "string",
+            "description": "Recorded first day of the listing. \u0060null\u0060 when not known, which is common.",
+            "format": "date",
+            "nullable": true
+          },
+          "delistedOn": {
+            "type": "string",
+            "description": "Recorded day the listing ended. \u0060null\u0060 for one that still trades and when not known. Trading can stop days earlier, so\nit is not a last trade and gives no exit price: \u0060coverage\u0060 has the last stored sessions.",
+            "format": "date",
+            "nullable": true
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/ListingCoverageDto"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One US listing, trading or departed."
+      },
+      "HistoricalListingDtoPagedResponse": {
+        "type": "object",
+        "properties": {
+          "listingNotice": {
+            "$ref": "#/components/schemas/ListingNotice"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoricalListingDto"
+            },
+            "nullable": true
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why \u0060data\u0060 is empty: nothing on record for the request, or a page past the last row. Sent only with an empty \u0060data\u0060.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HistoricalListingTickerDto": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "The ticker, without a share class separator where it comes from a filing.",
+            "nullable": true
+          },
+          "from": {
+            "type": "string",
+            "description": "First day SEC filings prove the listing carried it. \u0060null\u0060 when no filing dates it.",
+            "format": "date",
+            "nullable": true
+          },
+          "through": {
+            "type": "string",
+            "description": "Last day SEC filings prove the listing carried it. \u0060null\u0060 when no filing dates it.",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A ticker a listing carried before."
+      },
+      "HistoricalUniverseListingDto": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Id of this exact listing. Send it in place of \u0060{ticker}\u0060 to read its prices, technical indicators, intraday bars and filings.",
+            "format": "uuid"
+          },
+          "ticker": {
+            "type": "string",
+            "description": "Its ticker today, or the last one we hold for a departed listing. It can differ from the ticker on the date.",
+            "nullable": true
+          },
+          "tickerOnDate": {
+            "type": "string",
+            "description": "The earlier ticker SEC filings prove it carried on the date. Not sent when no filing proves one.",
+            "nullable": true
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Company name today, or the last one we hold.",
+            "nullable": true
+          },
+          "cik": {
+            "type": "string",
+            "description": "SEC number of the company. \u0060null\u0060 when unknown.",
+            "nullable": true
+          },
+          "exchangeTradedProduct": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 for an ETF, ETN or other exchange-traded product, also after it closed."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 while it still trades today."
+          },
+          "delistedOn": {
+            "type": "string",
+            "description": "Recorded day the listing ended, not its last trade. \u0060null\u0060 for one that still trades and when not known.",
+            "format": "date",
+            "nullable": true
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What places it on the date: \u0060daily-session\u0060 and \u0060intraday-session\u0060 when a daily price or intraday bars of that day\nare stored, \u0060listing-dates\u0060 when the date is between its recorded first day and today or its recorded last day.\n\u0060listing-dates\u0060 alone does not say that it traded that day or had a price.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A US listing our records place on the date."
+      },
+      "HistoricalUniverseResponse": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The date asked for.",
+            "format": "date"
+          },
+          "departedWithoutEvidence": {
+            "type": "integer",
+            "description": "How many departed listings ended on or after the date with nothing stored that places them on it. They may have\ntraded that day and are not in \u0060data\u0060.",
+            "format": "int32"
+          },
+          "limitations": {
+            "type": "string",
+            "description": "What the list leaves out. Always sent.",
+            "nullable": true
+          },
+          "listingNotice": {
+            "$ref": "#/components/schemas/ListingNotice"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoricalUniverseListingDto"
+            },
+            "nullable": true
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why \u0060data\u0060 is empty: nothing on record for the request, or a page past the last row. Sent only with an empty \u0060data\u0060.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "US listings our records place on one past date, in ticker order."
       },
       "HolderActivityDto": {
         "type": "object",
@@ -37895,6 +38761,49 @@
         "additionalProperties": false,
         "description": "Collateral of lent securities. Only when the report marks some."
       },
+      "ListingCoverageDto": {
+        "type": "object",
+        "properties": {
+          "firstDailySession": {
+            "type": "string",
+            "description": "First trading day with a stored daily price. \u0060null\u0060 when no daily price is stored.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastDailySession": {
+            "type": "string",
+            "description": "Last trading day with a stored daily price. \u0060null\u0060 when no daily price is stored.",
+            "format": "date",
+            "nullable": true
+          },
+          "firstIntradaySession": {
+            "type": "string",
+            "description": "First trading day with stored intraday bars. \u0060null\u0060 when no intraday bar is stored.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastIntradaySession": {
+            "type": "string",
+            "description": "Last trading day with stored intraday bars. \u0060null\u0060 when no intraday bar is stored.",
+            "format": "date",
+            "nullable": true
+          },
+          "firstSecFilingDate": {
+            "type": "string",
+            "description": "Filing date of the oldest SEC filing stored for the listing\u0027s company. \u0060null\u0060 when none is stored, which does not mean it filed none.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastSecFilingDate": {
+            "type": "string",
+            "description": "Filing date of the newest SEC filing stored for the listing\u0027s company. \u0060null\u0060 when none is stored, which does not mean it filed none.",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "First and last days of the history stored for a listing. These are not its listing or delisting dates. A departed listing\u0027s days end with the listing, and leave out days when another company held its ticker."
+      },
       "ListingDto": {
         "type": "object",
         "properties": {
@@ -38015,6 +38924,15 @@
             "description": "Last trading day stored for it. Sent with \u0060delisted\u0060 when any is stored.",
             "format": "date",
             "nullable": true
+          },
+          "listingId": {
+            "type": "string",
+            "description": "Id of this exact listing. Send it in place of \u0060{ticker}\u0060 to read its own prices, technical indicators, intraday bars\nand filings. Sent only with \u0060delisted\u0060, for a US listing.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/ListingCoverageDto"
           }
         },
         "additionalProperties": false,
@@ -38119,6 +39037,61 @@
           }
         },
         "additionalProperties": false
+      },
+      "ListingMergerOutcomeDto": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "The listing that ended.",
+            "nullable": true
+          },
+          "effectiveDate": {
+            "type": "string",
+            "description": "The day the merger took effect. It can be later than the last day the listing traded.",
+            "format": "date"
+          },
+          "lastSession": {
+            "type": "string",
+            "description": "The last day we hold a trade for the listing. \u0060null\u0060 when we hold none.",
+            "format": "date",
+            "nullable": true
+          },
+          "termsConfirmed": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 when a filing we hold states the same terms. \u0060false\u0060 when the fields below are as reported and no filing we hold confirms them. \u0060null\u0060 when we give no terms.",
+            "nullable": true
+          },
+          "paymentForm": {
+            "type": "string",
+            "description": "How each share was paid: \u0060cash\u0060, \u0060stock\u0060 or \u0060mixed\u0060. \u0060null\u0060, with every field below, when we give no terms.",
+            "nullable": true
+          },
+          "cashPerShare": {
+            "type": "number",
+            "description": "Cash received for each share. Its currency is known only when \u0060currency\u0060 is given. \u0060null\u0060 when the merger paid no cash or we give no terms.",
+            "format": "double",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency of \u0060cashPerShare\u0060, such as \u0060USD\u0060, as the filing states it. \u0060null\u0060 when no filing confirms the terms: do not assume one.",
+            "nullable": true
+          },
+          "sharesPerShare": {
+            "type": "number",
+            "description": "Shares of \u0060acquirerTicker\u0060 received for each share. \u0060null\u0060 when the merger paid no stock or we give no terms.",
+            "format": "double",
+            "nullable": true
+          },
+          "acquirerTicker": {
+            "type": "string",
+            "description": "The ticker, on the effective date, of the shares received. \u0060null\u0060 when \u0060sharesPerShare\u0060 is \u0060null\u0060.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The merger that ended a listing, and what each of its shares became."
       },
       "ListingNotice": {
         "type": "object",
@@ -39629,6 +40602,57 @@
         },
         "additionalProperties": false,
         "description": "One side of a deal."
+      },
+      "MonthlySalesResponse": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Currency of every amount, such as \u0060TWD\u0060.",
+            "nullable": true
+          },
+          "month": {
+            "type": "string",
+            "description": "First day of the month the sales are for.",
+            "format": "date"
+          },
+          "fileDate": {
+            "type": "string",
+            "description": "Date of the exchange\u0027s file the amounts are read from. Companies can announce the same sales earlier.",
+            "format": "date"
+          },
+          "sales": {
+            "type": "number",
+            "description": "Sales of the month. \u0060null\u0060 when the file does not state them.",
+            "format": "double",
+            "nullable": true
+          },
+          "salesYearEarlier": {
+            "type": "number",
+            "description": "Sales of the same month a year earlier, as the file states them. \u0060null\u0060 when it does not.",
+            "format": "double",
+            "nullable": true
+          },
+          "yearToDate": {
+            "type": "number",
+            "description": "Cumulative sales of the year through the month. The file does not state the first month of the company\u0027s fiscal year.",
+            "format": "double"
+          },
+          "yearToDateYearEarlier": {
+            "type": "number",
+            "description": "Cumulative sales a year earlier, as the file states them. \u0060null\u0060 when it does not.",
+            "format": "double",
+            "nullable": true
+          },
+          "yearToDateGrowthPercent": {
+            "type": "number",
+            "description": "Percentage change of \u0060yearToDate\u0060 from \u0060yearToDateYearEarlier\u0060. \u0060null\u0060 when either is not above zero.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A company\u0027s sales of its newest reported month and of the year through it."
       },
       "MostHeldResponse": {
         "type": "object",
@@ -44316,6 +45340,12 @@
             "description": "The listing these prices belong to.",
             "nullable": true
           },
+          "listingId": {
+            "type": "string",
+            "description": "The \u0060listingId\u0060 asked for. Sent only when the request names a listing by its id.",
+            "format": "uuid",
+            "nullable": true
+          },
           "exchange": {
             "type": "string",
             "description": "Market code of a listing outside the US, such as \u0060XETR\u0060. Not sent for a US listing.",
@@ -44997,6 +46027,19 @@
         },
         "additionalProperties": false,
         "description": "Total revenue of one fiscal year."
+      },
+      "RevenueProgressResponse": {
+        "type": "object",
+        "properties": {
+          "monthlySales": {
+            "$ref": "#/components/schemas/MonthlySalesResponse"
+          },
+          "fiscalYear": {
+            "$ref": "#/components/schemas/FiscalYearProgressResponse"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Revenue a company has reported so far this year. Every amount is in units of its \u0060currency\u0060, and none is a forecast."
       },
       "ScreenerAnsweredAsDto": {
         "type": "object",
@@ -47322,7 +48365,7 @@
           },
           "speakerRole": {
             "type": "string",
-            "description": "Their role on the call, such as \u0060CEO\u0060, or the title the transcript prints beside the name. \u0060null\u0060 when we do not know.",
+            "description": "Their role on the call, such as \u0060CEO\u0060, or the title stated for them, such as \u0060Chief Credit Officer\u0060. \u0060null\u0060 when we do not know.",
             "nullable": true
           },
           "text": {
@@ -47628,6 +48671,12 @@
           "ticker": {
             "type": "string",
             "description": "The listing these bars belong to.",
+            "nullable": true
+          },
+          "listingId": {
+            "type": "string",
+            "description": "The \u0060listingId\u0060 asked for. Sent only when the request names a listing by its id.",
+            "format": "uuid",
             "nullable": true
           },
           "exchange": {
@@ -48168,6 +49217,15 @@
             "type": "string",
             "description": "What \u0060beta\u0060 was measured against: \u0060S\u0026P 500\u0060, or the fund\u0027s \u0060MIC:TICKER\u0060, a fund\u0027s share price rather than an\nindex level, such as \u0060XLON:ISF\u0060 for London or \u0060XETR:SXRT\u0060, the euro-area fund. Only with \u0060beta\u0060.",
             "nullable": true
+          },
+          "listingId": {
+            "type": "string",
+            "description": "Id of this exact US listing, which stays the same when a ticker changes or is reused. Not sent for a listing outside the US.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/ListingCoverageDto"
           },
           "otherListings": {
             "type": "array",
@@ -51580,6 +52638,9 @@
     },
     {
       "name": "Guidance"
+    },
+    {
+      "name": "HistoricalListings"
     },
     {
       "name": "HolderFlows"

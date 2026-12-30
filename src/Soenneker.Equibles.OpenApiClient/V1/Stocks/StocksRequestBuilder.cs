@@ -16,7 +16,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks
     public partial class StocksRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Equibles.OpenApiClient.v1.stocks.item collection</summary>
-        /// <param name="position">The listing, such as `AAPL` or `XETR:SIE`.</param>
+        /// <param name="position">The listing, such as `AAPL` or `XETR:SIE`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).</param>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.WithTickerItemRequestBuilder"/></returns>
         public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.WithTickerItemRequestBuilder this[string position]
         {

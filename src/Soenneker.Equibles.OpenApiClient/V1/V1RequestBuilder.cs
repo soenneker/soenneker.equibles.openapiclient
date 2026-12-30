@@ -23,6 +23,7 @@ using Soenneker.Equibles.OpenApiClient.V1.FirstSeenReports;
 using Soenneker.Equibles.OpenApiClient.V1.Forex;
 using Soenneker.Equibles.OpenApiClient.V1.Funds;
 using Soenneker.Equibles.OpenApiClient.V1.GovernmentContracts;
+using Soenneker.Equibles.OpenApiClient.V1.HistoricalListings;
 using Soenneker.Equibles.OpenApiClient.V1.Indexes;
 using Soenneker.Equibles.OpenApiClient.V1.Industries;
 using Soenneker.Equibles.OpenApiClient.V1.InsiderSentimentScores;
@@ -171,6 +172,11 @@ namespace Soenneker.Equibles.OpenApiClient.V1
         public global::Soenneker.Equibles.OpenApiClient.V1.GovernmentContracts.GovernmentContractsRequestBuilder GovernmentContracts
         {
             get => new global::Soenneker.Equibles.OpenApiClient.V1.GovernmentContracts.GovernmentContractsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The historicalListings property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.HistoricalListings.HistoricalListingsRequestBuilder HistoricalListings
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.HistoricalListings.HistoricalListingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The indexes property</summary>
         public global::Soenneker.Equibles.OpenApiClient.V1.Indexes.IndexesRequestBuilder Indexes

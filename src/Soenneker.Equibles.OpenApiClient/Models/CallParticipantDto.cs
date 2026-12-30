@@ -23,7 +23,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Id of the person. `null` when we do not know who speaks.</summary>
         public Guid? PersonId { get; set; }
-        /// <summary>Their role on the call. `null` when we do not know who speaks.</summary>
+        /// <summary>Their role on the call, or the title stated for them. `null` when we do not know who speaks.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Role { get; set; }

@@ -47,6 +47,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>When we read this estimate, in UTC. The exact cutoff of a reported revision window can differ.</summary>
         public DateTimeOffset? CapturedAt { get; set; }
+        /// <summary>A company&apos;s own estimate label in shared words. Compare two figures only when `version`, `metric`, `measure`, `basis`, `statistic`,`scope`, `definition`, the period and the unit all match.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateComparable? Comparable { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateComparable Comparable { get; set; }
+#endif
         /// <summary>Section, product or segment label. `null` when the row has no separate label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -210,6 +218,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "basisNote", n => { BasisNote = n.GetStringValue(); } },
                 { "basisWithheld", n => { BasisWithheld = n.GetStringValue(); } },
                 { "capturedAt", n => { CapturedAt = n.GetDateTimeOffsetValue(); } },
+                { "comparable", n => { Comparable = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateComparable>(global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateComparable.CreateFromDiscriminatorValue); } },
                 { "dimensions", n => { Dimensions = n.GetStringValue(); } },
                 { "displayUnit", n => { DisplayUnit = n.GetStringValue(); } },
                 { "disputedStatistics", n => { DisputedStatistics = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DisputedStatistic>(global::Soenneker.Equibles.OpenApiClient.Models.DisputedStatistic.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -243,6 +252,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("basisNote", BasisNote);
             writer.WriteStringValue("basisWithheld", BasisWithheld);
             writer.WriteDateTimeOffsetValue("capturedAt", CapturedAt);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.AnalystEstimateComparable>("comparable", Comparable);
             writer.WriteStringValue("dimensions", Dimensions);
             writer.WriteStringValue("displayUnit", DisplayUnit);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DisputedStatistic>("disputedStatistics", DisputedStatistics);

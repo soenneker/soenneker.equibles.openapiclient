@@ -25,7 +25,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string SpeakerName { get; set; }
 #endif
-        /// <summary>Their role on the call, such as `CEO`, or the title the transcript prints beside the name. `null` when we do not know.</summary>
+        /// <summary>Their role on the call, such as `CEO`, or the title stated for them, such as `Chief Credit Officer`. `null` when we do not know.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SpeakerRole { get; set; }

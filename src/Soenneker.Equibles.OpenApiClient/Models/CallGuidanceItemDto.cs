@@ -49,6 +49,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string ChangeVsPrior { get; set; }
 #endif
+        /// <summary>`period_not_stated` when the statement names no fiscal year or span, or `measure_not_stated` when the label names no specific measure; `period_not_stated` when both apply. Left out otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Context { get; set; }
+#nullable restore
+#else
+        public string Context { get; set; }
+#endif
         /// <summary>What is counted, in the words of the release, such as `homes`. Sent only when `unit` is `count`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,6 +117,10 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Quote { get; set; }
 #endif
+        /// <summary>High end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.</summary>
+        public double? ToleranceHigh { get; set; }
+        /// <summary>Low end of the tolerance band when one figure is stated with a tolerance, such as plus or minus 2% or 1 percentage point. Left out otherwise.</summary>
+        public double? ToleranceLow { get; set; }
         /// <summary>Unit of the figures: `percent`, the currency they are stated in as an ISO code such as `USD` or `EUR`, that code per share such as `USD/share`, or `count` for a number of things such as homes or stores.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,6 +153,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "actualVerdict", n => { ActualVerdict = n.GetStringValue(); } },
                 { "basis", n => { Basis = n.GetStringValue(); } },
                 { "changeVsPrior", n => { ChangeVsPrior = n.GetStringValue(); } },
+                { "context", n => { Context = n.GetStringValue(); } },
                 { "countNoun", n => { CountNoun = n.GetStringValue(); } },
                 { "fiscalQuarter", n => { FiscalQuarter = n.GetIntValue(); } },
                 { "fiscalYear", n => { FiscalYear = n.GetIntValue(); } },
@@ -153,6 +166,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "period", n => { Period = n.GetStringValue(); } },
                 { "priorGuidanceRange", n => { PriorGuidanceRange = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.CallGuidancePriorRangeDto>(global::Soenneker.Equibles.OpenApiClient.Models.CallGuidancePriorRangeDto.CreateFromDiscriminatorValue); } },
                 { "quote", n => { Quote = n.GetStringValue(); } },
+                { "toleranceHigh", n => { ToleranceHigh = n.GetDoubleValue(); } },
+                { "toleranceLow", n => { ToleranceLow = n.GetDoubleValue(); } },
                 { "unit", n => { Unit = n.GetStringValue(); } },
             };
         }
@@ -169,6 +184,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("actualVerdict", ActualVerdict);
             writer.WriteStringValue("basis", Basis);
             writer.WriteStringValue("changeVsPrior", ChangeVsPrior);
+            writer.WriteStringValue("context", Context);
             writer.WriteStringValue("countNoun", CountNoun);
             writer.WriteIntValue("fiscalQuarter", FiscalQuarter);
             writer.WriteIntValue("fiscalYear", FiscalYear);
@@ -181,6 +197,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("period", Period);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.CallGuidancePriorRangeDto>("priorGuidanceRange", PriorGuidanceRange);
             writer.WriteStringValue("quote", Quote);
+            writer.WriteDoubleValue("toleranceHigh", ToleranceHigh);
+            writer.WriteDoubleValue("toleranceLow", ToleranceLow);
             writer.WriteStringValue("unit", Unit);
         }
     }

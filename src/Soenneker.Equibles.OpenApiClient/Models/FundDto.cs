@@ -30,7 +30,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Currency { get; set; }
 #endif
-        /// <summary>SEC type of the fund, such as `N-1A` for mutual funds and ETFs. `null` for most funds that have no symbol.</summary>
+        /// <summary>SEC registration type, such as `N-1A` for mutual funds and ETFs. It can be available for funds without a symbol.`null` when the type is unknown or the fund is outside the SEC regime.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FundType { get; set; }

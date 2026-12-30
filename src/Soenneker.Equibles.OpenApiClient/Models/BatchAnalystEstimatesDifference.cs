@@ -13,7 +13,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BatchAnalystEstimatesDifference : IParsable
     {
-        /// <summary>The reason, as a code. One of `Source`, `Listing`, `Basis`, `Currency`, `Split`, `EpsBasisConflict`.</summary>
+        /// <summary>The reason, as a code. One of `Source`, `Listing`, `Basis`, `Currency`, `Split`, `EpsBasisConflict`, `FiscalYear`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Code { get; set; }

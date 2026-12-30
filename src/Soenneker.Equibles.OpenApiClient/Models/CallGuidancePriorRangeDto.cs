@@ -28,6 +28,10 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public double? High { get; set; }
         /// <summary>Low end of that range.</summary>
         public double? Low { get; set; }
+        /// <summary>High end of the tolerance band when that range was one figure stated with a tolerance. Left out otherwise.</summary>
+        public double? ToleranceHigh { get; set; }
+        /// <summary>Low end of the tolerance band when that range was one figure stated with a tolerance. Left out otherwise.</summary>
+        public double? ToleranceLow { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,6 +54,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "filedDate", n => { FiledDate = n.GetDateValue(); } },
                 { "high", n => { High = n.GetDoubleValue(); } },
                 { "low", n => { Low = n.GetDoubleValue(); } },
+                { "toleranceHigh", n => { ToleranceHigh = n.GetDoubleValue(); } },
+                { "toleranceLow", n => { ToleranceLow = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -63,6 +69,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDateValue("filedDate", FiledDate);
             writer.WriteDoubleValue("high", High);
             writer.WriteDoubleValue("low", Low);
+            writer.WriteDoubleValue("toleranceHigh", ToleranceHigh);
+            writer.WriteDoubleValue("toleranceLow", ToleranceLow);
         }
     }
 }

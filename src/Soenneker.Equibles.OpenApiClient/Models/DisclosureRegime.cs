@@ -140,7 +140,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>When the regulator last changed its register, in UTC, when it says. Left out otherwise.</summary>
         public DateTimeOffset? SourceModifiedAt { get; set; }
-        /// <summary>What we hold for this listing when the regime can say so: `available`, `no_matching_observations`,`no_matching_reports`, `not_captured`, `unresolved_identity` (the listing&apos;s ISIN or LEI is unknown) or`permission_required` (the regulator&apos;s terms do not let us serve it yet). None of them proves there was nothing toreport. Left out otherwise.</summary>
+        /// <summary>What we hold for this listing when the regime can say so: `available`, `no_matching_observations`,`no_matching_reports`, `not_captured`, `unresolved_identity` (the listing&apos;s ISIN or LEI is unknown, or filings couldnot be attributed to one company) or `permission_required` (the regulator&apos;s terms do not let us serve it yet). Noneof them proves there was nothing to report. Left out otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }

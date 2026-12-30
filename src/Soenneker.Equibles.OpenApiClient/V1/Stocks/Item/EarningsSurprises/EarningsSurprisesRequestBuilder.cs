@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.EarningsSurprises
         {
         }
         /// <summary>
-        /// Reported EPS of one company beside the analyst consensus for each past quarter, with or without a stated EPS basis.
+        /// Reported EPS of one company beside the analyst consensus for each past quarter, and its first reported revenue and EPS beside our last forecast before the earliest release of each result we can confirm.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurprisesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.EarningsSurprises
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurprisesResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurprisesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Reported EPS of one company beside the analyst consensus for each past quarter, with or without a stated EPS basis.
+        /// Reported EPS of one company beside the analyst consensus for each past quarter, and its first reported revenue and EPS beside our last forecast before the earliest release of each result we can confirm.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,12 +87,12 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.EarningsSurprises
             return new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.EarningsSurprises.EarningsSurprisesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Reported EPS of one company beside the analyst consensus for each past quarter, with or without a stated EPS basis.
+        /// Reported EPS of one company beside the analyst consensus for each past quarter, and its first reported revenue and EPS beside our last forecast before the earliest release of each result we can confirm.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EarningsSurprisesRequestBuilderGetQueryParameters 
         {
-            /// <summary>How many quarters to return, keeping the newest. 1 to 20. Default: 8.</summary>
+            /// <summary>How many quarters to return, keeping the newest. `lastForecasts` adds the fiscal years of the same stretch. 1 to 20. Default: 8.</summary>
             [QueryParameter("quarters")]
             public int? Quarters { get; set; }
         }

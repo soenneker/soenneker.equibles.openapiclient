@@ -37,6 +37,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Exchange { get; set; }
 #endif
+        /// <summary>The `listingId` asked for. Sent only when the request names a listing by its id.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,6 +92,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.PriceBarDto>(global::Soenneker.Equibles.OpenApiClient.Models.PriceBarDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "exchange", n => { Exchange = n.GetStringValue(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
@@ -106,6 +109,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("currency", Currency);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.PriceBarDto>("data", Data);
             writer.WriteStringValue("exchange", Exchange);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("meta", Meta);
             writer.WriteStringValue("note", Note);

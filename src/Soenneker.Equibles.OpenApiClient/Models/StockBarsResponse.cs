@@ -70,6 +70,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Interval { get; set; }
 #endif
+        /// <summary>The `listingId` asked for. Sent only when the request names a listing by its id.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -146,6 +148,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "exchange", n => { Exchange = n.GetStringValue(); } },
                 { "incompleteSessions", n => { IncompleteSessions = n.GetCollectionOfPrimitiveValues<Date?>()?.AsList(); } },
                 { "interval", n => { Interval = n.GetStringValue(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "notice", n => { Notice = n.GetStringValue(); } },
                 { "returned", n => { Returned = n.GetIntValue(); } },
@@ -174,6 +177,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("exchange", Exchange);
             writer.WriteCollectionOfPrimitiveValues<Date?>("incompleteSessions", IncompleteSessions);
             writer.WriteStringValue("interval", Interval);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteStringValue("notice", Notice);
             writer.WriteIntValue("returned", Returned);

@@ -21,7 +21,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string SpeakerName { get; set; }
 #endif
-        /// <summary>Their role on the call.</summary>
+        /// <summary>Their role on the call, or the title stated for them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SpeakerRole { get; set; }

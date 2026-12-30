@@ -42,6 +42,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string CompanyName { get; set; }
 #endif
+        /// <summary>First and last days of the history stored for a listing. These are not its listing or delisting dates. A departed listing&apos;s days end with the listing, and leave out days when another company held its ticker.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto? Coverage { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto Coverage { get; set; }
+#endif
         /// <summary>Currency it trades in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -112,6 +120,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Lei { get; set; }
 #endif
+        /// <summary>Id of this exact US listing, which stays the same when a ticker changes or is reused. Not sent for a listing outside the US.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -263,6 +273,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "betaBenchmark", n => { BetaBenchmark = n.GetStringValue(); } },
                 { "cik", n => { Cik = n.GetStringValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
+                { "coverage", n => { Coverage = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto>(global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto.CreateFromDiscriminatorValue); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "cusip", n => { Cusip = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -274,6 +285,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "industry", n => { Industry = n.GetStringValue(); } },
                 { "isin", n => { Isin = n.GetStringValue(); } },
                 { "lei", n => { Lei = n.GetStringValue(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "logoHeight", n => { LogoHeight = n.GetIntValue(); } },
                 { "logoShape", n => { LogoShape = n.GetStringValue(); } },
@@ -310,6 +322,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("betaBenchmark", BetaBenchmark);
             writer.WriteStringValue("cik", Cik);
             writer.WriteStringValue("companyName", CompanyName);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingCoverageDto>("coverage", Coverage);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("cusip", Cusip);
             writer.WriteStringValue("description", Description);
@@ -321,6 +334,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("industry", Industry);
             writer.WriteStringValue("isin", Isin);
             writer.WriteStringValue("lei", Lei);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteIntValue("logoHeight", LogoHeight);
             writer.WriteStringValue("logoShape", LogoShape);

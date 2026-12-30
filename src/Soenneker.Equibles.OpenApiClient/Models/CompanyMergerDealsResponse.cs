@@ -32,6 +32,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.MergerDealDto> Data { get; set; }
 #endif
+        /// <summary>The merger that ended a listing, and what each of its shares became.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.ListingMergerOutcomeDto? ListingOutcome { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.ListingMergerOutcomeDto ListingOutcome { get; set; }
+#endif
         /// <summary>The ticker asked for.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,6 +69,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "coverageStartDate", n => { CoverageStartDate = n.GetDateValue(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.MergerDealDto>(global::Soenneker.Equibles.OpenApiClient.Models.MergerDealDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "listingOutcome", n => { ListingOutcome = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingMergerOutcomeDto>(global::Soenneker.Equibles.OpenApiClient.Models.ListingMergerOutcomeDto.CreateFromDiscriminatorValue); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
             };
         }
@@ -74,6 +83,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteDateValue("coverageStartDate", CoverageStartDate);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.MergerDealDto>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingMergerOutcomeDto>("listingOutcome", ListingOutcome);
             writer.WriteStringValue("ticker", Ticker);
         }
     }

@@ -38,6 +38,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurpriseDto> Data { get; set; }
 #endif
+        /// <summary>Reported results beside the last average forecast we had verified before the earliest release of each we can confirm.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.ForecastRecordDto? LastForecasts { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.ForecastRecordDto LastForecasts { get; set; }
+#endif
         /// <summary>A qualification about the EPS figures, or why there are no quarters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +93,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "basis", n => { Basis = n.GetStringValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurpriseDto>(global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurpriseDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "lastForecasts", n => { LastForecasts = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ForecastRecordDto>(global::Soenneker.Equibles.OpenApiClient.Models.ForecastRecordDto.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "pastEpsComparison", n => { PastEpsComparison = n.GetStringValue(); } },
                 { "pastEpsComparisonFrom", n => { PastEpsComparisonFrom = n.GetDateValue(); } },
@@ -101,6 +110,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("basis", Basis);
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EarningsSurpriseDto>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ForecastRecordDto>("lastForecasts", LastForecasts);
             writer.WriteStringValue("note", Note);
             writer.WriteStringValue("pastEpsComparison", PastEpsComparison);
             writer.WriteDateValue("pastEpsComparisonFrom", PastEpsComparisonFrom);

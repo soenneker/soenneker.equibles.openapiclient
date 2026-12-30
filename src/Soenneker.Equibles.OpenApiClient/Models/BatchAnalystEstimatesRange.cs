@@ -8,18 +8,18 @@ using System;
 namespace Soenneker.Equibles.OpenApiClient.Models
 {
     /// <summary>
-    /// The lowest and highest estimate stated beside the `now` average of one metric, all three from the same reading.
+    /// The lowest and highest estimate stated beside one average, all three from the same reading.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BatchAnalystEstimatesRange : IParsable
     {
-        /// <summary>The highest estimate, in the unit of the `now` figure. Remains available when only the width is withheld.</summary>
+        /// <summary>The highest estimate, in the unit of the average. Remains available when only the width is withheld.</summary>
         public double? High { get; set; }
-        /// <summary>The lowest estimate, in the unit of the `now` figure. Remains available when only the width is withheld.</summary>
+        /// <summary>The lowest estimate, in the unit of the average. Remains available when only the width is withheld.</summary>
         public double? Low { get; set; }
         /// <summary>`high` minus `low`. `null` when `withheld` is set.</summary>
         public double? Width { get; set; }
-        /// <summary>Why the width or the range is withheld, as a code. One of `EpsBasisConflict` (only the width is withheld), `YearNotProven` (no estimate states this fiscal year clearly), `StaleReading` (the reading behind the figure is overdue), `NoNewestFigure` (no `now` figure), `RangeNotStated` (no single low and high are stated beside the `now` average), `RangeInverted` (the stated low is above the stated high).</summary>
+        /// <summary>Why the width or the range is withheld, as a code. One of `EpsBasisConflict` (only the width is withheld), `YearNotProven` (no estimate states this fiscal year clearly), `StaleReading` (the reading behind the figure is overdue), `NoNewestFigure` (no average), `RangeNotStated` (no single low and high are stated beside the average), `RangeInverted` (the stated low is above the stated high), `TooFewAnalysts` (only in `history`: the reading counts fewer than two analysts).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Withheld { get; set; }

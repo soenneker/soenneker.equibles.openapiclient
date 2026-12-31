@@ -15,7 +15,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     {
         /// <summary>Document identifier when a readable copy is available.</summary>
         public Guid? DocumentId { get; set; }
-        /// <summary>Date filed, when known.</summary>
+        /// <summary>Date the source document was filed, when known. It can report figures for earlier periods.</summary>
         public Date? FiledDate { get; set; }
         /// <summary>Filing form, when known.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

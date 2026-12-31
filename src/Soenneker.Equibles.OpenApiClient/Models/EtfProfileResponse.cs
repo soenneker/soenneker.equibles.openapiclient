@@ -62,7 +62,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Exchange { get; set; }
 #endif
-        /// <summary>Historical withholding tax in the sub-fund&apos;s accounts.</summary>
+        /// <summary>Historical withholding tax and investment income in the sub-fund&apos;s accounts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Equibles.OpenApiClient.Models.EtfFundWithholdingDto? FundWithholding { get; set; }
@@ -82,6 +82,16 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string HoldingsCoverage { get; set; }
 #endif
+        /// <summary>What the fund&apos;s latest SEC Form N-CEN Part C report says of index tracking: `index`, `leveragedOrInverseIndex` whenit seeks a multiple or the inverse of an index, or `nonIndex` when it reports neither, which does not establishactive management or unleveraged exposure. Only for a US fund with such a report.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IndexTracking { get; set; }
+#nullable restore
+#else
+        public string IndexTracking { get; set; }
+#endif
+        /// <summary>Last day of the period that report covers. Only with `indexTracking`.</summary>
+        public Date? IndexTrackingReportPeriodDate { get; set; }
         /// <summary>ISIN. Only for a fund listed outside the US.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -237,6 +247,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "high52Week", n => { High52Week = n.GetDoubleValue(); } },
                 { "holdingCount", n => { HoldingCount = n.GetIntValue(); } },
                 { "holdingsCoverage", n => { HoldingsCoverage = n.GetStringValue(); } },
+                { "indexTracking", n => { IndexTracking = n.GetStringValue(); } },
+                { "indexTrackingReportPeriodDate", n => { IndexTrackingReportPeriodDate = n.GetDateValue(); } },
                 { "isin", n => { Isin = n.GetStringValue(); } },
                 { "lendingCollateral", n => { LendingCollateral = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.LendingCollateralDto>(global::Soenneker.Equibles.OpenApiClient.Models.LendingCollateralDto.CreateFromDiscriminatorValue); } },
                 { "low52Week", n => { Low52Week = n.GetDoubleValue(); } },
@@ -285,6 +297,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("high52Week", High52Week);
             writer.WriteIntValue("holdingCount", HoldingCount);
             writer.WriteStringValue("holdingsCoverage", HoldingsCoverage);
+            writer.WriteStringValue("indexTracking", IndexTracking);
+            writer.WriteDateValue("indexTrackingReportPeriodDate", IndexTrackingReportPeriodDate);
             writer.WriteStringValue("isin", Isin);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.LendingCollateralDto>("lendingCollateral", LendingCollateral);
             writer.WriteDoubleValue("low52Week", Low52Week);

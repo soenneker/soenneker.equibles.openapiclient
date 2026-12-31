@@ -7,6 +7,7 @@ using Soenneker.Equibles.OpenApiClient.V1.BondYields;
 using Soenneker.Equibles.OpenApiClient.V1.Cftc;
 using Soenneker.Equibles.OpenApiClient.V1.Congress;
 using Soenneker.Equibles.OpenApiClient.V1.ConsensusHoldings;
+using Soenneker.Equibles.OpenApiClient.V1.Coverage;
 using Soenneker.Equibles.OpenApiClient.V1.CrowdfundingOfferings;
 using Soenneker.Equibles.OpenApiClient.V1.Crypto;
 using Soenneker.Equibles.OpenApiClient.V1.Dividends;
@@ -92,6 +93,11 @@ namespace Soenneker.Equibles.OpenApiClient.V1
         public global::Soenneker.Equibles.OpenApiClient.V1.ConsensusHoldings.ConsensusHoldingsRequestBuilder ConsensusHoldings
         {
             get => new global::Soenneker.Equibles.OpenApiClient.V1.ConsensusHoldings.ConsensusHoldingsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The coverage property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.Coverage.CoverageRequestBuilder Coverage
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.Coverage.CoverageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The crowdfundingOfferings property</summary>
         public global::Soenneker.Equibles.OpenApiClient.V1.CrowdfundingOfferings.CrowdfundingOfferingsRequestBuilder CrowdfundingOfferings

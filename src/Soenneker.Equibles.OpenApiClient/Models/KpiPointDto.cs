@@ -24,7 +24,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string DisplayPeriodLabel { get; set; }
 #endif
-        /// <summary>Day it was filed.</summary>
+        /// <summary>Date the source document was filed. It can report figures for earlier periods.</summary>
         public Date? FiledDate { get; set; }
         /// <summary>Fiscal quarter, 1 to 4, of a single quarter. `null` for every other period.</summary>
         public int? FiscalQuarter { get; set; }

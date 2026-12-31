@@ -14,6 +14,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EtfHoldingsResponse : IParsable
     {
+        /// <summary>When we first read this version of the portfolio, in UTC. The fund published it at or before then; an earlier version of thesame day may have been read sooner, and the fund&apos;s own publication time is not stated. Only for a published portfolio(outside the US, `view=daily` or `date`), never for a report filed with the SEC.</summary>
+        public DateTimeOffset? CapturedAt { get; set; }
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -160,6 +162,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "capturedAt", n => { CapturedAt = n.GetDateTimeOffsetValue(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EtfHoldingDto>(global::Soenneker.Equibles.OpenApiClient.Models.EtfHoldingDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dateIsCapture", n => { DateIsCapture = n.GetBoolValue(); } },
                 { "derivativeValueBasis", n => { DerivativeValueBasis = n.GetStringValue(); } },
@@ -191,6 +194,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateTimeOffsetValue("capturedAt", CapturedAt);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EtfHoldingDto>("data", Data);
             writer.WriteBoolValue("dateIsCapture", DateIsCapture);
             writer.WriteStringValue("derivativeValueBasis", DerivativeValueBasis);

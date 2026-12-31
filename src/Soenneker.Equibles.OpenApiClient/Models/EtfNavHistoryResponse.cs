@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -12,6 +13,10 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     public partial class EtfNavHistoryResponse : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>Oldest valuation date available for the fund, whatever range is asked for. Dates between it and `availableTo` can be missing. Only when a date is available.</summary>
+        public Date? AvailableFrom { get; set; }
+        /// <summary>Newest valuation date available for the fund, whatever range is asked for. Only when a date is available.</summary>
+        public Date? AvailableTo { get; set; }
         /// <summary>Why a close-based premium or discount can differ from the fund’s figure. Only sent with a comparison.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -62,6 +67,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "availableFrom", n => { AvailableFrom = n.GetDateValue(); } },
+                { "availableTo", n => { AvailableTo = n.GetDateValue(); } },
                 { "comparisonNote", n => { ComparisonNote = n.GetStringValue(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EtfNavDto>(global::Soenneker.Equibles.OpenApiClient.Models.EtfNavDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
@@ -75,6 +82,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateValue("availableFrom", AvailableFrom);
+            writer.WriteDateValue("availableTo", AvailableTo);
             writer.WriteStringValue("comparisonNote", ComparisonNote);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EtfNavDto>("data", Data);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("meta", Meta);

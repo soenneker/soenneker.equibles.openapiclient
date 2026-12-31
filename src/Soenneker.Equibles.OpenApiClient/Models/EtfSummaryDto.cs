@@ -22,7 +22,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Currency { get; set; }
 #endif
-        /// <summary>`true` when the fund&apos;s file states no portfolio date, so `reportPeriodDate` is the day the list was captured. Onlywhen true.</summary>
+        /// <summary>`true` when the fund&apos;s file states no portfolio date, so `publishedPortfolioDate` is the day the list was captured,and so is `reportPeriodDate` for a fund listed outside the US. Only when true.</summary>
         public bool? DateIsCapture { get; set; }
         /// <summary>Market code of the exchange. Only for a fund listed outside the US.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -42,6 +42,16 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string HoldingsCoverage { get; set; }
 #endif
+        /// <summary>What the fund&apos;s latest SEC Form N-CEN Part C report says of index tracking: `index`, `leveragedOrInverseIndex` whenit seeks a multiple or the inverse of an index, or `nonIndex` when it reports neither, which does not establishactive management or unleveraged exposure. Only for a US fund with such a report.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IndexTracking { get; set; }
+#nullable restore
+#else
+        public string IndexTracking { get; set; }
+#endif
+        /// <summary>Last day of the period that report covers. Only with `indexTracking`.</summary>
+        public Date? IndexTrackingReportPeriodDate { get; set; }
         /// <summary>ISIN. Only for a fund listed outside the US.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,6 +70,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Net assets in the last report, in USD. `null` when there is none.</summary>
         public double? NetAssets { get; set; }
+        /// <summary>Date of the fund&apos;s stored published portfolio, daily or periodic, which the ETF holdings endpoint reads. A US fund&apos;s`holdingCount`, `netAssets` and `reportPeriodDate` stay those of its SEC report. Only when one is stored.</summary>
+        public Date? PublishedPortfolioDate { get; set; }
         /// <summary>Day of the last report. `null` when there is none.</summary>
         public Date? ReportPeriodDate { get; set; }
         /// <summary>Company that files for the fund. `null` when unknown.</summary>
@@ -111,9 +123,12 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "exchange", n => { Exchange = n.GetStringValue(); } },
                 { "holdingCount", n => { HoldingCount = n.GetIntValue(); } },
                 { "holdingsCoverage", n => { HoldingsCoverage = n.GetStringValue(); } },
+                { "indexTracking", n => { IndexTracking = n.GetStringValue(); } },
+                { "indexTrackingReportPeriodDate", n => { IndexTrackingReportPeriodDate = n.GetDateValue(); } },
                 { "isin", n => { Isin = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "netAssets", n => { NetAssets = n.GetDoubleValue(); } },
+                { "publishedPortfolioDate", n => { PublishedPortfolioDate = n.GetDateValue(); } },
                 { "reportPeriodDate", n => { ReportPeriodDate = n.GetDateValue(); } },
                 { "sponsor", n => { Sponsor = n.GetStringValue(); } },
                 { "structure", n => { Structure = n.GetStringValue(); } },
@@ -133,9 +148,12 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("exchange", Exchange);
             writer.WriteIntValue("holdingCount", HoldingCount);
             writer.WriteStringValue("holdingsCoverage", HoldingsCoverage);
+            writer.WriteStringValue("indexTracking", IndexTracking);
+            writer.WriteDateValue("indexTrackingReportPeriodDate", IndexTrackingReportPeriodDate);
             writer.WriteStringValue("isin", Isin);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("netAssets", NetAssets);
+            writer.WriteDateValue("publishedPortfolioDate", PublishedPortfolioDate);
             writer.WriteDateValue("reportPeriodDate", ReportPeriodDate);
             writer.WriteStringValue("sponsor", Sponsor);
             writer.WriteStringValue("structure", Structure);

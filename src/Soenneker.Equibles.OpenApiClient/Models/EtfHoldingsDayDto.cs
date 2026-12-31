@@ -14,6 +14,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EtfHoldingsDayDto : IParsable
     {
+        /// <summary>When we first read this version of the day&apos;s portfolio, in UTC. The fund published it at or before then; an earlier version of the same day may have been read sooner, and the fund&apos;s own publication time is not stated.</summary>
+        public DateTimeOffset? CapturedAt { get; set; }
         /// <summary>Day of the portfolio. Send it as `date` to the ETF holdings endpoint to read every holding.</summary>
         public Date? Date { get; set; }
         /// <summary>`true` when the fund&apos;s file states no portfolio date, so `date` is the day the list was captured.</summary>
@@ -90,6 +92,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "capturedAt", n => { CapturedAt = n.GetDateTimeOffsetValue(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
                 { "dateIsCapture", n => { DateIsCapture = n.GetBoolValue(); } },
                 { "derivativeValueBasis", n => { DerivativeValueBasis = n.GetStringValue(); } },
@@ -113,6 +116,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateTimeOffsetValue("capturedAt", CapturedAt);
             writer.WriteDateValue("date", Date);
             writer.WriteBoolValue("dateIsCapture", DateIsCapture);
             writer.WriteStringValue("derivativeValueBasis", DerivativeValueBasis);

@@ -32,6 +32,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Currency { get; set; }
 #endif
+        /// <summary>Whether the payment belongs to the payer&apos;s normal schedule. `Regular` does, and its amount can vary; `Special` doesnot, which includes a supplemental dividend; `Mixed` is a regular and a special payment on one ex-date, held as oneamount; `Unknown` when it is not confirmed, as for a dividend declared but not captured yet. One of `Regular`, `Special`, `Mixed` and `Unknown`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DividendType { get; set; }
+#nullable restore
+#else
+        public string DividendType { get; set; }
+#endif
         /// <summary>Market identifier code of the exchange outside the US. `null` for a US listing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -66,6 +74,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Sector { get; set; }
 #endif
+        /// <summary>Part of `amountPerShare` that is special: `0` for a `Regular` payment, the whole amount for a `Special` one, thespecial part of a `Mixed` one. `null` when `dividendType` is `Unknown`.</summary>
+        public double? SpecialAmountPerShare { get; set; }
         /// <summary>The listing: its ticker on a US exchange, `MIC:TICKER` on any other (e.g. `XLON:SHEL`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,6 +105,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "amountPerShare", n => { AmountPerShare = n.GetDoubleValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "dividendType", n => { DividendType = n.GetStringValue(); } },
                 { "exDate", n => { ExDate = n.GetDateValue(); } },
                 { "exchange", n => { Exchange = n.GetStringValue(); } },
                 { "kinds", n => { Kinds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -103,6 +114,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "recordDate", n => { RecordDate = n.GetDateValue(); } },
                 { "returnOfCapitalPerShare", n => { ReturnOfCapitalPerShare = n.GetDoubleValue(); } },
                 { "sector", n => { Sector = n.GetStringValue(); } },
+                { "specialAmountPerShare", n => { SpecialAmountPerShare = n.GetDoubleValue(); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
             };
         }
@@ -116,6 +128,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("amountPerShare", AmountPerShare);
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteStringValue("dividendType", DividendType);
             writer.WriteStringValue("exchange", Exchange);
             writer.WriteDateValue("exDate", ExDate);
             writer.WriteCollectionOfPrimitiveValues<string>("kinds", Kinds);
@@ -124,6 +137,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDateValue("recordDate", RecordDate);
             writer.WriteDoubleValue("returnOfCapitalPerShare", ReturnOfCapitalPerShare);
             writer.WriteStringValue("sector", Sector);
+            writer.WriteDoubleValue("specialAmountPerShare", SpecialAmountPerShare);
             writer.WriteStringValue("ticker", Ticker);
         }
     }

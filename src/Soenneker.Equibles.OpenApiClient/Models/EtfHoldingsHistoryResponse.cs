@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -13,6 +14,12 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EtfHoldingsHistoryResponse : IParsable
     {
+        /// <summary>How many days the fund&apos;s published portfolio is available for, whatever range is asked for. Only when a day is available.</summary>
+        public int? AvailableDays { get; set; }
+        /// <summary>Oldest day the fund&apos;s published portfolio is available for, whatever range is asked for. Days between it and `availableTo` can be missing. Only when a day is available.</summary>
+        public Date? AvailableFrom { get; set; }
+        /// <summary>Newest day the fund&apos;s published portfolio is available for, whatever range is asked for. Only when a day is available.</summary>
+        public Date? AvailableTo { get; set; }
         /// <summary>One entry per day, newest first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,6 +80,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "availableDays", n => { AvailableDays = n.GetIntValue(); } },
+                { "availableFrom", n => { AvailableFrom = n.GetDateValue(); } },
+                { "availableTo", n => { AvailableTo = n.GetDateValue(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EtfHoldingsDayDto>(global::Soenneker.Equibles.OpenApiClient.Models.EtfHoldingsDayDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
@@ -88,6 +98,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("availableDays", AvailableDays);
+            writer.WriteDateValue("availableFrom", AvailableFrom);
+            writer.WriteDateValue("availableTo", AvailableTo);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.EtfHoldingsDayDto>("data", Data);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("meta", Meta);

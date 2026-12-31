@@ -42,18 +42,18 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Dividends
         /// <summary>
         /// Cash dividends of one stock or ETF, newest first.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoPagedResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoPagedResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Dividends.DividendsRequestBuilder.DividendsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Dividends.DividendsRequestBuilder.DividendsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoPagedResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Dividends.DividendsRequestBuilder.DividendsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Dividends.DividendsRequestBuilder.DividendsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -62,7 +62,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Dividends
                 { "400", global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoPagedResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoPagedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Cash dividends of one stock or ETF, newest first.

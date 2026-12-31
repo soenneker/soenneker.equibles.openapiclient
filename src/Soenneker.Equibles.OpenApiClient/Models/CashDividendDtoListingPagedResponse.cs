@@ -9,17 +9,19 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OffExchangeVolumeDtoPagedResponse : IParsable
+    public partial class CashDividendDtoListingPagedResponse : IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDto>? Data { get; set; }
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDto>? Data { get; set; }
 #nullable restore
 #else
-        public List<global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDto> Data { get; set; }
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDto> Data { get; set; }
 #endif
+        /// <summary>The listing ID asked for. Sent only on a request by ID.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,12 +49,12 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDtoPagedResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDtoPagedResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDtoPagedResponse();
+            return new global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDtoListingPagedResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -62,7 +64,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDto>(global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDto>(global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
@@ -75,7 +78,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.OffExchangeVolumeDto>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendDto>("data", Data);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("meta", Meta);
             writer.WriteStringValue("note", Note);

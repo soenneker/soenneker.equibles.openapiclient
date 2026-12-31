@@ -17,7 +17,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public double? Close { get; set; }
         /// <summary>Trading day, `yyyy-MM-dd`.</summary>
         public Date? Date { get; set; }
-        /// <summary>Each column&apos;s value that day, keyed as in `indicators[].columns[].key`. `null` while an indicator lacks enough earlier days, or when its look-back reaches across a stock split.</summary>
+        /// <summary>Each column&apos;s value that day, keyed as in `indicators[].columns[].key`. `null` while an indicator lacks enough earlier days, when its look-back reaches across a stock split, or when it reads the open, high and low and its look-back holds a day without them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Equibles.OpenApiClient.Models.TechnicalIndicatorPointDtoValuesProperty? Values { get; set; }

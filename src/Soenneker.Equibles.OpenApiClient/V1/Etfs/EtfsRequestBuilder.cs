@@ -35,7 +35,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Etfs
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EtfsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/etfs?query={query}{&exchange*,limit*}", pathParameters)
+        public EtfsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/etfs{?exchange*,hasPublishedPortfolio*,indexTracking*,limit*,offset*,query*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Etfs
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EtfsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/etfs?query={query}{&exchange*,limit*}", rawUrl)
+        public EtfsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/etfs{?exchange*,hasPublishedPortfolio*,indexTracking*,limit*,offset*,query*}", rawUrl)
         {
         }
         /// <summary>
-        /// ETFs by symbol, name, sponsor or ISIN, in the US and on other exchanges.
+        /// ETFs by symbol, name, sponsor or ISIN, or by filter alone, in the US and on other exchanges.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.EtfSearchResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Etfs
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.EtfSearchResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.EtfSearchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// ETFs by symbol, name, sponsor or ISIN, in the US and on other exchanges.
+        /// ETFs by symbol, name, sponsor or ISIN, or by filter alone, in the US and on other exchanges.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,12 +98,12 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Etfs
             return new global::Soenneker.Equibles.OpenApiClient.V1.Etfs.EtfsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// ETFs by symbol, name, sponsor or ISIN, in the US and on other exchanges.
+        /// ETFs by symbol, name, sponsor or ISIN, or by filter alone, in the US and on other exchanges.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EtfsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Only this exchange, by its market code, such as `XETR`. Default: all of them.</summary>
+            /// <summary>Only this exchange, by its market code, such as `XETR`. Cannot be sent with `indexTracking`. Default: all of them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("exchange")]
@@ -113,10 +113,26 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Etfs
             [QueryParameter("exchange")]
             public string Exchange { get; set; }
 #endif
+            /// <summary>`true` for only the funds with a stored published portfolio, daily or periodic; `false` for only those without one. Default: all of them.</summary>
+            [QueryParameter("hasPublishedPortfolio")]
+            public bool? HasPublishedPortfolio { get; set; }
+            /// <summary>Only US funds whose latest SEC Form N-CEN Part C report says this of index tracking: `index`, `leveragedOrInverseIndex` or `nonIndex`. Funds without such a report, and every fund listed outside the US, are left out. Default: all funds.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("indexTracking")]
+            public string? IndexTracking { get; set; }
+#nullable restore
+#else
+            [QueryParameter("indexTracking")]
+            public string IndexTracking { get; set; }
+#endif
             /// <summary>How many funds to return. 1 to 500. Default: 20.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Symbol, name, sponsor or ISIN, or part of it.</summary>
+            /// <summary>How many funds to skip, to read the next page. Default: 0.</summary>
+            [QueryParameter("offset")]
+            public int? Offset { get; set; }
+            /// <summary>Symbol, name, sponsor or ISIN, or part of it. Required unless `hasPublishedPortfolio` or `indexTracking` is sent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("query")]

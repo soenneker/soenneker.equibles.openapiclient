@@ -42,6 +42,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>The company&apos;s fiscal year.</summary>
         public int? FiscalYear { get; set; }
+        /// <summary>The listing ID asked for. Sent only on a request by ID. The figures belong to its company.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,6 +115,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialStatementLineDto>(global::Soenneker.Equibles.OpenApiClient.Models.FinancialStatementLineDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "fiscalPeriod", n => { FiscalPeriod = n.GetStringValue(); } },
                 { "fiscalYear", n => { FiscalYear = n.GetIntValue(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "preliminary", n => { Preliminary = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.PreliminaryReleaseFigureDto>(global::Soenneker.Equibles.OpenApiClient.Models.PreliminaryReleaseFigureDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "preliminaryNote", n => { PreliminaryNote = n.GetStringValue(); } },
@@ -133,6 +136,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialStatementLineDto>("data", Data);
             writer.WriteStringValue("fiscalPeriod", FiscalPeriod);
             writer.WriteIntValue("fiscalYear", FiscalYear);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.PreliminaryReleaseFigureDto>("preliminary", Preliminary);
             writer.WriteStringValue("preliminaryNote", PreliminaryNote);

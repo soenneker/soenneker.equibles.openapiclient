@@ -36,18 +36,18 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Splits
         /// <summary>
         /// Stock splits and reverse splits of one stock or ETF, newest first.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Splits.SplitsRequestBuilder.SplitsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Splits.SplitsRequestBuilder.SplitsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Splits.SplitsRequestBuilder.SplitsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Splits.SplitsRequestBuilder.SplitsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -56,7 +56,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Splits
                 { "400", global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Equibles.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Stock splits and reverse splits of one stock or ETF, newest first.

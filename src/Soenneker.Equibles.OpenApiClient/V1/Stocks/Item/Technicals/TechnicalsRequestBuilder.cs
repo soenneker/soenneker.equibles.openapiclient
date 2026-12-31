@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Technicals
         {
         }
         /// <summary>
-        /// Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`. On the Free plan a day is available 4 hours after the close.
+        /// Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`, and so is one that reads the open, high and low where its look-back holds a day without them. On the Free plan a day is available 4 hours after the close.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.TechnicalIndicatorsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Technicals
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.TechnicalIndicatorsResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.TechnicalIndicatorsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`. On the Free plan a day is available 4 hours after the close.
+        /// Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`, and so is one that reads the open, high and low where its look-back holds a day without them. On the Free plan a day is available 4 hours after the close.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Technicals
             return new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Technicals.TechnicalsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`. On the Free plan a day is available 4 hours after the close.
+        /// Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`, and so is one that reads the open, high and low where its look-back holds a day without them. On the Free plan a day is available 4 hours after the close.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TechnicalsRequestBuilderGetQueryParameters 

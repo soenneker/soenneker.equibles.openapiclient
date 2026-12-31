@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Equibles.OpenApiClient.Models
 {
     /// <summary>
-    /// Historical withholding tax in the sub-fund&apos;s accounts.
+    /// Historical withholding tax and investment income in the sub-fund&apos;s accounts.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EtfFundWithholdingDto : IParsable
@@ -18,7 +18,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public bool? Accumulating { get; set; }
         /// <summary>`true` for an annual report and `false` for an interim report.</summary>
         public bool? Annual { get; set; }
-        /// <summary>Reporting currency of the expense. It can differ from the listing&apos;s trading currency.</summary>
+        /// <summary>Reporting currency of the amounts. It can differ from the listing&apos;s trading currency.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Currency { get; set; }
@@ -26,13 +26,23 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Currency { get; set; }
 #endif
-        /// <summary>Withholding tax in units of the reporting currency. A positive amount is an expense and a negative amount is a net recovery.</summary>
+        /// <summary>The dividends in `grossInvestmentIncome`. `scopeNote` says when the report shows them before withholding tax. Only sent when the report states them apart.</summary>
+        public double? DividendIncome { get; set; }
+        /// <summary>Withholding tax in units of the reporting currency. A positive amount is an expense and a negative amount is a net recovery. It can include tax on capital gains when the report does not separate that from tax on income, and `scopeNote` then says so.</summary>
         public double? Expense { get; set; }
-        /// <summary>Page of the report PDF showing the amount, counting the cover as page 1.</summary>
+        /// <summary>The sub-fund&apos;s dividends and bond interest in units of the reporting currency, for the same period as the expense. It leaves out price gains, securities lending income and bank interest. When the report states dividends and interest apart, it also leaves out income from derivatives and repurchase agreements. `scopeNote` says what the report shows before withholding tax. Interest that the report does not separate from bank interest is left out. Only sent when an amount remains.</summary>
+        public double? GrossInvestmentIncome { get; set; }
+        /// <summary>Page of the report PDF showing the income, counting the cover as page 1. When not sent, the income is on `pdfPage`.</summary>
+        public int? IncomePdfPage { get; set; }
+        /// <summary>The interest from investments in `grossInvestmentIncome`. Only sent when the report states it apart.</summary>
+        public double? InvestmentInterestIncome { get; set; }
+        /// <summary>Page of the report PDF showing the expense, counting the cover as page 1.</summary>
         public int? PdfPage { get; set; }
         /// <summary>Last day of the reporting period, independent of the holdings date.</summary>
         public Date? PeriodEnd { get; set; }
-        /// <summary>What the sub-fund total covers and how it differs from withholding on investor distributions or a tax rate.</summary>
+        /// <summary>`1000` when the report rounds its amounts to the nearest thousand. The amounts here are always in full units. Only sent for such a report.</summary>
+        public int? ReportingUnit { get; set; }
+        /// <summary>What the sub-fund totals cover and how they differ from withholding on investor distributions or a tax rate.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ScopeNote { get; set; }
@@ -61,9 +71,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "accumulating", n => { Accumulating = n.GetBoolValue(); } },
                 { "annual", n => { Annual = n.GetBoolValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "dividendIncome", n => { DividendIncome = n.GetDoubleValue(); } },
                 { "expense", n => { Expense = n.GetDoubleValue(); } },
+                { "grossInvestmentIncome", n => { GrossInvestmentIncome = n.GetDoubleValue(); } },
+                { "incomePdfPage", n => { IncomePdfPage = n.GetIntValue(); } },
+                { "investmentInterestIncome", n => { InvestmentInterestIncome = n.GetDoubleValue(); } },
                 { "pdfPage", n => { PdfPage = n.GetIntValue(); } },
                 { "periodEnd", n => { PeriodEnd = n.GetDateValue(); } },
+                { "reportingUnit", n => { ReportingUnit = n.GetIntValue(); } },
                 { "scopeNote", n => { ScopeNote = n.GetStringValue(); } },
             };
         }
@@ -77,9 +92,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteBoolValue("accumulating", Accumulating);
             writer.WriteBoolValue("annual", Annual);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteDoubleValue("dividendIncome", DividendIncome);
             writer.WriteDoubleValue("expense", Expense);
+            writer.WriteDoubleValue("grossInvestmentIncome", GrossInvestmentIncome);
+            writer.WriteIntValue("incomePdfPage", IncomePdfPage);
+            writer.WriteDoubleValue("investmentInterestIncome", InvestmentInterestIncome);
             writer.WriteIntValue("pdfPage", PdfPage);
             writer.WriteDateValue("periodEnd", PeriodEnd);
+            writer.WriteIntValue("reportingUnit", ReportingUnit);
             writer.WriteStringValue("scopeNote", ScopeNote);
         }
     }

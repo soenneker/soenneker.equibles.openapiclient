@@ -20,7 +20,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public Date? LastSession { get; set; }
         /// <summary>Day the new listing took over. Only when `replaced`. The answer holds nothing recorded under the old ticker, so a gapbefore this day does not mean there was none.</summary>
         public Date? ReplacedOn { get; set; }
-        /// <summary>`delisted` when the company has no US listing left, `renamed` when it trades under another ticker, `replaced`when an exchange outside the US gave the share a new ISIN and a new ticker and the answer reads the new listing, or`other-security` when the company&apos;s filings show the symbol is another of its securities, such as a bond,preferred share, warrant or right. A read kept per symbol returns that symbol&apos;s own history; a read of thecompany&apos;s data answers 404 for it.</summary>
+        /// <summary>`delisted` when the company has no US listing left, or when the retired ticker belonged to one listing of anissuer with several listed funds or notes and filings do not prove a rename to the issuer&apos;s current main line(or when a retired line shared its ticker with the active main line), `renamed` when the company now trades under`successorTicker` (including a fund or note whose filings prove the rename), `replaced` when an exchange outsidethe US gave the share a new ISIN and a new ticker and the answer reads the new listing, or `other-security` whenthe company&apos;s filings show the symbol is another of its securities, such as a bond, preferred share, warrant orright. For `other-security` and a `delisted` listing of an issuer with several listed funds or notes, a read keptper symbol returns that symbol&apos;s own history while company-level reads answer 404.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }
@@ -28,7 +28,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Status { get; set; }
 #endif
-        /// <summary>Ticker the company trades under now. Only when `renamed` or `replaced`.</summary>
+        /// <summary>Ticker the company trades under now. Only when `renamed` or `replaced`; always `null` for `delisted` and `other-security`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SuccessorTicker { get; set; }

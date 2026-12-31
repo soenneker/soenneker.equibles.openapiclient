@@ -9,7 +9,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class StockSplitDtoPagedResponse : IParsable
+    public partial class StockSplitDtoListingPagedResponse : IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The data property</summary>
@@ -20,6 +20,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDto> Data { get; set; }
 #endif
+        /// <summary>The listing ID asked for. Sent only on a request by ID.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,12 +49,12 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoPagedResponse();
+            return new global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDtoListingPagedResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -63,6 +65,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDto>(global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
@@ -76,6 +79,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.StockSplitDto>("data", Data);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("meta", Meta);
             writer.WriteStringValue("note", Note);

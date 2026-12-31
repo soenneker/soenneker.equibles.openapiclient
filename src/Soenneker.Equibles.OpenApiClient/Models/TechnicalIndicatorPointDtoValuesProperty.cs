@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Equibles.OpenApiClient.Models
 {
     /// <summary>
-    /// Each column&apos;s value that day, keyed as in `indicators[].columns[].key`. `null` while an indicator lacks enough earlier days, or when its look-back reaches across a stock split.
+    /// Each column&apos;s value that day, keyed as in `indicators[].columns[].key`. `null` while an indicator lacks enough earlier days, when its look-back reaches across a stock split, or when it reads the open, high and low and its look-back holds a day without them.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TechnicalIndicatorPointDtoValuesProperty : IAdditionalDataHolder, IParsable

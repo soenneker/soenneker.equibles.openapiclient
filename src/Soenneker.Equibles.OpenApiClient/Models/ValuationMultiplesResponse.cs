@@ -320,7 +320,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string MarketCapCurrency { get; set; }
 #endif
-        /// <summary>Why no ratio over the market value is given: `MultipleShareClasses` when the company has more than oneshare class and no market value covers them all (for a US company, a class without a market price is too large tovalue at another class&apos;s), `CapOnAnotherSecurity` when the listing is a line of a security the company is not presented byand has no recent close of its own, or no share count current enough, to size it. Not sent otherwise.</summary>
+        /// <summary>Why no ratio over the market value is given: `MultipleShareClasses` when the company has more than oneshare class and no market value covers them all (for a US company, a class without a market price is too large tovalue at another class&apos;s), `CapOnAnotherSecurity` when the listing is a line of a security the company is not presented byand has no recent close of its own, or no share count current enough, to size it, `MutualCapitalSecurity` when thecompany is a mutual, such as a building society, whose listed deferred shares carry only limited rights to its profitand capital. Not sent otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarketCapWithheldReason { get; set; }

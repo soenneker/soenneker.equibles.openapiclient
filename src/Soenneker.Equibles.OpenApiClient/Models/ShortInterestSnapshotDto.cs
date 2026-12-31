@@ -19,7 +19,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public long? ChangeInShortPosition { get; set; }
         /// <summary>`shortPosition` divided by `averageDailyVolume`, as FINRA gives it. `999.99` means 999.99 or more.</summary>
         public double? DaysToCover { get; set; }
-        /// <summary>Company name. `null` for an ETF or when unknown.</summary>
+        /// <summary>Company name, or the fund&apos;s own name for an ETF. `null` when we have not verified one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }

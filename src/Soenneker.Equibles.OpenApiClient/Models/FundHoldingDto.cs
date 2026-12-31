@@ -55,6 +55,16 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Cusip { get; set; }
 #endif
+        /// <summary>What a fund&apos;s report states about a loan or bond it holds, as of the report date.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.FundDebtTermsDto? Debt { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.FundDebtTermsDto Debt { get; set; }
+#endif
+        /// <summary>`true` when this holding was not read for loan and bond terms, so it may still be a loan or a bond. Only on a US fund&apos;s SEC-filed report; not sent otherwise.</summary>
+        public bool? DebtTermsUnread { get; set; }
         /// <summary>What a fund&apos;s report states about a derivative contract.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -119,6 +129,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "cusip", n => { Cusip = n.GetStringValue(); } },
+                { "debt", n => { Debt = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.FundDebtTermsDto>(global::Soenneker.Equibles.OpenApiClient.Models.FundDebtTermsDto.CreateFromDiscriminatorValue); } },
+                { "debtTermsUnread", n => { DebtTermsUnread = n.GetBoolValue(); } },
                 { "derivative", n => { Derivative = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.DerivativeContractDto>(global::Soenneker.Equibles.OpenApiClient.Models.DerivativeContractDto.CreateFromDiscriminatorValue); } },
                 { "lendingCashCollateralValueUsd", n => { LendingCashCollateralValueUsd = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -142,6 +154,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("cusip", Cusip);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.FundDebtTermsDto>("debt", Debt);
+            writer.WriteBoolValue("debtTermsUnread", DebtTermsUnread);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.DerivativeContractDto>("derivative", Derivative);
             writer.WriteDoubleValue("lendingCashCollateralValueUsd", LendingCashCollateralValueUsd);
             writer.WriteStringValue("name", Name);

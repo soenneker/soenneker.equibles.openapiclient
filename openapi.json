@@ -923,7 +923,7 @@
           {
             "name": "category",
             "in": "query",
-            "description": "Only this category. One of `Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies`, `Other`. Default: all of them.",
+            "description": "Only this category. One of `Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies`, `Other`, `Crypto`. Default: all of them.",
             "schema": {
               "type": "string"
             }
@@ -1424,6 +1424,92 @@
           },
           "404": {
             "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/coverage": {
+      "get": {
+        "tags": [
+          "Coverage"
+        ],
+        "summary": "What we hold for up to 5 listings, or for the listings of one ISIN, before you read them.",
+        "description": "Send `tickers` or `isin`. Every plan. Every request returns every dataset row, whatever its status.",
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "description": "The symbols, up to 5, separated by commas, such as `AAPL,XETR:RHM`, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols). One that is not valid returns `400` for the whole request; one that names no listing is in `missing`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isin",
+            "in": "query",
+            "description": "ISIN. Returns the listings of that security. Cannot be sent with `tickers`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exchange",
+            "in": "query",
+            "description": "Market code of an exchange, to keep only its listing of the `isin`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "How many listings of the `isin` to return. 1 to 10. Default: 10.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "How many rows to skip, to read the next page. Default: 0.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One entry per listing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoverageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
             "content": {
               "application/json": {
                 "schema": {
@@ -2561,7 +2647,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols).",
+            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols), or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -2611,7 +2697,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CashDividendDtoPagedResponse"
+                  "$ref": "#/components/schemas/CashDividendDtoListingPagedResponse"
                 }
               }
             }
@@ -4314,13 +4400,12 @@
         "tags": [
           "Etfs"
         ],
-        "summary": "ETFs by symbol, name, sponsor or ISIN, in the US and on other exchanges.",
+        "summary": "ETFs by symbol, name, sponsor or ISIN, or by filter alone, in the US and on other exchanges.",
         "parameters": [
           {
             "name": "query",
             "in": "query",
-            "description": "Symbol, name, sponsor or ISIN, or part of it.",
-            "required": true,
+            "description": "Symbol, name, sponsor or ISIN, or part of it. Required unless `hasPublishedPortfolio` or `indexTracking` is sent.",
             "schema": {
               "type": "string"
             }
@@ -4328,7 +4413,7 @@
           {
             "name": "exchange",
             "in": "query",
-            "description": "Only this exchange, by its market code, such as `XETR`. Default: all of them.",
+            "description": "Only this exchange, by its market code, such as `XETR`. Cannot be sent with `indexTracking`. Default: all of them.",
             "schema": {
               "type": "string"
             }
@@ -4340,6 +4425,32 @@
             "schema": {
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "hasPublishedPortfolio",
+            "in": "query",
+            "description": "`true` for only the funds with a stored published portfolio, daily or periodic; `false` for only those without one. Default: all of them.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "indexTracking",
+            "in": "query",
+            "description": "Only US funds whose latest SEC Form N-CEN Part C report says this of index tracking: `index`, `leveragedOrInverseIndex` or `nonIndex`. Funds without such a report, and every fund listed outside the US, are left out. Default: all funds.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "How many funds to skip, to read the next page. Default: 0.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
             }
           }
         ],
@@ -5678,7 +5789,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock or ETF, such as `AAPL`.",
+            "description": "The stock or ETF, such as `AAPL`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -6007,7 +6118,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The company, such as `AAPL`, or `MIC:TICKER` for one listed on another exchange, such as `XAMS:ASML`.",
+            "description": "The company, such as `AAPL`, or `MIC:TICKER` for one listed on another exchange, such as `XAMS:ASML`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -6103,7 +6214,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The company, such as `AAPL`, or `MIC:TICKER` for one listed on another exchange, such as `XAMS:ASML`.",
+            "description": "The company, such as `AAPL`, or `MIC:TICKER` for one listed on another exchange, such as `XAMS:ASML`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -6181,7 +6292,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The company, such as `AAPL`, or `MIC:TICKER` for one listed on another exchange, such as `XAMS:ASML`.",
+            "description": "The company, such as `AAPL`, or `MIC:TICKER` for one listed on another exchange, such as `XAMS:ASML`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -8867,12 +8978,12 @@
           "InsiderTrading"
         ],
         "summary": "Transactions the insiders of one company reported, newest first, under each regime that covers the listing.",
-        "description": "A US ticker reads SEC Forms 4 and 5. A listing outside the US, written `MIC:TICKER`, reads the regime of its country:\nSEDI for Canada, the CVM monthly insider reports for Brazil, Finansinspektionen's insider register for Sweden,\nthe UK's PDMR notifications with prices in pounds, German managers' transactions with values in money and no share counts,\nand French managers' transactions. UK and French declarations give one row per filed price and volume line.\nThe Swedish, UK, German and French regimes also answer for the company's listings in other countries when they\nidentify the company. A listing covered by multiple regimes reads all of them. Rows are grouped in the order of `regimes`, each\nin its regime's own order, and never added together. Every row has the same fields and names its `regime`, which\n`regimes` describes; a field the regime does not state is `null`. A TSX or TSX Venture line the exchange lists but\nwe do not track answers through the company's tracked line, named in `recordedLine`. A listing no regime covers\nanswers 404, saying so.",
+        "description": "A US ticker reads SEC Forms 4 and 5. A listing outside the US, written `MIC:TICKER`, reads the regime of its country:\nSEDI for Canada, the CVM monthly insider reports for Brazil, Finansinspektionen's insider register for Sweden,\nthe UK's PDMR notifications with prices in pounds, German managers' transactions with values in money and no share counts,\nand French managers' transactions. UK and French declarations give one row per filed price and volume line.\nThe Swedish, UK, German and French regimes also answer for the company's listings in other countries when they\nidentify the company. A Canadian listing whose company has SEC Form 4 or 5 transactions reads those too, after SEDI; a\ntrade reported to both regulators can appear under each. A listing covered by multiple regimes reads all of them. Rows are grouped in the order of `regimes`, each\nin its regime's own order, and never added together. Every row has the same fields and names its `regime`, which\n`regimes` describes; a field the regime does not state is `null`. A TSX or TSX Venture line the exchange lists but\nwe do not track answers through the company's tracked line, named in `recordedLine`. A listing no regime covers\nanswers 404, saying so.",
         "parameters": [
           {
             "name": "ticker",
             "in": "path",
-            "description": "The listing: a US ticker such as `AAPL`, or `MIC:TICKER` such as `XTSE:RY`.",
+            "description": "The listing: a US ticker such as `AAPL`, or `MIC:TICKER` such as `XTSE:RY`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -11982,7 +12093,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The underlying, such as `AAPL`.",
+            "description": "The underlying, such as `AAPL`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -15962,7 +16073,7 @@
         "tags": [
           "SegmentsAndKpis"
         ],
-        "summary": "Download a company’s segments and key metrics with their complete history and filing references.",
+        "summary": "Download a company’s segments and key metrics with their available history and filing references.",
         "description": "One call per page in JSON or CSV. Limit and offset count complete rows across groups, including ended\nand empty rows. Restart at offset zero if the version changes. CSV has one record per row and period,\nwith X-Kpi-Limit, X-Kpi-Offset, X-Kpi-Count, X-Kpi-Total, X-Kpi-Has-More and X-Kpi-Version headers.",
         "parameters": [
           {
@@ -16059,7 +16170,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock or ETF, such as `AAPL`.",
+            "description": "The stock or ETF, such as `AAPL`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -16109,7 +16220,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShortVolumeDtoPagedResponse"
+                  "$ref": "#/components/schemas/ShortVolumeDtoListingPagedResponse"
                 }
               }
             }
@@ -16148,7 +16259,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The listing: a US ticker such as `AAPL`, or `MIC:TICKER` such as `XTSE:RY`.",
+            "description": "The listing: a US ticker such as `AAPL`, or `MIC:TICKER` such as `XTSE:RY`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -16366,7 +16477,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock or ETF, such as `AAPL`.",
+            "description": "The stock or ETF, such as `AAPL`, or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -16416,7 +16527,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OffExchangeVolumeDtoPagedResponse"
+                  "$ref": "#/components/schemas/OffExchangeVolumeDtoListingPagedResponse"
                 }
               }
             }
@@ -17534,7 +17645,7 @@
           "StockPrices"
         ],
         "summary": "Technical indicators of one stock or ETF, several in one request, newest first.",
-        "description": "Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`. On the Free plan a day is available 4 hours after the close.",
+        "description": "Each indicator reads days before `startDate` too, so its first value is complete and does not depend on the other indicators asked for; running totals (OBV, the A/D line, PVT) start on the first day. A value whose look-back reaches across a stock split is `null`, and so is one that reads the open, high and low where its look-back holds a day without them. On the Free plan a day is available 4 hours after the close.",
         "parameters": [
           {
             "name": "ticker",
@@ -17750,7 +17861,7 @@
           {
             "name": "ticker",
             "in": "path",
-            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols).",
+            "description": "The stock, ETF or listing, written as in [Symbols](https://equibles.com/docs/api/endpoints/prices#symbols), or the `listingId` of a [historical listing](https://equibles.com/docs/api/endpoints/listings#historical-listings).",
             "required": true,
             "schema": {
               "type": "string"
@@ -17800,7 +17911,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StockSplitDtoPagedResponse"
+                  "$ref": "#/components/schemas/StockSplitDtoListingPagedResponse"
                 }
               }
             }
@@ -22762,6 +22873,17 @@
             "format": "date",
             "nullable": true
           },
+          "dividendType": {
+            "type": "string",
+            "description": "Whether the payment belongs to the payer's normal schedule. `Regular` does, and its amount can vary; `Special` does\nnot, which includes a supplemental dividend; `Mixed` is a regular and a special payment on one ex-date, held as one\namount; `Unknown` when it is not confirmed. One of `Regular`, `Special`, `Mixed` and `Unknown`.",
+            "nullable": true
+          },
+          "specialAmountPerShare": {
+            "type": "number",
+            "description": "Part of `amountPerShare` that is special: `0` for a `Regular` payment, the whole amount for a `Special` one, the\nspecial part of a `Mixed` one. `null` when `dividendType` is `Unknown`.",
+            "format": "double",
+            "nullable": true
+          },
           "kinds": {
             "type": "array",
             "items": {
@@ -22782,9 +22904,15 @@
         },
         "additionalProperties": false
       },
-      "CashDividendDtoPagedResponse": {
+      "CashDividendDtoListingPagedResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -22821,7 +22949,7 @@
           },
           "category": {
             "type": "string",
-            "description": "`Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies` or `Other`.",
+            "description": "`Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies`, `Other` or `Crypto`.",
             "nullable": true
           }
         },
@@ -22864,7 +22992,7 @@
           },
           "category": {
             "type": "string",
-            "description": "`Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies` or `Other`.",
+            "description": "`Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies`, `Other` or `Crypto`.",
             "nullable": true
           },
           "reportDate": {
@@ -23723,6 +23851,227 @@
         },
         "additionalProperties": false,
         "description": "The stocks that move most closely with one stock."
+      },
+      "CoverageDatasetDto": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "description": "The dataset. One of `dailyPrices`, `intradayBars`, `dividends`, `financialFacts`, `income`, `balance`, `cashflow`,\n`valuationMultiples`, `analystEstimates`, `guidance`, `kpis`, `filings`, `earningsCalls`, `eventTranscripts`, `slides`,\n`irNews`, `insiderTransactions`, `shortInterest`, `shortDisclosures`, `majorHoldings`, `fundOwners`, `debt`.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "`available`: the route answers this listing with data somewhere in its history. `no_data`: we checked and hold none.\n`not_covered`: we do not cover this dataset for its market. `not_applicable`: this kind of product has none.\n`unresolved_identity`: we lack the identifier the data is matched by. `permission_required`: the regulator's terms do not\nlet us serve it yet. `check_failed`: the check itself failed, which says nothing about the data; send the request again.",
+            "nullable": true
+          },
+          "scope": {
+            "type": "string",
+            "description": "`listing` when the data belongs to this listing, `company` when it belongs to the company behind it. One of `listing`, `company`.",
+            "nullable": true
+          },
+          "firstDate": {
+            "type": "string",
+            "description": "Oldest day we hold, not a promise of every day after it. Only when `available` and known.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastDate": {
+            "type": "string",
+            "description": "Newest day we hold. Only when `available` and known. An announced dividend can put it in the future.",
+            "format": "date",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "description": "How many entries we hold. Only for some datasets, when `available`.",
+            "format": "int32",
+            "nullable": true
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoveragePeriodDto"
+            },
+            "description": "Fiscal periods the route answers for, newest first. Only on `financialFacts`, `income`, `balance`, `cashflow` and\n`earningsCalls`; empty when there are none. A statement's come from its main lines, and from its other lines only when no\nmain line has a figure.",
+            "nullable": true
+          },
+          "planRequired": {
+            "type": "string",
+            "description": "The lowest plan that reads the route, such as `Plus`. Sent only when your plan does not.",
+            "nullable": true
+          },
+          "regimes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoverageRegimeDto"
+            },
+            "description": "The disclosure regimes the data comes from, each with what it holds. Only for datasets that have them, when one covers the listing.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What we hold of one dataset for the listing."
+      },
+      "CoverageListingDto": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "The symbol `datasets` is about. Send it to the other routes. It differs from the one you sent when that listing trades under another symbol now: `listingNotice` then says so.",
+            "nullable": true
+          },
+          "exchange": {
+            "type": "string",
+            "description": "Market code of the exchange. Only for a `MIC:TICKER` listing.",
+            "nullable": true
+          },
+          "market": {
+            "type": "string",
+            "description": "Country of the exchange, as an ISO code.",
+            "nullable": true
+          },
+          "isin": {
+            "type": "string",
+            "description": "ISIN. `null` when unknown.",
+            "nullable": true
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Company name.",
+            "nullable": true
+          },
+          "securityType": {
+            "type": "string",
+            "description": "`OrdinaryShare`, `PreferredShare`, `DepositaryReceipt`, `TrustUnit`, `ClosedEndFund`,\n`ExchangeTradedFund`, `ExchangeTradedNote`, `Other` or `Unknown`.",
+            "nullable": true
+          },
+          "primary": {
+            "type": "boolean",
+            "description": "`true` for the main listing of the company."
+          },
+          "exchangeTradedProduct": {
+            "type": "boolean",
+            "description": "`true` for an ETF, ETN or other exchange-traded product."
+          },
+          "listingNotice": {
+            "$ref": "#/components/schemas/ListingNotice"
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoverageDatasetDto"
+            },
+            "description": "One row per dataset, always every one and in the same order.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One listing and what we hold for it."
+      },
+      "CoverageMissingDto": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "The symbol as you sent it.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "`notFound` when it names no listing, or `sameListing` when an earlier symbol already names the same one. One of `notFound`, `sameListing`.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A symbol with no entry of its own."
+      },
+      "CoveragePeriodDto": {
+        "type": "object",
+        "properties": {
+          "fiscalYear": {
+            "type": "integer",
+            "description": "The company's fiscal year, as the route takes it.",
+            "format": "int32"
+          },
+          "period": {
+            "type": "string",
+            "description": "One of `FY`, `H1`, `H2`, `Q1`, `Q2`, `Q3`, `Q4`.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One fiscal period."
+      },
+      "CoverageRegimeDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Key of the regime, as the route's own `regimes` and rows name it.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the regime.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "The regime's own word for what it holds: `available`, `no_matching_observations`, `no_matching_reports`, `not_captured`,\n`unresolved_identity` or `permission_required`. Not sent when it does not say; `rowCount` then tells.",
+            "nullable": true
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "How many rows it holds for the listing. Not sent for Form N-PORT, whose rows are not counted here.",
+            "format": "int32",
+            "nullable": true
+          },
+          "firstDate": {
+            "type": "string",
+            "description": "Oldest day among its rows. For a monthly regime, the first day of the oldest month. Only when known.",
+            "format": "date",
+            "nullable": true
+          },
+          "lastDate": {
+            "type": "string",
+            "description": "Newest day among its rows. For a monthly regime, the first day of the newest month. Only when known.",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One disclosure regime and what it holds for the listing."
+      },
+      "CoverageResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoverageListingDto"
+            },
+            "description": "One entry per listing found, in the order of `tickers`, or the listings of the `isin`.",
+            "nullable": true
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoverageMissingDto"
+            },
+            "description": "Symbols with no entry of their own in `data`. Empty when every one has an entry.",
+            "nullable": true
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          },
+          "note": {
+            "type": "string",
+            "description": "Why `data` is empty. Sent only with `isin` and an empty `data`.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "CreatePortfolioRequest": {
         "required": [
@@ -26218,6 +26567,17 @@
             "description": "Currency of the amount: `USD` for a US listing, otherwise the currency it was declared in.",
             "nullable": true
           },
+          "dividendType": {
+            "type": "string",
+            "description": "Whether the payment belongs to the payer's normal schedule. `Regular` does, and its amount can vary; `Special` does\nnot, which includes a supplemental dividend; `Mixed` is a regular and a special payment on one ex-date, held as one\namount; `Unknown` when it is not confirmed, as for a dividend declared but not captured yet. One of `Regular`, `Special`, `Mixed` and `Unknown`.",
+            "nullable": true
+          },
+          "specialAmountPerShare": {
+            "type": "number",
+            "description": "Part of `amountPerShare` that is special: `0` for a `Regular` payment, the whole amount for a `Special` one, the\nspecial part of a `Mixed` one. `null` when `dividendType` is `Unknown`.",
+            "format": "double",
+            "nullable": true
+          },
           "kinds": {
             "type": "array",
             "items": {
@@ -27576,18 +27936,48 @@
           },
           "currency": {
             "type": "string",
-            "description": "Reporting currency of the expense. It can differ from the listing's trading currency.",
+            "description": "Reporting currency of the amounts. It can differ from the listing's trading currency.",
             "nullable": true
           },
           "expense": {
             "type": "number",
-            "description": "Withholding tax in units of the reporting currency. A positive amount is an expense and a negative amount is a net recovery.",
+            "description": "Withholding tax in units of the reporting currency. A positive amount is an expense and a negative amount is a net recovery. It can include tax on capital gains when the report does not separate that from tax on income, and `scopeNote` then says so.",
             "format": "double"
+          },
+          "grossInvestmentIncome": {
+            "type": "number",
+            "description": "The sub-fund's dividends and bond interest in units of the reporting currency, for the same period as the expense. It leaves out price gains, securities lending income and bank interest. When the report states dividends and interest apart, it also leaves out income from derivatives and repurchase agreements. `scopeNote` says what the report shows before withholding tax. Interest that the report does not separate from bank interest is left out. Only sent when an amount remains.",
+            "format": "double",
+            "nullable": true
+          },
+          "dividendIncome": {
+            "type": "number",
+            "description": "The dividends in `grossInvestmentIncome`. `scopeNote` says when the report shows them before withholding tax. Only sent when the report states them apart.",
+            "format": "double",
+            "nullable": true
+          },
+          "investmentInterestIncome": {
+            "type": "number",
+            "description": "The interest from investments in `grossInvestmentIncome`. Only sent when the report states it apart.",
+            "format": "double",
+            "nullable": true
           },
           "pdfPage": {
             "type": "integer",
-            "description": "Page of the report PDF showing the amount, counting the cover as page 1.",
+            "description": "Page of the report PDF showing the expense, counting the cover as page 1.",
             "format": "int32"
+          },
+          "incomePdfPage": {
+            "type": "integer",
+            "description": "Page of the report PDF showing the income, counting the cover as page 1. When not sent, the income is on `pdfPage`.",
+            "format": "int32",
+            "nullable": true
+          },
+          "reportingUnit": {
+            "type": "integer",
+            "description": "`1000` when the report rounds its amounts to the nearest thousand. The amounts here are always in full units. Only sent for such a report.",
+            "format": "int32",
+            "nullable": true
           },
           "accumulating": {
             "type": "boolean",
@@ -27596,12 +27986,12 @@
           },
           "scopeNote": {
             "type": "string",
-            "description": "What the sub-fund total covers and how it differs from withholding on investor distributions or a tax rate.",
+            "description": "What the sub-fund totals cover and how they differ from withholding on investor distributions or a tax rate.",
             "nullable": true
           }
         },
         "additionalProperties": false,
-        "description": "Historical withholding tax in the sub-fund's accounts."
+        "description": "Historical withholding tax and investment income in the sub-fund's accounts."
       },
       "EtfHoldingDto": {
         "type": "object",
@@ -27705,6 +28095,14 @@
           "derivative": {
             "$ref": "#/components/schemas/DerivativeContractDto"
           },
+          "debt": {
+            "$ref": "#/components/schemas/FundDebtTermsDto"
+          },
+          "debtTermsUnread": {
+            "type": "boolean",
+            "description": "`true` when this holding was not read for loan and bond terms, so it may still be a loan or a bond. Only on a US fund's SEC-filed report; not sent otherwise.",
+            "nullable": true
+          },
           "lendingCashCollateralValueUsd": {
             "type": "number",
             "description": "Part of `valueUsd` that is collateral of lent securities. Only when the report marks it.",
@@ -27726,6 +28124,12 @@
           "dateIsCapture": {
             "type": "boolean",
             "description": "`true` when the fund's file states no portfolio date, so `date` is the day the list was captured."
+          },
+          "capturedAt": {
+            "type": "string",
+            "description": "When we first read this version of the day's portfolio, in UTC. The fund published it at or before then; an earlier version of the same day may have been read sooner, and the fund's own publication time is not stated.",
+            "format": "date-time",
+            "nullable": true
           },
           "latest": {
             "type": "boolean",
@@ -27804,6 +28208,24 @@
           "identifier": {
             "type": "string",
             "description": "The ISIN or CUSIP asked for. Only with `identifier`.",
+            "nullable": true
+          },
+          "availableFrom": {
+            "type": "string",
+            "description": "Oldest day the fund's published portfolio is available for, whatever range is asked for. Days between it and `availableTo` can be missing. Only when a day is available.",
+            "format": "date",
+            "nullable": true
+          },
+          "availableTo": {
+            "type": "string",
+            "description": "Newest day the fund's published portfolio is available for, whatever range is asked for. Only when a day is available.",
+            "format": "date",
+            "nullable": true
+          },
+          "availableDays": {
+            "type": "integer",
+            "description": "How many days the fund's published portfolio is available for, whatever range is asked for. Only when a day is available.",
+            "format": "int32",
             "nullable": true
           },
           "data": {
@@ -27894,6 +28316,12 @@
           "dateIsCapture": {
             "type": "boolean",
             "description": "`true` when the fund's file states no portfolio date, so `reportPeriodDate` is the day the list was captured. Only\nwhen true.",
+            "nullable": true
+          },
+          "capturedAt": {
+            "type": "string",
+            "description": "When we first read this version of the portfolio, in UTC. The fund published it at or before then; an earlier version of the\nsame day may have been read sooner, and the fund's own publication time is not stated. Only for a published portfolio\n(outside the US, `view=daily` or `date`), never for a report filed with the SEC.",
+            "format": "date-time",
             "nullable": true
           },
           "revisionProven": {
@@ -27995,6 +28423,18 @@
           "ticker": {
             "type": "string",
             "description": "Symbol of the active ETF, qualified by exchange outside the US.",
+            "nullable": true
+          },
+          "availableFrom": {
+            "type": "string",
+            "description": "Oldest valuation date available for the fund, whatever range is asked for. Dates between it and `availableTo` can be missing. Only when a date is available.",
+            "format": "date",
+            "nullable": true
+          },
+          "availableTo": {
+            "type": "string",
+            "description": "Newest valuation date available for the fund, whatever range is asked for. Only when a date is available.",
+            "format": "date",
             "nullable": true
           },
           "data": {
@@ -28141,6 +28581,17 @@
           "structure": {
             "type": "string",
             "description": "Legal form, in words. `null` when unknown.",
+            "nullable": true
+          },
+          "indexTracking": {
+            "type": "string",
+            "description": "What the fund's latest SEC Form N-CEN Part C report says of index tracking: `index`, `leveragedOrInverseIndex` when\nit seeks a multiple or the inverse of an index, or `nonIndex` when it reports neither, which does not establish\nactive management or unleveraged exposure. Only for a US fund with such a report.",
+            "nullable": true
+          },
+          "indexTrackingReportPeriodDate": {
+            "type": "string",
+            "description": "Last day of the period that report covers. Only with `indexTracking`.",
+            "format": "date",
             "nullable": true
           },
           "exchange": {
@@ -28427,7 +28878,24 @@
           },
           "dateIsCapture": {
             "type": "boolean",
-            "description": "`true` when the fund's file states no portfolio date, so `reportPeriodDate` is the day the list was captured. Only\nwhen true.",
+            "description": "`true` when the fund's file states no portfolio date, so `publishedPortfolioDate` is the day the list was captured,\nand so is `reportPeriodDate` for a fund listed outside the US. Only when true.",
+            "nullable": true
+          },
+          "publishedPortfolioDate": {
+            "type": "string",
+            "description": "Date of the fund's stored published portfolio, daily or periodic, which the ETF holdings endpoint reads. A US fund's\n`holdingCount`, `netAssets` and `reportPeriodDate` stay those of its SEC report. Only when one is stored.",
+            "format": "date",
+            "nullable": true
+          },
+          "indexTracking": {
+            "type": "string",
+            "description": "What the fund's latest SEC Form N-CEN Part C report says of index tracking: `index`, `leveragedOrInverseIndex` when\nit seeks a multiple or the inverse of an index, or `nonIndex` when it reports neither, which does not establish\nactive management or unleveraged exposure. Only for a US fund with such a report.",
+            "nullable": true
+          },
+          "indexTrackingReportPeriodDate": {
+            "type": "string",
+            "description": "Last day of the period that report covers. Only with `indexTracking`.",
+            "format": "date",
             "nullable": true
           }
         },
@@ -29185,6 +29653,12 @@
             "format": "date",
             "nullable": true
           },
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -29906,6 +30380,12 @@
       "FinancialFactResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID. The figures belong to its company.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -30083,6 +30563,12 @@
       "FinancialFactsResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID. The figures belong to its company.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -30299,6 +30785,12 @@
       "FinancialStatementResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID. The figures belong to its company.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -31468,6 +31960,45 @@
         "additionalProperties": false,
         "description": "What a manager's transaction declared to the AMF (MAR Article 19) states beyond the common fields, as filed."
       },
+      "FundDebtTermsDto": {
+        "type": "object",
+        "properties": {
+          "maturityDate": {
+            "type": "string",
+            "description": "Day the loan or bond matures. `null` when the report gives no exact date.",
+            "format": "date",
+            "nullable": true
+          },
+          "couponKind": {
+            "type": "string",
+            "description": "Kind of coupon, as filed. `None` is a kind the report states, not a zero rate. `null` is unknown. One of `Fixed`, `Floating`, `Variable`, `None`.",
+            "nullable": true
+          },
+          "annualizedRatePercent": {
+            "type": "number",
+            "description": "Annualized interest rate in percent, exactly as filed: `5.25` is 5.25%. `null` is unknown, never zero.",
+            "format": "double",
+            "nullable": true
+          },
+          "inDefault": {
+            "type": "boolean",
+            "description": "Whether the report states that this position is in default. `null` is unknown, never no.",
+            "nullable": true
+          },
+          "interestInArrearsOrDeferred": {
+            "type": "boolean",
+            "description": "Whether the report states that interest payments are in arrears or that the issuer has legally deferred coupon payments. `null` is unknown, never no.",
+            "nullable": true
+          },
+          "interestPaidInKind": {
+            "type": "boolean",
+            "description": "Whether the report states that any part of the interest is paid in kind. `null` is unknown, never no.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a fund's report states about a loan or bond it holds, as of the report date."
+      },
       "FundDto": {
         "type": "object",
         "properties": {
@@ -31588,6 +32119,14 @@
           },
           "derivative": {
             "$ref": "#/components/schemas/DerivativeContractDto"
+          },
+          "debt": {
+            "$ref": "#/components/schemas/FundDebtTermsDto"
+          },
+          "debtTermsUnread": {
+            "type": "boolean",
+            "description": "`true` when this holding was not read for loan and bond terms, so it may still be a loan or a bond. Only on a US fund's SEC-filed report; not sent otherwise.",
+            "nullable": true
           },
           "lendingCashCollateralValueUsd": {
             "type": "number",
@@ -32742,7 +33281,7 @@
           },
           "filedDate": {
             "type": "string",
-            "description": "Date filed, when known.",
+            "description": "Date the source document was filed, when known. It can report figures for earlier periods.",
             "format": "date",
             "nullable": true
           }
@@ -35644,6 +36183,12 @@
       "InsiderTransactionDtoPagedResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -38111,7 +38656,7 @@
           },
           "filedDate": {
             "type": "string",
-            "description": "Day it was filed.",
+            "description": "Date the source document was filed. It can report figures for earlier periods.",
             "format": "date"
           },
           "source": {
@@ -38250,7 +38795,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Company name. `null` for an ETF or when unknown.",
+            "description": "Company name, or the fund's own name for an ETF. `null` when we have not verified one.",
             "nullable": true
           },
           "shortVolume": {
@@ -38827,7 +39372,7 @@
         "properties": {
           "status": {
             "type": "string",
-            "description": "`delisted` when the company has no US listing left, `renamed` when it trades under another ticker, `replaced`\nwhen an exchange outside the US gave the share a new ISIN and a new ticker and the answer reads the new listing, or\n`other-security` when the company's filings show the symbol is another of its securities, such as a bond,\npreferred share, warrant or right. A read kept per symbol returns that symbol's own history; a read of the\ncompany's data answers 404 for it.",
+            "description": "`delisted` when the company has no US listing left, or when the retired ticker belonged to one listing of an\nissuer with several listed funds or notes and filings do not prove a rename to the issuer's current main line\n(or when a retired line shared its ticker with the active main line), `renamed` when the company now trades under\n`successorTicker` (including a fund or note whose filings prove the rename), `replaced` when an exchange outside\nthe US gave the share a new ISIN and a new ticker and the answer reads the new listing, or `other-security` when\nthe company's filings show the symbol is another of its securities, such as a bond, preferred share, warrant or\nright. For `other-security` and a `delisted` listing of an issuer with several listed funds or notes, a read kept\nper symbol returns that symbol's own history while company-level reads answer 404.",
             "nullable": true
           },
           "ticker": {
@@ -38843,7 +39388,7 @@
           },
           "successorTicker": {
             "type": "string",
-            "description": "Ticker the company trades under now. Only when `renamed` or `replaced`.",
+            "description": "Ticker the company trades under now. Only when `renamed` or `replaced`; always `null` for `delisted` and `other-security`.",
             "nullable": true
           },
           "replacedOn": {
@@ -41116,9 +41661,15 @@
         "additionalProperties": false,
         "description": "One week."
       },
-      "OffExchangeVolumeDtoPagedResponse": {
+      "OffExchangeVolumeDtoListingPagedResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -47698,6 +48249,12 @@
       "ShortInterestDtoPagedResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -47814,7 +48371,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Company name. `null` for an ETF or when unknown.",
+            "description": "Company name, or the fund's own name for an ETF. `null` when we have not verified one.",
             "nullable": true
           },
           "shortPosition": {
@@ -48062,9 +48619,15 @@
         "additionalProperties": false,
         "description": "One day."
       },
-      "ShortVolumeDtoPagedResponse": {
+      "ShortVolumeDtoListingPagedResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -49223,9 +49786,15 @@
         "additionalProperties": false,
         "description": "One stock split."
       },
-      "StockSplitDtoPagedResponse": {
+      "StockSplitDtoListingPagedResponse": {
         "type": "object",
         "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "The listing ID asked for. Sent only on a request by ID.",
+            "format": "uuid",
+            "nullable": true
+          },
           "listingNotice": {
             "$ref": "#/components/schemas/ListingNotice"
           },
@@ -50255,7 +50824,7 @@
               "format": "double",
               "nullable": true
             },
-            "description": "Each column's value that day, keyed as in `indicators[].columns[].key`. `null` while an indicator lacks enough earlier days, or when its look-back reaches across a stock split.",
+            "description": "Each column's value that day, keyed as in `indicators[].columns[].key`. `null` while an indicator lacks enough earlier days, when its look-back reaches across a stock split, or when it reads the open, high and low and its look-back holds a day without them.",
             "nullable": true
           }
         },
@@ -51602,7 +52171,7 @@
           },
           "marketCapWithheldReason": {
             "type": "string",
-            "description": "Why no ratio over the market value is given: `MultipleShareClasses` when the company has more than one\nshare class and no market value covers them all (for a US company, a class without a market price is too large to\nvalue at another class's), `CapOnAnotherSecurity` when the listing is a line of a security the company is not presented by\nand has no recent close of its own, or no share count current enough, to size it. Not sent otherwise.",
+            "description": "Why no ratio over the market value is given: `MultipleShareClasses` when the company has more than one\nshare class and no market value covers them all (for a US company, a class without a market price is too large to\nvalue at another class's), `CapOnAnotherSecurity` when the listing is a line of a security the company is not presented by\nand has no recent close of its own, or no share count current enough, to size it, `MutualCapitalSecurity` when the\ncompany is a mutual, such as a building society, whose listed deferred shares carry only limited rights to its profit\nand capital. Not sent otherwise.",
             "nullable": true
           },
           "revenueBasis": {
@@ -52280,6 +52849,9 @@
     },
     {
       "name": "Correlations"
+    },
+    {
+      "name": "Coverage"
     },
     {
       "name": "Crypto"

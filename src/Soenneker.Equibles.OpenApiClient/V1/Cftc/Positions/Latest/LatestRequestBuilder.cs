@@ -90,7 +90,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Cftc.Positions.Latest
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LatestRequestBuilderGetQueryParameters 
         {
-            /// <summary>Only this category. One of `Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies`, `Other`. Default: all of them.</summary>
+            /// <summary>Only this category. One of `Agriculture`, `Energy`, `Metals`, `EquityIndices`, `InterestRates`, `Currencies`, `Other`, `Crypto`. Default: all of them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("category")]

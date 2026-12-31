@@ -31,6 +31,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Currency { get; set; }
 #endif
+        /// <summary>Whether the payment belongs to the payer&apos;s normal schedule. `Regular` does, and its amount can vary; `Special` doesnot, which includes a supplemental dividend; `Mixed` is a regular and a special payment on one ex-date, held as oneamount; `Unknown` when it is not confirmed. One of `Regular`, `Special`, `Mixed` and `Unknown`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DividendType { get; set; }
+#nullable restore
+#else
+        public string DividendType { get; set; }
+#endif
         /// <summary>First day the stock trades without the right to this dividend.</summary>
         public Date? ExDate { get; set; }
         /// <summary>What the cash is, where the exchange says: any of `Dividend`, `InterestOnEquity`, `Income`, `Interest`,`Amortization` and `CapitalReduction`. Only sent for a payment the exchange classifies.</summary>
@@ -47,6 +55,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public Date? RecordDate { get; set; }
         /// <summary>Part of `amountPerShare` that hands capital back (an amortization or a capital reduction) and is no income.`0` when none of it is. Only sent with `kinds`.</summary>
         public double? ReturnOfCapitalPerShare { get; set; }
+        /// <summary>Part of `amountPerShare` that is special: `0` for a `Regular` payment, the whole amount for a `Special` one, thespecial part of a `Mixed` one. `null` when `dividendType` is `Unknown`.</summary>
+        public double? SpecialAmountPerShare { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -68,11 +78,13 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "amountPerShare", n => { AmountPerShare = n.GetDoubleValue(); } },
                 { "convertedFrom", n => { ConvertedFrom = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendConversionDto>(global::Soenneker.Equibles.OpenApiClient.Models.CashDividendConversionDto.CreateFromDiscriminatorValue); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "dividendType", n => { DividendType = n.GetStringValue(); } },
                 { "exDate", n => { ExDate = n.GetDateValue(); } },
                 { "kinds", n => { Kinds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "paymentDate", n => { PaymentDate = n.GetDateValue(); } },
                 { "recordDate", n => { RecordDate = n.GetDateValue(); } },
                 { "returnOfCapitalPerShare", n => { ReturnOfCapitalPerShare = n.GetDoubleValue(); } },
+                { "specialAmountPerShare", n => { SpecialAmountPerShare = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -85,11 +97,13 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("amountPerShare", AmountPerShare);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.CashDividendConversionDto>("convertedFrom", ConvertedFrom);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteStringValue("dividendType", DividendType);
             writer.WriteDateValue("exDate", ExDate);
             writer.WriteCollectionOfPrimitiveValues<string>("kinds", Kinds);
             writer.WriteDateValue("paymentDate", PaymentDate);
             writer.WriteDateValue("recordDate", RecordDate);
             writer.WriteDoubleValue("returnOfCapitalPerShare", ReturnOfCapitalPerShare);
+            writer.WriteDoubleValue("specialAmountPerShare", SpecialAmountPerShare);
         }
     }
 }

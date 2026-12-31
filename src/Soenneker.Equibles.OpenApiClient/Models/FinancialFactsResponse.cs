@@ -40,6 +40,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactSeriesDto> Data { get; set; }
 #endif
+        /// <summary>The listing ID asked for. Sent only on a request by ID. The figures belong to its company.</summary>
+        public Guid? ListingId { get; set; }
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,6 +88,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "conceptsWithoutData", n => { ConceptsWithoutData = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactSeriesDto>(global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactSeriesDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "listingId", n => { ListingId = n.GetGuidValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
                 { "unconfirmedUnits", n => { UnconfirmedUnits = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>(global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -102,6 +105,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteCollectionOfPrimitiveValues<string>("conceptsWithoutData", ConceptsWithoutData);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FinancialFactSeriesDto>("data", Data);
+            writer.WriteGuidValue("listingId", ListingId);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteStringValue("ticker", Ticker);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.UnconfirmedUnitFigureDto>("unconfirmedUnits", UnconfirmedUnits);

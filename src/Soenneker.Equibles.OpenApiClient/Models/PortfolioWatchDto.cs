@@ -72,6 +72,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string MarkUnavailableReason { get; set; }
 #endif
+        /// <summary>A trading day just before `markAsOf`, or after it, with no close for this listing: that day&apos;s prices are missing, or theexchange was closed without notice. The price stays the one of `markAsOf`. The most recent such day, and not sent whenthere is none.</summary>
+        public Date? MissingSessionDate { get; set; }
         /// <summary>Name of the company or fund.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,6 +131,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "markPerUnit", n => { MarkPerUnit = n.GetDoubleValue(); } },
                 { "markSource", n => { MarkSource = n.GetStringValue(); } },
                 { "markUnavailableReason", n => { MarkUnavailableReason = n.GetStringValue(); } },
+                { "missingSessionDate", n => { MissingSessionDate = n.GetDateValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "occTicker", n => { OccTicker = n.GetStringValue(); } },
                 { "sharesPerContract", n => { SharesPerContract = n.GetIntValue(); } },
@@ -154,6 +157,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("markPerUnit", MarkPerUnit);
             writer.WriteStringValue("markSource", MarkSource);
             writer.WriteStringValue("markUnavailableReason", MarkUnavailableReason);
+            writer.WriteDateValue("missingSessionDate", MissingSessionDate);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("occTicker", OccTicker);
             writer.WriteIntValue("sharesPerContract", SharesPerContract);

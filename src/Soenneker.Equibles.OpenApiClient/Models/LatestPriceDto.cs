@@ -14,7 +14,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LatestPriceDto : IParsable
     {
-        /// <summary>Last price of the day, adjusted for splits and cash dividends.</summary>
+        /// <summary>Closing price of the day, adjusted for splits and cash dividends.</summary>
         public double? AdjustedClose { get; set; }
         /// <summary>`close` minus `previousClose`. Not sent without `previousClose`.</summary>
         public double? Change { get; set; }
@@ -24,7 +24,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public double? ChangeFrom52WeekLowPercent { get; set; }
         /// <summary>`change`, in percent of `previousClose`. Not sent without `previousClose`.</summary>
         public double? ChangePercent { get; set; }
-        /// <summary>Last price of the day.</summary>
+        /// <summary>Closing price of the day. It can lie slightly outside `low` and `high`.</summary>
         public double? Close { get; set; }
         /// <summary>Currency of every price in this row. London prices are in pounds, not pence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,6 +64,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public double? Low52Week { get; set; }
         /// <summary>Latest trading day whose close equals `low52Week`, the same way. Not sent without a range.</summary>
         public Date? Low52WeekDate { get; set; }
+        /// <summary>A trading day just before `date`, or after it, with no close for this listing: that day&apos;s prices are missing, or theexchange was closed without notice. `close` stays the one of `date`, and no change is given across the missing day.The most recent such day, and not sent when there is none.</summary>
+        public Date? MissingSessionDate { get; set; }
         /// <summary>First price of the day.</summary>
         public double? Open { get; set; }
         /// <summary>Close of the trading day before. Not sent when that day is missing or a split separates the two.</summary>
@@ -124,6 +126,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "low", n => { Low = n.GetDoubleValue(); } },
                 { "low52Week", n => { Low52Week = n.GetDoubleValue(); } },
                 { "low52WeekDate", n => { Low52WeekDate = n.GetDateValue(); } },
+                { "missingSessionDate", n => { MissingSessionDate = n.GetDateValue(); } },
                 { "open", n => { Open = n.GetDoubleValue(); } },
                 { "previousClose", n => { PreviousClose = n.GetDoubleValue(); } },
                 { "range52WeekIsPartial", n => { Range52WeekIsPartial = n.GetBoolValue(); } },
@@ -156,6 +159,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("low", Low);
             writer.WriteDoubleValue("low52Week", Low52Week);
             writer.WriteDateValue("low52WeekDate", Low52WeekDate);
+            writer.WriteDateValue("missingSessionDate", MissingSessionDate);
             writer.WriteDoubleValue("open", Open);
             writer.WriteDoubleValue("previousClose", PreviousClose);
             writer.WriteBoolValue("range52WeekIsPartial", Range52WeekIsPartial);

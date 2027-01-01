@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Today, in the market&apos;s time zone.</summary>
         public Date? Date { get; set; }
-        /// <summary>`RegularTradingDay`, `Weekend`, `Holiday`, `EarlyClose`, `LateOpen` or `SpecialSession`. `null` when `holidaysLoaded` is `false`.</summary>
+        /// <summary>`RegularTradingDay`, `Weekend`, `Holiday`, `EarlyClose`, `LateOpen`, `SpecialSession` or `RegularWeekAssumed`. `RegularWeekAssumed` means no holiday calendar covers today: whether the market is open is unknown, and no hours are given. Otherwise `null` when `holidaysLoaded` is `false`, unless today is a closure we know of.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DayKind { get; set; }
@@ -54,9 +54,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string HolidayName { get; set; }
 #endif
-        /// <summary>`true` when the market&apos;s holiday calendar covers today. When `false`, today may be a holiday, so `session`, `isOpen` and `dayKind` are `null`.</summary>
+        /// <summary>`true` when the market&apos;s holiday calendar covers today. When `false`, today may be a holiday, so `session` and `isOpen` are `null`, unless today is a closure we know of.</summary>
         public bool? HolidaysLoaded { get; set; }
-        /// <summary>`true` during regular trading. `null` when `holidaysLoaded` is `false`: today may be a holiday.</summary>
+        /// <summary>`true` during regular trading. `null` when `holidaysLoaded` is `false`: today may be a holiday. Never `true` then.</summary>
         public bool? IsOpen { get; set; }
         /// <summary>The market: `us`, or the code `/v1/markets` lists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,9 +86,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public DateTimeOffset? NextClose { get; set; }
         /// <summary>Next time trading starts, a reopening after the midday break included. `null` after `calendarHorizon`, or when `holidaysLoaded` is `false`.</summary>
         public DateTimeOffset? NextOpen { get; set; }
-        /// <summary>When regular trading closes today, after the closing auction where the market runs one. `null` when the market is closed all day.</summary>
+        /// <summary>When regular trading closes today, after the closing auction where the market runs one. `null` when the market is closed all day or its hours today are not known.</summary>
         public DateTimeOffset? RegularClose { get; set; }
-        /// <summary>When regular trading opens today. With `holidaysLoaded` `false`, the regular weekday hours by the clock. `null` when the market is closed all day.</summary>
+        /// <summary>When regular trading opens today. With `holidaysLoaded` `false`, the regular weekday hours by the clock. `null` when the market is closed all day or its hours today are not known.</summary>
         public DateTimeOffset? RegularOpen { get; set; }
         /// <summary>`Closed`, `PreMarket`, `Regular`, `Break` or `AfterHours`. `PreMarket` and `AfterHours` are US extended hours; `Break` is a midday break. `null` when `holidaysLoaded` is `false`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

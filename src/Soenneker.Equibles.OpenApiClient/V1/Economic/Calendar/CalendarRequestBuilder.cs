@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Economic.Calendar
         {
         }
         /// <summary>
-        /// Economic releases of the US and Canada, soonest first.
+        /// Economic releases of the US and Canada with release status and available readings, soonest first.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseDateDtoPagedResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Economic.Calendar
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseDateDtoPagedResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseDateDtoPagedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Economic releases of the US and Canada, soonest first.
+        /// Economic releases of the US and Canada with release status and available readings, soonest first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Economic.Calendar
             return new global::Soenneker.Equibles.OpenApiClient.V1.Economic.Calendar.CalendarRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Economic releases of the US and Canada, soonest first.
+        /// Economic releases of the US and Canada with release status and available readings, soonest first.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CalendarRequestBuilderGetQueryParameters 

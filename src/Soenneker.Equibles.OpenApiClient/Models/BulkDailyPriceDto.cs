@@ -13,9 +13,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BulkDailyPriceDto : IParsable
     {
-        /// <summary>Last price of the day, adjusted for splits and cash dividends.</summary>
+        /// <summary>Closing price of the day, adjusted for splits and cash dividends.</summary>
         public double? AdjustedClose { get; set; }
-        /// <summary>Last price of the day.</summary>
+        /// <summary>Closing price of the day. It can lie slightly outside `low` and `high`.</summary>
         public double? Close { get; set; }
         /// <summary>Currency of every price in this row. London prices are in pounds, not pence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

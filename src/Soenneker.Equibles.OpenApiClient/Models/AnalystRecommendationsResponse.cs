@@ -49,6 +49,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice ListingNotice { get; set; }
 #endif
+        /// <summary>Symbol of the company&apos;s listing that has analyst ratings, when this one has none and `status` is `NeverRated` or `NoLongerRead`: usually another security of the company, whose counts are never given here. `null` when there is none to name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OtherListingTicker { get; set; }
+#nullable restore
+#else
+        public string OtherListingTicker { get; set; }
+#endif
         /// <summary>`Aggregated`: the counts are compiled from analysts&apos; ratings. `null` when there is no reading.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,7 +65,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Provider { get; set; }
 #endif
-        /// <summary>The state of this listing&apos;s ratings, as a code; read it before `current`. `Available` and `Overdue` come with `current`; every other status comes with `statusNote` and no `current`, and `NoLongerRead` keeps the listing&apos;s earlier counts in `history`. One of `Available` (`current` holds the counts), `Overdue` (`current` holds the counts, but our next reading is overdue), `NeverRated` (we hold no ratings for this listing, or held none by `asOf`), `NoLongerRead` (this listing is no longer read; its earlier counts are in `history`), `NotCarried` (ratings are not available for this listing), `Withdrawn` (we hold no current ratings for this listing).</summary>
+        /// <summary>The state of this listing&apos;s ratings, as a code; read it before `current`. `Available` and `Overdue` come with `current`; every other status comes with `statusNote` and no `current`, and `NoLongerRead` keeps the earlier counts in `history`. Listings of the same security share its ratings. One of `Available` (`current` holds the counts), `Overdue` (`current` holds the counts, but our next reading is overdue), `NeverRated` (we hold no ratings for this listing, or held none by `asOf`), `NoLongerRead` (the company&apos;s current ratings are for another of its listings, named in `otherListingTicker` when it has counts; the earlier counts are in `history`), `NotCarried` (ratings are not available for this listing), `Withdrawn` (we hold no current ratings for this listing).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }
@@ -105,6 +113,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "history", n => { History = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationReading>(global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationReading.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lastSeenAt", n => { LastSeenAt = n.GetDateTimeOffsetValue(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
+                { "otherListingTicker", n => { OtherListingTicker = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "statusNote", n => { StatusNote = n.GetStringValue(); } },
@@ -124,6 +133,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationReading>("history", History);
             writer.WriteDateTimeOffsetValue("lastSeenAt", LastSeenAt);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
+            writer.WriteStringValue("otherListingTicker", OtherListingTicker);
             writer.WriteStringValue("provider", Provider);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("statusNote", StatusNote);

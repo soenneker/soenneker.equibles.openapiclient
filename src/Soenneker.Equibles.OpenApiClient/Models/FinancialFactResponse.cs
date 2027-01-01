@@ -68,7 +68,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice ListingNotice { get; set; }
 #endif
-        /// <summary>What the values marked `summed`, `withImpairment`, `withIntangibles`, `fromShareCapitalNotice`, `borrowingsByType`, `includesFinanceLeases` or `operatingIncomeDerived`, or with a `standInBasis`, are. Also explains distribution coverage and derived owners’ profit, including periods calculated from that profit. Only sent with those values.</summary>
+        /// <summary>What the values marked `summed`, `withImpairment`, `withIntangibles`, `fromShareCapitalNotice`, `borrowingsByType`, `includesFinanceLeases` or `operatingIncomeDerived`, or with a `standInBasis`, are. Also explains distribution coverage, derived owners’ profit and a bank’s derived net interest income, including periods calculated from either. Only sent with those values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }

@@ -40,6 +40,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Publisher { get; set; }
 #endif
+        /// <summary>Readings for active series on upcoming dates and the most recent date reached for each release. Empty for older dates or releases without active series.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseReadingDto>? Readings { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseReadingDto> Readings { get; set; }
+#endif
         /// <summary>Period it covers, as the publisher states it. `null` when not stated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +72,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<string> Series { get; set; }
 #endif
+        /// <summary>Release status. One of `Upcoming`, `Released`, `Pending`, `Past`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Status { get; set; }
+#nullable restore
+#else
+        public string Status { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -86,9 +102,11 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "date", n => { Date = n.GetDateValue(); } },
                 { "importance", n => { Importance = n.GetStringValue(); } },
                 { "publisher", n => { Publisher = n.GetStringValue(); } },
+                { "readings", n => { Readings = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseReadingDto>(global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseReadingDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "referencePeriod", n => { ReferencePeriod = n.GetStringValue(); } },
                 { "release", n => { Release = n.GetStringValue(); } },
                 { "series", n => { Series = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "status", n => { Status = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -102,9 +120,11 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDateValue("date", Date);
             writer.WriteStringValue("importance", Importance);
             writer.WriteStringValue("publisher", Publisher);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FredReleaseReadingDto>("readings", Readings);
             writer.WriteStringValue("referencePeriod", ReferencePeriod);
             writer.WriteStringValue("release", Release);
             writer.WriteCollectionOfPrimitiveValues<string>("series", Series);
+            writer.WriteStringValue("status", Status);
         }
     }
 }

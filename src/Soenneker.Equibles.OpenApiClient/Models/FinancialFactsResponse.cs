@@ -14,6 +14,22 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FinancialFactsResponse : IParsable
     {
+        /// <summary>What to say beside `asReportedStatements`. Sent only with them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AsReportedNote { get; set; }
+#nullable restore
+#else
+        public string AsReportedNote { get; set; }
+#endif
+        /// <summary>The statements as the company&apos;s annual reports print them, one entry per report, newest first. They are no part of `data`,and `concepts` does not narrow them. Only with `includeAsReported`, when there are some.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.AsReportedReportDto>? AsReportedStatements { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.AsReportedReportDto> AsReportedStatements { get; set; }
+#endif
         /// <summary>Last day of the newest value we have of any line of this company.</summary>
         public Date? CompanyFactsThrough { get; set; }
         /// <summary>Company name.</summary>
@@ -84,6 +100,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "asReportedNote", n => { AsReportedNote = n.GetStringValue(); } },
+                { "asReportedStatements", n => { AsReportedStatements = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AsReportedReportDto>(global::Soenneker.Equibles.OpenApiClient.Models.AsReportedReportDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "companyFactsThrough", n => { CompanyFactsThrough = n.GetDateValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "conceptsWithoutData", n => { ConceptsWithoutData = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -101,6 +119,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("asReportedNote", AsReportedNote);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.AsReportedReportDto>("asReportedStatements", AsReportedStatements);
             writer.WriteDateValue("companyFactsThrough", CompanyFactsThrough);
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteCollectionOfPrimitiveValues<string>("conceptsWithoutData", ConceptsWithoutData);

@@ -13,6 +13,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SedarFilingFields : IParsable
     {
+        /// <summary>`false` when the same filing is also listed for another company and it is not confirmed which of them filed it. Left out otherwise.</summary>
+        public bool? FilerConfirmed { get; set; }
         /// <summary>SEDAR+ filing id in Equibles. Open the PDF through `url`. For text, pass the row’s top-level `id` to `/v1/filings/{documentId}/lines` when present.</summary>
         public Guid? Id { get; set; }
         /// <summary>
@@ -33,6 +35,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "filerConfirmed", n => { FilerConfirmed = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
             };
         }
@@ -43,6 +46,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("filerConfirmed", FilerConfirmed);
             writer.WriteGuidValue("id", Id);
         }
     }

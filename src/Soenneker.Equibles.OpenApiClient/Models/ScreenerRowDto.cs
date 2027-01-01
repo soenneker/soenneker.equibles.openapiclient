@@ -42,6 +42,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string EarningsBasis { get; set; }
 #endif
+        /// <summary>`true` when the shareholders&apos; profit behind `priceToEarnings`, `netIncomeTtm` and the metrics `earningsyield` and`netmargin` is calculated, not reported. Only for a listing outside the US. Not sent otherwise.</summary>
+        public bool? EarningsCalculated { get; set; }
         /// <summary>`true` when one of the four quarters behind `priceToEarnings`, `netIncomeTtm` and the metrics `earningsyield` and`netmargin` is derived, not reported: the fiscal year less its three reported quarters. Only for a listing outside theUS. Not sent otherwise.</summary>
         public bool? EarningsQuarterDerived { get; set; }
         /// <summary>What the EBITDA in `metrics` is built on. `OperatingIncome` is operating income plus depreciation and amortization.`PretaxIncome` is pretax income plus interest, depreciation and amortization, for a company that reports no operatingincome: it includes non-operating items. Not sent when `metrics` holds no EBITDA figure.</summary>
@@ -140,6 +142,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Gross profit, in percent of revenue: `48.79` is 48.79%. For a US-listed company the period is not stated and may be a fiscal year. At full precision.</summary>
         public double? GrossMarginPercent { get; set; }
+        /// <summary>Why `grossMarginPercent` is `null` when the revenue behind it is missing. Not sent when no reason is known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GrossMarginWithheldReason { get; set; }
+#nullable restore
+#else
+        public string GrossMarginWithheldReason { get; set; }
+#endif
         /// <summary>`true` when the latest filing read states unresolved doubt that the company can stay in business. `false` is not averdict: `goingConcernStatus` tells a company without such doubt from one that was not examined.</summary>
         public bool? HasGoingConcernDoubt { get; set; }
         /// <summary>How many quarters institutions have held the stock, weighted by position value.</summary>
@@ -191,6 +201,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #nullable restore
 #else
         public global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricsProperty Metrics { get; set; }
+#endif
+        /// <summary>Why trailing revenue, or a figure in `metrics` that divides by it, is `null`, keyed by `revenue`, `ps`, `evrevenue`,`grossmargin`, `operatingmargin`, `netmargin`, `fcfmargin`, `rndrevenue` or `sbcrevenue`. Not sent when no reason is known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricWithheldReasonsProperty? MetricWithheldReasons { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricWithheldReasonsProperty MetricWithheldReasons { get; set; }
 #endif
         /// <summary>Company name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -306,6 +324,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "daysToCover", n => { DaysToCover = n.GetDoubleValue(); } },
                 { "dividendYieldPercent", n => { DividendYieldPercent = n.GetDoubleValue(); } },
                 { "earningsBasis", n => { EarningsBasis = n.GetStringValue(); } },
+                { "earningsCalculated", n => { EarningsCalculated = n.GetBoolValue(); } },
                 { "earningsQuarterDerived", n => { EarningsQuarterDerived = n.GetBoolValue(); } },
                 { "ebitdaMeasure", n => { EbitdaMeasure = n.GetStringValue(); } },
                 { "epsEstimatesAsOf", n => { EpsEstimatesAsOf = n.GetDateValue(); } },
@@ -331,6 +350,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "filerDelta", n => { FilerDelta = n.GetIntValue(); } },
                 { "goingConcernStatus", n => { GoingConcernStatus = n.GetStringValue(); } },
                 { "grossMarginPercent", n => { GrossMarginPercent = n.GetDoubleValue(); } },
+                { "grossMarginWithheldReason", n => { GrossMarginWithheldReason = n.GetStringValue(); } },
                 { "hasGoingConcernDoubt", n => { HasGoingConcernDoubt = n.GetBoolValue(); } },
                 { "holderTenureQuarters", n => { HolderTenureQuarters = n.GetDoubleValue(); } },
                 { "industry", n => { Industry = n.GetStringValue(); } },
@@ -341,6 +361,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "marketCap", n => { MarketCap = n.GetDoubleValue(); } },
                 { "metricComparisons", n => { MetricComparisons = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricComparisonsProperty>(global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricComparisonsProperty.CreateFromDiscriminatorValue); } },
                 { "metricPeriods", n => { MetricPeriods = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricPeriodsProperty>(global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricPeriodsProperty.CreateFromDiscriminatorValue); } },
+                { "metricWithheldReasons", n => { MetricWithheldReasons = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricWithheldReasonsProperty>(global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricWithheldReasonsProperty.CreateFromDiscriminatorValue); } },
                 { "metrics", n => { Metrics = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricsProperty>(global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricsProperty.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "netIncomeTtm", n => { NetIncomeTtm = n.GetDoubleValue(); } },
@@ -382,6 +403,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("daysToCover", DaysToCover);
             writer.WriteDoubleValue("dividendYieldPercent", DividendYieldPercent);
             writer.WriteStringValue("earningsBasis", EarningsBasis);
+            writer.WriteBoolValue("earningsCalculated", EarningsCalculated);
             writer.WriteBoolValue("earningsQuarterDerived", EarningsQuarterDerived);
             writer.WriteStringValue("ebitdaMeasure", EbitdaMeasure);
             writer.WriteDateValue("epsEstimatesAsOf", EpsEstimatesAsOf);
@@ -407,6 +429,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteIntValue("filerDelta", FilerDelta);
             writer.WriteStringValue("goingConcernStatus", GoingConcernStatus);
             writer.WriteDoubleValue("grossMarginPercent", GrossMarginPercent);
+            writer.WriteStringValue("grossMarginWithheldReason", GrossMarginWithheldReason);
             writer.WriteBoolValue("hasGoingConcernDoubt", HasGoingConcernDoubt);
             writer.WriteDoubleValue("holderTenureQuarters", HolderTenureQuarters);
             writer.WriteStringValue("industry", Industry);
@@ -418,6 +441,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricComparisonsProperty>("metricComparisons", MetricComparisons);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricPeriodsProperty>("metricPeriods", MetricPeriods);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricsProperty>("metrics", Metrics);
+            writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ScreenerRowDtoMetricWithheldReasonsProperty>("metricWithheldReasons", MetricWithheldReasons);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("netIncomeTtm", NetIncomeTtm);
             writer.WriteDoubleValue("netInsiderBuy", NetInsiderBuy);

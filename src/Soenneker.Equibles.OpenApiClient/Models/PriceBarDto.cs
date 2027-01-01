@@ -14,9 +14,9 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PriceBarDto : IParsable
     {
-        /// <summary>Last price of the bar, adjusted for splits and cash dividends.</summary>
+        /// <summary>Closing price of the bar, adjusted for splits and cash dividends.</summary>
         public double? AdjustedClose { get; set; }
-        /// <summary>Last price of the bar, adjusted for splits.</summary>
+        /// <summary>Closing price of the bar, adjusted for splits. It can lie slightly outside `low` and `high`.</summary>
         public double? Close { get; set; }
         /// <summary>The trading day. For a weekly or monthly bar, the date of the last available price in the bar.</summary>
         public Date? Date { get; set; }

@@ -24,7 +24,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>`true` for every paid-up share equivalent, even with declared precision. Omitted for other concepts.</summary>
         public bool? Approximate { get; set; }
-        /// <summary>`derived` for a quarter or second half computed from longer periods of the same fiscal year, or an operatingincome the company does not state, or owners’ profit derived from total profit. Not sent for a reported value.</summary>
+        /// <summary>`derived` for a quarter or second half computed from longer periods of the same fiscal year, or an operatingincome the company does not state, or owners’ profit derived from total profit,or a bank’s derived net interest income. Not sent for a reported value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Basis { get; set; }

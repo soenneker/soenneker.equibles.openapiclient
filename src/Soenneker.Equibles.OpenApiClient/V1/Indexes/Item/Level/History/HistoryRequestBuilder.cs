@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Level.History
         {
         }
         /// <summary>
-        /// Every plan. Each bar is the share price of the exchange-traded fund that tracks the index, not the index&apos;s own point level, which we do not license. The bars are read exactly as [/v1/stocks/{ticker}/prices](https://equibles.com/docs/api/endpoints/prices) reads the fund for your plan; on the Free plan a day is available 4 hours after the close. `firstDate` and `lastDate` say which days we hold.
+        /// Every plan. Each bar is the share price of the exchange-traded fund that tracks the index, under the same plan rules as [/v1/stocks/{ticker}/prices](https://equibles.com/docs/api/endpoints/prices). On the Free plan a day is available 4 hours after the close. `firstDate` and `lastDate` give the available range.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.IndexLevelHistoryResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Level.History
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.IndexLevelHistoryResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.IndexLevelHistoryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every plan. Each bar is the share price of the exchange-traded fund that tracks the index, not the index&apos;s own point level, which we do not license. The bars are read exactly as [/v1/stocks/{ticker}/prices](https://equibles.com/docs/api/endpoints/prices) reads the fund for your plan; on the Free plan a day is available 4 hours after the close. `firstDate` and `lastDate` say which days we hold.
+        /// Every plan. Each bar is the share price of the exchange-traded fund that tracks the index, under the same plan rules as [/v1/stocks/{ticker}/prices](https://equibles.com/docs/api/endpoints/prices). On the Free plan a day is available 4 hours after the close. `firstDate` and `lastDate` give the available range.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Level.History
             return new global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Level.History.HistoryRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Every plan. Each bar is the share price of the exchange-traded fund that tracks the index, not the index&apos;s own point level, which we do not license. The bars are read exactly as [/v1/stocks/{ticker}/prices](https://equibles.com/docs/api/endpoints/prices) reads the fund for your plan; on the Free plan a day is available 4 hours after the close. `firstDate` and `lastDate` say which days we hold.
+        /// Every plan. Each bar is the share price of the exchange-traded fund that tracks the index, under the same plan rules as [/v1/stocks/{ticker}/prices](https://equibles.com/docs/api/endpoints/prices). On the Free plan a day is available 4 hours after the close. `firstDate` and `lastDate` give the available range.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class HistoryRequestBuilderGetQueryParameters 

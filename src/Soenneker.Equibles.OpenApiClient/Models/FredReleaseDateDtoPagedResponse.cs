@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Equibles.OpenApiClient.Models
 {
+    /// <summary>
+    /// Economic releases, soonest first, and the releases whose stored dates cover only part of the window.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class FredReleaseDateDtoPagedResponse : IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -44,6 +45,22 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Note { get; set; }
 #endif
+        /// <summary>Each `High` or `Medium` release whose first stored date falls after `startDate`. Earlier dates of it are not stored, so a missing one does not mean nothing was released. Not sent when there is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredHistoryStartDto>? StoredHistoryStarts { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredHistoryStartDto> StoredHistoryStarts { get; set; }
+#endif
+        /// <summary>Each `High` or `Medium` release whose last stored date falls before `endDate`. Later dates of it are not stored, so a missing one may still be due. Not sent when there is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredScheduleEndDto>? StoredScheduleEnds { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredScheduleEndDto> StoredScheduleEnds { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -66,6 +83,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
+                { "storedHistoryStarts", n => { StoredHistoryStarts = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredHistoryStartDto>(global::Soenneker.Equibles.OpenApiClient.Models.FredStoredHistoryStartDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "storedScheduleEnds", n => { StoredScheduleEnds = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredScheduleEndDto>(global::Soenneker.Equibles.OpenApiClient.Models.FredStoredScheduleEndDto.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -79,6 +98,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("meta", Meta);
             writer.WriteStringValue("note", Note);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredHistoryStartDto>("storedHistoryStarts", StoredHistoryStarts);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.FredStoredScheduleEndDto>("storedScheduleEnds", StoredScheduleEnds);
         }
     }
 }

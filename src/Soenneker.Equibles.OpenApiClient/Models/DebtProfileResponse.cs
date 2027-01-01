@@ -62,6 +62,22 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto> LastReportedBorrowings { get; set; }
 #endif
+        /// <summary>What we can say about earlier leases when `reportedBalances` has none, to show with `lastReportedLeases`. `null` whenthere is nothing to say, which does not mean that the company has no leases.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LastReportedLeaseNote { get; set; }
+#nullable restore
+#else
+        public string LastReportedLeaseNote { get; set; }
+#endif
+        /// <summary>The last lease liabilities the company reported, when `reportedBalances` has no lease. They have the same fields andan earlier `asOfDate`. They are not current, and their lines can overlap, so never add them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>? LastReportedLeases { get; set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto> LastReportedLeases { get; set; }
+#endif
         /// <summary>What happened to a ticker that no longer trades. Only sent for one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,7 +88,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Date of the newest balance sheet when `reportedBalances` has no borrowing. `null` in every other case.</summary>
         public Date? NewestBalanceSheetDate { get; set; }
-        /// <summary>Debt lines of the newest balance sheet, up to 40. They can overlap, so never add them. A borrowing the companystates only in its own terms can be missing.</summary>
+        /// <summary>Current debt and lease lines, up to 40, each kind at the newest date we can read. They can overlap, so never add them. A borrowing the companyprints under its own name is listed beside them, with that name, unless it may already be part of another line: then it canbe missing. When those do not all fit in the 40, `coverage.statement` says so.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>? ReportedBalances { get; set; }
@@ -130,6 +146,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "instrumentsMeta", n => { InstrumentsMeta = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>(global::Soenneker.Equibles.OpenApiClient.Models.PageMeta.CreateFromDiscriminatorValue); } },
                 { "lastReportedBorrowingNote", n => { LastReportedBorrowingNote = n.GetStringValue(); } },
                 { "lastReportedBorrowings", n => { LastReportedBorrowings = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>(global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "lastReportedLeaseNote", n => { LastReportedLeaseNote = n.GetStringValue(); } },
+                { "lastReportedLeases", n => { LastReportedLeases = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>(global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "listingNotice", n => { ListingNotice = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>(global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice.CreateFromDiscriminatorValue); } },
                 { "newestBalanceSheetDate", n => { NewestBalanceSheetDate = n.GetDateValue(); } },
                 { "reportedBalances", n => { ReportedBalances = n.GetCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>(global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -152,6 +170,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.PageMeta>("instrumentsMeta", InstrumentsMeta);
             writer.WriteStringValue("lastReportedBorrowingNote", LastReportedBorrowingNote);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>("lastReportedBorrowings", LastReportedBorrowings);
+            writer.WriteStringValue("lastReportedLeaseNote", LastReportedLeaseNote);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>("lastReportedLeases", LastReportedLeases);
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.ListingNotice>("listingNotice", ListingNotice);
             writer.WriteDateValue("newestBalanceSheetDate", NewestBalanceSheetDate);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Equibles.OpenApiClient.Models.DebtProfileReportedBalanceDto>("reportedBalances", ReportedBalances);

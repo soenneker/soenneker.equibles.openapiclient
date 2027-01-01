@@ -74,7 +74,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string CompanyName { get; set; }
 #endif
-        /// <summary>Sent when one of the four quarters behind `ttmCommonShareholderIncome` and `peRatio` is derived, not reported, for alisting outside the US: how. Not sent otherwise.</summary>
+        /// <summary>Sent when one of the four quarters behind `ttmCommonShareholderIncome` and `peRatio` is derived, or theshareholders&apos; profit itself is calculated, for a listing outside the US: says which. Not sent otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DerivedEarningsNote { get; set; }
@@ -370,6 +370,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string RevenueBasis { get; set; }
 #endif
+        /// <summary>Why `ttmRevenue`, `evToRevenue` and `priceToSales` are `null` because the filings do not provide comparablerevenue for these twelve months. Not sent otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RevenueWithheldReason { get; set; }
+#nullable restore
+#else
+        public string RevenueWithheldReason { get; set; }
+#endif
         /// <summary>Symbol of the company.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -492,6 +500,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "priceToSales", n => { PriceToSales = n.GetDoubleValue(); } },
                 { "reportingCurrency", n => { ReportingCurrency = n.GetStringValue(); } },
                 { "revenueBasis", n => { RevenueBasis = n.GetStringValue(); } },
+                { "revenueWithheldReason", n => { RevenueWithheldReason = n.GetStringValue(); } },
                 { "ticker", n => { Ticker = n.GetStringValue(); } },
                 { "ttmCommonShareholderIncome", n => { TtmCommonShareholderIncome = n.GetDoubleValue(); } },
                 { "ttmCommonShareholderIncomeWindowEnd", n => { TtmCommonShareholderIncomeWindowEnd = n.GetDateValue(); } },
@@ -588,6 +597,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("priceToSales", PriceToSales);
             writer.WriteStringValue("reportingCurrency", ReportingCurrency);
             writer.WriteStringValue("revenueBasis", RevenueBasis);
+            writer.WriteStringValue("revenueWithheldReason", RevenueWithheldReason);
             writer.WriteStringValue("ticker", Ticker);
             writer.WriteDoubleValue("ttmCommonShareholderIncome", TtmCommonShareholderIncome);
             writer.WriteDateValue("ttmCommonShareholderIncomeWindowEnd", TtmCommonShareholderIncomeWindowEnd);

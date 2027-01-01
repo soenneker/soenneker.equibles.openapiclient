@@ -16,7 +16,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     {
         /// <summary>How many entries we hold. Only for some datasets, when `available`.</summary>
         public int? Count { get; set; }
-        /// <summary>The dataset. One of `dailyPrices`, `intradayBars`, `dividends`, `financialFacts`, `income`, `balance`, `cashflow`,`valuationMultiples`, `analystEstimates`, `guidance`, `kpis`, `filings`, `earningsCalls`, `eventTranscripts`, `slides`,`irNews`, `insiderTransactions`, `shortInterest`, `shortDisclosures`, `majorHoldings`, `fundOwners`, `debt`.</summary>
+        /// <summary>The dataset. One of `dailyPrices`, `intradayBars`, `dividends`, `financialFacts`, `income`, `balance`, `cashflow`,`valuationMultiples`, `analystEstimates`, `guidance`, `kpis`, `filings`, `earningsCalls`, `eventTranscripts`, `slides`,`irNews`, `insiderTransactions`, `shortInterest`, `shortDisclosures`, `majorHoldings`, `fundOwners`, `debt`,`asReportedStatements`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Dataset { get; set; }
@@ -28,7 +28,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         public Date? FirstDate { get; set; }
         /// <summary>Newest day we hold. Only when `available` and known. An announced dividend can put it in the future.</summary>
         public Date? LastDate { get; set; }
-        /// <summary>Fiscal periods the route answers for, newest first. Only on `financialFacts`, `income`, `balance`, `cashflow` and`earningsCalls`; empty when there are none. A statement&apos;s come from its main lines, and from its other lines only when nomain line has a figure.</summary>
+        /// <summary>Fiscal periods the route answers for, newest first. Only on `financialFacts`, `income`, `balance`, `cashflow`,`earningsCalls` and `asReportedStatements`; empty when there are none. A statement&apos;s come from its main lines, and from its other lines only when nomain line has a figure.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Equibles.OpenApiClient.Models.CoveragePeriodDto>? Periods { get; set; }

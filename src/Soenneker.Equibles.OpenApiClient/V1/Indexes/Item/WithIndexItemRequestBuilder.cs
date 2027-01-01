@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Equibles.OpenApiClient.Models;
 using Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Changes;
+using Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Closes;
 using Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Forecast;
 using Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.FundFlows;
 using Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Level;
@@ -25,6 +26,11 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Item
         public global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Changes.ChangesRequestBuilder Changes
         {
             get => new global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Changes.ChangesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The closes property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Closes.ClosesRequestBuilder Closes
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Closes.ClosesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The forecast property</summary>
         public global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Item.Forecast.ForecastRequestBuilder Forecast

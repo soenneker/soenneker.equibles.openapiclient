@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Levels
         {
         }
         /// <summary>
-        /// Every plan. Each figure is the share price of the exchange-traded fund that tracks the index, not the index&apos;s own point level, which we do not license. Pro reads it live, Plus 15 minutes delayed, and Free reads the latest released close. Returns are price returns to the latest close, without dividends.
+        /// Every plan. Each figure is the share price of the exchange-traded fund that tracks the index. Pro reads it live, Plus 15 minutes delayed, and Free reads the latest released close. Returns exclude dividends.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.IndexLevelsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Levels
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.IndexLevelsResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.IndexLevelsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every plan. Each figure is the share price of the exchange-traded fund that tracks the index, not the index&apos;s own point level, which we do not license. Pro reads it live, Plus 15 minutes delayed, and Free reads the latest released close. Returns are price returns to the latest close, without dividends.
+        /// Every plan. Each figure is the share price of the exchange-traded fund that tracks the index. Pro reads it live, Plus 15 minutes delayed, and Free reads the latest released close. Returns exclude dividends.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Indexes.Levels
             return new global::Soenneker.Equibles.OpenApiClient.V1.Indexes.Levels.LevelsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Every plan. Each figure is the share price of the exchange-traded fund that tracks the index, not the index&apos;s own point level, which we do not license. Pro reads it live, Plus 15 minutes delayed, and Free reads the latest released close. Returns are price returns to the latest close, without dividends.
+        /// Every plan. Each figure is the share price of the exchange-traded fund that tracks the index. Pro reads it live, Plus 15 minutes delayed, and Free reads the latest released close. Returns exclude dividends.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LevelsRequestBuilderGetQueryParameters 

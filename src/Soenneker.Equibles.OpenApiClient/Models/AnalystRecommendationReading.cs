@@ -41,7 +41,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>The overall score stated with `rating`, from `1` (strong buy) to `5` (sell). `null` when `ratingWithheld` is set.</summary>
         public double? RatingScore { get; set; }
-        /// <summary>Why there is no `rating` and `ratingScore`, as a code. `null` when there are. One of `NotAvailable` (the overall rating is not available for this listing), `NotStated` (no overall rating is stated with these counts).</summary>
+        /// <summary>Symbol of the listing these counts are of: the listing asked for, or another listing of the same security, such as `SHOP` when `XTSE:SHOP` was asked for.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RatingTicker { get; set; }
+#nullable restore
+#else
+        public string RatingTicker { get; set; }
+#endif
+        /// <summary>Why there is no `rating` and `ratingScore`, as a code. `null` when there are. One of `NotAvailable` (the overall rating is not available for the listing in `ratingTicker`), `NotStated` (no overall rating is stated with these counts).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RatingWithheld { get; set; }
@@ -76,6 +84,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "rating", n => { Rating = n.GetStringValue(); } },
                 { "ratingNote", n => { RatingNote = n.GetStringValue(); } },
                 { "ratingScore", n => { RatingScore = n.GetDoubleValue(); } },
+                { "ratingTicker", n => { RatingTicker = n.GetStringValue(); } },
                 { "ratingWithheld", n => { RatingWithheld = n.GetStringValue(); } },
                 { "snapshotId", n => { SnapshotId = n.GetGuidValue(); } },
                 { "verifiedAt", n => { VerifiedAt = n.GetDateTimeOffsetValue(); } },
@@ -93,6 +102,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteStringValue("rating", Rating);
             writer.WriteStringValue("ratingNote", RatingNote);
             writer.WriteDoubleValue("ratingScore", RatingScore);
+            writer.WriteStringValue("ratingTicker", RatingTicker);
             writer.WriteStringValue("ratingWithheld", RatingWithheld);
             writer.WriteGuidValue("snapshotId", SnapshotId);
             writer.WriteDateTimeOffsetValue("verifiedAt", VerifiedAt);

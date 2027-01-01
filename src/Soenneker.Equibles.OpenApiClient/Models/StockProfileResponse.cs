@@ -218,15 +218,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public List<global::Soenneker.Equibles.OpenApiClient.Models.StockShareClassDto> ShareClasses { get; set; }
 #endif
-        /// <summary>Shares outstanding of the security, not its free float; of every listed share class together when`sharesOutstandingCoversEveryClass`. For a US company, the common stock its newest report states as outstanding,all classes together on its main listing, without preferred stock, notes or warrants. `null` when unknown.</summary>
+        /// <summary>Shares outstanding of the security, not its free float; of every listed share class together when`sharesOutstandingCoversEveryClass`. For a US company, the common stock its newest report states as outstanding,all classes together on its main listing, without preferred stock, notes or warrants. `null` when unknown, as for afurther share class outside the US whose own count is not available.</summary>
         public long? SharesOutstanding { get; set; }
-        /// <summary>Date the company states that count for: the notice&apos;s date or the report&apos;s period end. Only with`sharesOutstandingSource`.</summary>
+        /// <summary>Date the company states that count for: the notice&apos;s or statement&apos;s date or the report&apos;s period end. Only with`sharesOutstandingSource`.</summary>
         public Date? SharesOutstandingAsOf { get; set; }
         /// <summary>`true` when `sharesOutstanding` counts every listed share class of the company together. When available,`marketCapitalization` sums each class&apos;s count times that class&apos;s own last close, or a price between the closesof classes the company states one count for. Dividing the company totals gives no share price. Not sent otherwise.</summary>
         public bool? SharesOutstandingCoversEveryClass { get; set; }
         /// <summary>Document id of the company&apos;s report the count was read from. Send it to[Read filing lines](/docs/api/endpoints/filings#read-filing-lines). Only with `sharesOutstandingSource``company-report`.</summary>
         public Guid? SharesOutstandingDocumentId { get; set; }
-        /// <summary>`share-capital-notice` or `company-report` when `sharesOutstanding` is the company&apos;s own count: issued sharesless treasury shares, as its share capital notice or its annual or half-year report states them, restated forany split since. `marketCapitalization` is then that count times the last close. Not sent otherwise.</summary>
+        /// <summary>`share-capital-notice` or `company-report` when `sharesOutstanding` is the company&apos;s own count: issued sharesless treasury shares, as its share capital notice or its annual or half-year report states them, restated forany split since. `marketCapitalization` is then that count times the last close. `share-class-statement` when it isthe count the company states for this one share class outside the US, beside another main listing: it counts thisclass alone, never the company, so `marketCapitalization` is `null`. Not sent otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SharesOutstandingSource { get; set; }

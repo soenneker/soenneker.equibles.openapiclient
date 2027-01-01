@@ -122,6 +122,14 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string RevenueBasis { get; set; }
 #endif
+        /// <summary>Why `evToRevenue` and `priceToSales` are `null` on this sample because the filings known that day do not providecomparable revenue for these twelve months. Not sent otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RevenueWithheldReason { get; set; }
+#nullable restore
+#else
+        public string RevenueWithheldReason { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -167,6 +175,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
                 { "priceToFfo", n => { PriceToFfo = n.GetDoubleValue(); } },
                 { "priceToSales", n => { PriceToSales = n.GetDoubleValue(); } },
                 { "revenueBasis", n => { RevenueBasis = n.GetStringValue(); } },
+                { "revenueWithheldReason", n => { RevenueWithheldReason = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -203,6 +212,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             writer.WriteDoubleValue("priceToFfo", PriceToFfo);
             writer.WriteDoubleValue("priceToSales", PriceToSales);
             writer.WriteStringValue("revenueBasis", RevenueBasis);
+            writer.WriteStringValue("revenueWithheldReason", RevenueWithheldReason);
         }
     }
 }

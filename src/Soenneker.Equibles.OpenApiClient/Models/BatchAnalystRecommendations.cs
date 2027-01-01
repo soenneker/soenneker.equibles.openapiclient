@@ -23,7 +23,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>When we last saw the newest reading, in UTC. `null` when there is none.</summary>
         public DateTimeOffset? LastSeenAt { get; set; }
-        /// <summary>The state of this listing&apos;s ratings, as a code; read it before `current`. One of `Available`, `Overdue`, `NeverRated`, `NoLongerRead`, `NotCarried`, `Withdrawn` as `status` of the one-listing endpoint.</summary>
+        /// <summary>Symbol of the company&apos;s listing that has analyst ratings, when this one has none and `status` is `NeverRated` or `NoLongerRead`: usually another security of the company, whose counts are never given here. `null` when there is none to name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OtherListingTicker { get; set; }
+#nullable restore
+#else
+        public string OtherListingTicker { get; set; }
+#endif
+        /// <summary>The state of this listing&apos;s ratings, as a code; read it before `current`. Listings of the same security share its ratings. One of `Available`, `Overdue`, `NeverRated`, `NoLongerRead`, `NotCarried`, `Withdrawn` as `status` of the one-listing endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }
@@ -59,6 +67,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             {
                 { "current", n => { Current = n.GetObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationReading>(global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationReading.CreateFromDiscriminatorValue); } },
                 { "lastSeenAt", n => { LastSeenAt = n.GetDateTimeOffsetValue(); } },
+                { "otherListingTicker", n => { OtherListingTicker = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "statusNote", n => { StatusNote = n.GetStringValue(); } },
             };
@@ -72,6 +81,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationReading>("current", Current);
             writer.WriteDateTimeOffsetValue("lastSeenAt", LastSeenAt);
+            writer.WriteStringValue("otherListingTicker", OtherListingTicker);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("statusNote", StatusNote);
         }

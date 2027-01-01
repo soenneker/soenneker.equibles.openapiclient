@@ -35,7 +35,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialFacts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FinancialFactsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeHalfYears*,includeUnconfirmedUnits*}", pathParameters)
+        public FinancialFactsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeAsReported*,includeHalfYears*,includeUnconfirmedUnits*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialFacts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FinancialFactsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeHalfYears*,includeUnconfirmedUnits*}", rawUrl)
+        public FinancialFactsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/stocks/{ticker}/financial-facts{?concepts*,includeAsReported*,includeHalfYears*,includeUnconfirmedUnits*}", rawUrl)
         {
         }
         /// <summary>
@@ -115,6 +115,9 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.FinancialFacts
             [QueryParameter("concepts")]
             public string Concepts { get; set; }
 #endif
+            /// <summary>Set `true` to also get `asReportedStatements`: the statements as the company&apos;s annual reports print them, as at `/v1/stocks/{ticker}/as-reported-statements`. A company with only those then gets `200` with an empty `data` instead of `404`. Default: `false`.</summary>
+            [QueryParameter("includeAsReported")]
+            public bool? IncludeAsReported { get; set; }
             /// <summary>Set `true` to also get `halfYearly`: the half-years of a company whose filings state them in place of quarters. Default: `false`.</summary>
             [QueryParameter("includeHalfYears")]
             public bool? IncludeHalfYears { get; set; }

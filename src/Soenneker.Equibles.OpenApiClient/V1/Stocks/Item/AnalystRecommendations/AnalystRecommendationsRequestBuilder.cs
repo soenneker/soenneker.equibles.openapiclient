@@ -34,7 +34,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations
         {
         }
         /// <summary>
-        /// Every plan. Every listing answers with a `status`; read it before `current`.
+        /// Every plan. Every listing answers with a `status`; read it before `current`. Listings of the same security share its ratings, and `ratingTicker` names the listing the counts are of.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations
             return await RequestAdapter.SendAsync<global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationsResponse>(requestInfo, global::Soenneker.Equibles.OpenApiClient.Models.AnalystRecommendationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Every plan. Every listing answers with a `status`; read it before `current`.
+        /// Every plan. Every listing answers with a `status`; read it before `current`. Listings of the same security share its ratings, and `ratingTicker` names the listing the counts are of.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations
             return new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations.AnalystRecommendationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Every plan. Every listing answers with a `status`; read it before `current`.
+        /// Every plan. Every listing answers with a `status`; read it before `current`. Listings of the same security share its ratings, and `ratingTicker` names the listing the counts are of.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AnalystRecommendationsRequestBuilderGetQueryParameters 

@@ -4,8 +4,11 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Equibles.OpenApiClient.Models;
+using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystActions;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystEstimates;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations;
+using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnnualKeyFigures;
+using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AsReportedStatements;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AtmPrograms;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.Bars;
 using Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.BeneficialOwnership;
@@ -84,6 +87,11 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithTickerItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The analystActions property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystActions.AnalystActionsRequestBuilder AnalystActions
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystActions.AnalystActionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The analystEstimates property</summary>
         public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystEstimates.AnalystEstimatesRequestBuilder AnalystEstimates
         {
@@ -93,6 +101,16 @@ namespace Soenneker.Equibles.OpenApiClient.V1.Stocks.Item
         public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations.AnalystRecommendationsRequestBuilder AnalystRecommendations
         {
             get => new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnalystRecommendations.AnalystRecommendationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The annualKeyFigures property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnnualKeyFigures.AnnualKeyFiguresRequestBuilder AnnualKeyFigures
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AnnualKeyFigures.AnnualKeyFiguresRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The asReportedStatements property</summary>
+        public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AsReportedStatements.AsReportedStatementsRequestBuilder AsReportedStatements
+        {
+            get => new global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AsReportedStatements.AsReportedStatementsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The atmPrograms property</summary>
         public global::Soenneker.Equibles.OpenApiClient.V1.Stocks.Item.AtmPrograms.AtmProgramsRequestBuilder AtmPrograms

@@ -16,8 +16,26 @@ namespace Soenneker.Equibles.OpenApiClient.Models
     {
         /// <summary>Reported EPS paired with the forecast. This can differ from filed EPS.</summary>
         public double? ActualEps { get; set; }
+        /// <summary>Which of those two `actualEps` equals, within half a cent: `reported`, `adjusted`, `both`, or `neither` when we hold both and it equals none. `null` when that is not known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ActualEpsMatch { get; set; }
+#nullable restore
+#else
+        public string ActualEpsMatch { get; set; }
+#endif
+        /// <summary>The company&apos;s own adjusted EPS. `null` when we cannot confirm it, or when the company states several different ones.</summary>
+        public double? AdjustedEps { get; set; }
         /// <summary>When we read the two figures, in UTC. They are per share as counted then, not restated for a later split.</summary>
         public DateTimeOffset? CapturedAt { get; set; }
+        /// <summary>How far the company&apos;s own figures support `result`: `supported`, `unverified` when they do not settle it, or `unconfirmed` when they speak against it. Do not show an `unconfirmed` `result` as a beat or a miss.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ComparisonStatus { get; set; }
+#nullable restore
+#else
+        public string ComparisonStatus { get; set; }
+#endif
         /// <summary>Currency of the EPS figures, such as `USD`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,6 +56,8 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #endif
         /// <summary>Last day of the quarter.</summary>
         public Date? PeriodEnd { get; set; }
+        /// <summary>Diluted EPS as the company first reported it. `null` when we cannot confirm it for this quarter and share.</summary>
+        public double? ReportedEps { get; set; }
         /// <summary>`beat`, `missed`, or `met` when the two are within half a cent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -69,11 +89,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actualEps", n => { ActualEps = n.GetDoubleValue(); } },
+                { "actualEpsMatch", n => { ActualEpsMatch = n.GetStringValue(); } },
+                { "adjustedEps", n => { AdjustedEps = n.GetDoubleValue(); } },
                 { "capturedAt", n => { CapturedAt = n.GetDateTimeOffsetValue(); } },
+                { "comparisonStatus", n => { ComparisonStatus = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "estimateTicker", n => { EstimateTicker = n.GetStringValue(); } },
                 { "estimatedEps", n => { EstimatedEps = n.GetDoubleValue(); } },
                 { "periodEnd", n => { PeriodEnd = n.GetDateValue(); } },
+                { "reportedEps", n => { ReportedEps = n.GetDoubleValue(); } },
                 { "result", n => { Result = n.GetStringValue(); } },
                 { "surprise", n => { Surprise = n.GetDoubleValue(); } },
                 { "surprisePercent", n => { SurprisePercent = n.GetDoubleValue(); } },
@@ -87,11 +111,15 @@ namespace Soenneker.Equibles.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("actualEps", ActualEps);
+            writer.WriteStringValue("actualEpsMatch", ActualEpsMatch);
+            writer.WriteDoubleValue("adjustedEps", AdjustedEps);
             writer.WriteDateTimeOffsetValue("capturedAt", CapturedAt);
+            writer.WriteStringValue("comparisonStatus", ComparisonStatus);
             writer.WriteStringValue("currency", Currency);
             writer.WriteDoubleValue("estimatedEps", EstimatedEps);
             writer.WriteStringValue("estimateTicker", EstimateTicker);
             writer.WriteDateValue("periodEnd", PeriodEnd);
+            writer.WriteDoubleValue("reportedEps", ReportedEps);
             writer.WriteStringValue("result", Result);
             writer.WriteDoubleValue("surprise", Surprise);
             writer.WriteDoubleValue("surprisePercent", SurprisePercent);

@@ -55,7 +55,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>When trading closes, local time, `HH:mm`.</summary>
+        /// <summary>When trading closes, local time, `HH:mm`. `null` when its hours are not confirmed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SessionClose { get; set; }
@@ -63,7 +63,7 @@ namespace Soenneker.Equibles.OpenApiClient.Models
 #else
         public string SessionClose { get; set; }
 #endif
-        /// <summary>When trading opens, local time, `HH:mm`.</summary>
+        /// <summary>When trading opens, local time, `HH:mm`. `null` when its hours are not confirmed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SessionOpen { get; set; }
